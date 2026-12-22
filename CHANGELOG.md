@@ -2,6 +2,12 @@
 
 All notable changes to Squint are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- **Screen Recording after an update:** the menu, Settings and the VoiceOver message now explain what to do when Squint is still switched on in the Screen Recording list but can't capture: remove it with −, then add it again. Ad-hoc signed builds lose the permission on every update. Only signing with a Developer ID fixes this, which needs a paid account.
+
 ## [0.3.0] - 2026-10-25
 
 ### Added

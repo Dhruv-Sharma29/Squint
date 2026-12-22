@@ -93,7 +93,7 @@ final class CaptureModel {
         guard screenAccess() else {
             // macOS applies a new Screen Recording permission only after the app restarts.
             status = .needsPermission
-            announce(String(localized: "Allow Squint under System Settings › Privacy & Security › Screen Recording, then quit and reopen Squint."))
+            announce(String(localized: "Allow Squint under System Settings › Privacy & Security › Screen Recording, then quit and reopen Squint. If it is already on after an update, remove it with the minus button and add it again."))
             return nil
         }
         do {

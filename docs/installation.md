@@ -86,7 +86,7 @@ brew upgrade squint
 brew services restart squint   # if you use the service
 ```
 
-Each build has a new ad-hoc code signature, so macOS may ask for Screen Recording permission again after an update.
+Each build has a new ad-hoc code signature, so macOS may ask for Screen Recording permission again after an update. If Squint is still switched on in the Screen Recording list but captures fail, select it, remove it with −, then capture again and allow it.
 
 ## Uninstalling
 

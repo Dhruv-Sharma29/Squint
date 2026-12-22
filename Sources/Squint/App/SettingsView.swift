@@ -114,7 +114,7 @@ struct SettingsView: View {
                     }
                 } label: {
                     SettingsLabel(title: "Screen Recording",
-                                  detail: screenRecordingAllowed ? "Squint can see the area you select" : "Needed to capture. Reopen Squint after allowing it.",
+                                  detail: screenRecordingAllowed ? "Squint can see the area you select" : "Needed to capture. Reopen Squint after allowing it. Already on after an update? Remove it with − and add it again.",
                                   systemName: "rectangle.dashed.badge.record", color: .orange)
                 }
                 Toggle(isOn: $preferences.keepHistory) {

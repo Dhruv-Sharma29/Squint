@@ -54,6 +54,8 @@ struct MenuContent: View {
             Text("Squint needs Screen Recording permission")
             Button("Open Screen Recording Settings…", action: model.openScreenRecordingSettings)
             Text("Then quit and reopen Squint")
+            // Ad-hoc builds lose the grant on update while the switch still shows on.
+            Text("Already on? Remove it with −, then add it again")
         case .idle, .copied:
             EmptyView()
         }
