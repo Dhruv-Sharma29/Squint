@@ -149,6 +149,8 @@ This is where Squint wins. Work in order of measured impact: re-rank this list u
 | A larger labelled dataset: more languages, themes, fonts and real captures | Makes every measurement trustworthy and is needed to train the model above |
 | Opt-in clean-up by a language model, preferably on-device | See [Not planned](#not-planned); must never change code that was read correctly |
 
+**Measured and not built:** choosing among Vision's alternative readings. Its ceiling on the development set is 2 more snippets parsing out of 40, at the cost of a second recognition pass; see [Evaluation](evaluation.md#how-squint-got-here).
+
 Until one of these lands, Squint reports parse rate on every benchmark run but does not claim the target.
 
 ## Not planned

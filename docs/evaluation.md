@@ -152,6 +152,14 @@ Test-set character error rate after each change. Every change was developed on t
 
 **A measured dead end:** rebuilding the spaces in each line from Vision's per-word positions raised development-set errors from 4.1% to 12.5%. In accurate mode, Vision's word boxes are too approximate for that. The change was reverted and is documented in the code.
 
+**Vision's alternative readings, measured before building (December 2026):** Vision can return up to 10 readings per line, and Squint uses only the first. Choosing among them would add nothing that isn't on screen, so the most it could gain was measured first ([`bench/oracle.py`](../bench/oracle.py), development set):
+
+- **With Code Mode's settings, there are no alternatives.** With language correction off, Vision returned exactly one reading for all 573 lines, with both the older `VNRecognizeTextRequest` and the newer `RecognizeTextRequest`, and in fast mode too. Alternatives appear only with correction on, which takes a second recognition pass.
+- **With correction on,** some alternative was exactly right, ignoring spaces, for 28 of the 97 rows Code Mode read wrong. Squint's repairs already fix 11 of those, which leaves **17 rows in 21 images**. Correction's own first reading fixed only 1 of the 97, and broke 15 of the 324 rows Code Mode read right.
+- **Whole snippets:** choosing perfectly among the alternatives would correct every remaining error in only 3 of 40 images, and one of those already parses. The most parsing could gain is **2 snippets (12 → 14 of 40)**. Many of the fixable rows differ only in a letter's case (`dependson` → `dependsOn`, `startswith` → `startsWith`), which parses either way, so a parse check can't choose them. Only a model of code could, and its ceiling is the same 17 rows.
+
+Not built: a second Vision pass on every capture for at most 2 of 40 snippets. The same ceiling also bounds a small code language model that scores the alternatives (plan item 4b), so that wasn't built either. The remaining errors need a better reading of the pixels, not a better choice among Vision's readings.
+
 ## What the results mean
 
 1. **Among on-device tools, Squint is clearly the most accurate for code**, with 4.6–8× fewer character errors. The code-layout pass is what makes the difference: the same Vision engine without it scores 15.8–17.5%.
@@ -164,6 +172,7 @@ Test-set character error rate after each change. Every change was developed on t
 - **The held-out set is mostly Python** (20 of 22), because the pool of eligible JavaScript functions had already been used by the other sets.
 - **One AI model, careful instructions.** Claude was given precise transcription rules and time to measure spacing. Quick chat use, other models or free tiers may do worse. That wasn't measured.
 - **Two languages.** Results may differ for C-family code, Rust, SQL or shell output.
+- **The sets depend on the installed Python and npm.** `make_dataset.py` samples functions from the local standard library and npm, so a different version draws mostly different snippets. Regenerated with Python 3.15 and npm 11 (December 2026), the development set scored 2.3% character errors and 12 of 40 parsing, against 1.7% and 28 of 40 for the published one. That fits the overfitting described above: on development snippets it wasn't tuned on, Squint scores like it does on the held-out set. Results are comparable only on the same images.
 - **TRex settings.** TRex ran with its default settings (English, accurate mode); other settings may score differently.
 - **Earlier development samples.** The three synthetic samples used while building Squint (`fib`, `sum`, `groupBy`) are development data and aren't part of the benchmark.
 

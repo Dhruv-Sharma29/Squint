@@ -51,6 +51,13 @@ python3 bench/score.py bench/data-novel
 
 `SQUINT_BINARY` measures a specific build instead of `.build/release/Squint`.
 
+**Vision's alternative readings** (the most choosing among them could gain; development set only, after `run.py`):
+
+```sh
+swift bench/Candidates.swift bench/data-dev/images /tmp/candidates.json
+python3 bench/oracle.py bench/data-dev /tmp/candidates.json
+```
+
 ## Hindi and English
 
 [`hindi/sentences.tsv`](hindi/sentences.tsv) has 18 everyday sentences, six each in Devanagari, Devanagari mixed with English words, and Hinglish (Hindi in Latin letters). [`hindi/Render.swift`](hindi/Render.swift) draws them at 18 pt on a Retina display and at 14 pt:
