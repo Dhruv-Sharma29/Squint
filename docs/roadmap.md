@@ -14,7 +14,7 @@ The order is deliberate. **Measure first** (Phase 0), add the small expected fea
 | 3: Structure beyond code | **Done.** Tables (macOS 26 or later), opt-in capture history, and a Hindi–English benchmark that led to reading a second preferred language when detection is unsure. |
 | 4: Distribution and trust | **Partly done.** CI, a release script, the `dhruv-sharma29/tap` tap and release 0.3.0; signing, notarization, an official cask and auto-update need an Apple Developer ID (see below). |
 
-**What the benchmark changed:** an AI chat assistant transcribed every test image perfectly, so Squint can't claim to be the most accurate option overall. Its case is the most accurate *on-device* option, 4.6–8× fewer errors than the OCR built into macOS, at 0.13 s per capture, free and private. The plan below reflects that.
+**What the benchmark changed:** an AI chat assistant transcribed every test image perfectly, so Squint can't claim to be the most accurate option overall. Its case is the most accurate *on-device* option, 4.6–8× fewer errors than the OCR built into macOS, at 0.14 s per capture, free and private. The plan below reflects that.
 
 - [Status](#status-october-2026)
 - [Where Squint stands](#where-squint-stands)
@@ -43,15 +43,15 @@ Sources: [textsniper.app](https://textsniper.app) and the [TRex README](https://
 | Settings window | Shortcut only | ✓ | ✓ | Done |
 | Launch at login | Not listed | ✓ | ✓ | Done |
 | Choose recognition language | Follows macOS version | ✓ | ✓ (Plain Mode) | Done |
-| Custom word list | Not listed | ✓ | ✗ | Phase 1 |
+| Custom word list | Not listed | ✓ | ✓ | Done |
 | Read an image from the clipboard | Not listed | ✓ | ✓ | — |
 | URL scheme | Not listed | ✓ | ✓ `squint://` | — |
 | Spotlight, Siri and Shortcuts actions | Not listed | Not listed | ✓ (actions return the text) | Done |
-| After-capture actions (open URL, run a Shortcut) | Not listed | ✓ | Through Shortcuts | Phase 1 |
+| After-capture actions (open URL, run a Shortcut) | Not listed | ✓ | ✓ Open the first link; Shortcuts runs Squint | Done |
 | Command-line tool | Not listed | ✓ | ✓ | — |
-| Capture history | Not listed | ✓ | ✗ | Phase 3 |
-| Table detection | Not listed | ✓ | ✗ | Phase 3 |
-| Repeated capture of a region | Not listed | ✓ (watch mode) | ✗ | Phase 2, as scroll capture for code |
+| Capture history | Not listed | ✓ | ✓ (opt-in, on this Mac only) | Done |
+| Table detection | Not listed | ✓ | ✓ (macOS 26 or later) | Done |
+| Repeated capture of a region | Not listed | ✓ (watch mode) | ✓ Scroll capture, for code | Done |
 | Signed builds and auto-update | Notarized | ✓ | ✗ (built from source) | Phase 4 |
 | Homebrew install | Not listed | One command (official cask) | Three commands: tap, trust, install | Phase 4: own tap done; Homebrew 7 requires the trust step for any third-party tap |
 | Price | $7.99–$11.99 | Free, MIT | Free, MIT | — |
@@ -181,7 +181,7 @@ Measured on the 40-image test set (rendered screenshots) after Phase 2, October 
 | Reported macOS 27 Vision regression | Move to the Swift `RecognizeTextRequest` API (macOS 15+) if it shows up |
 | Overfitting repair rules to the benchmark | Strict held-out split, grouped by source; add new screenshots every release |
 | ⌘⇧2 clash with TextSniper | **Resolved:** custom shortcut in Settings, and the clash is reported |
-| Permission friction after updates | Developer ID signing (Phase 4) |
+| Permission friction after updates | Until Developer ID signing (Phase 4): the menu and Settings say how to re-grant it, and every release note repeats it |
 
 ## Indicative timeline
 
