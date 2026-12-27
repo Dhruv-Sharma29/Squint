@@ -6,6 +6,7 @@ To show Squint is better than other tools, you have to measure it. This page cov
 - [Metrics](#metrics)
 - [The benchmark](#the-benchmark)
 - [Current results](#current-results)
+- [A local AI model](#a-local-ai-model)
 - [How Squint got here](#how-squint-got-here)
 - [What the results mean](#what-the-results-mean)
 - [Threats to validity](#threats-to-validity)
@@ -132,6 +133,33 @@ By on-screen size: 32 px and larger, 85%; 20–31 px, 78%; under 20 px, 50%. Cod
 
 **Limits.** Rendered lines, not real screenshots; Apple's emoji art only (screenshots from Windows, Android or many websites use other art); no skin-tone, multi-person or keycap sequences. The detector was tuned on these rendered lines and the benchmark images, so the numbers are optimistic until it's scored on fresh real screenshots.
 
+## A local AI model
+
+*December 2026.* Can a vision-language model that runs on the user's own Mac do Squint's job? `qwen3-vl:4b-instruct` (4-bit, 3.3 GB, served by Ollama 0.33.2) was given the same transcription prompt as the AI chat baseline ([`bench/vlm.py`](../bench/vlm.py)), on a MacBook Air M4 with 16 GB.
+
+These sets were regenerated with Python 3.15 and npm 11, so they aren't the images in the tables above (see [Threats to validity](#threats-to-validity)). Squint, Apple Vision and Live Text were run again on the same images.
+
+| Set | System | Character error rate | Lines exact | Snippet exact | Parses |
+|---|---|---|---|---|---|
+| Test (40) | **Squint** | **2.1%** | **73%** | 10/40 | 18/40 |
+| | Qwen3-VL 4B | 4.4% | 57% | **13/40** | **38/40** |
+| Held-out (32) | **Squint** | **2.4%** | **71%** | 2/32 | 7/32 |
+| | Qwen3-VL 4B | 4.7% | 57% | **10/32** | **25/32** |
+| Renamed (37) | **Squint** | **2.8%** | **69%** | 6/37 | 13/37 |
+| | Qwen3-VL 4B | 4.6% | 57% | **13/37** | **37/37** |
+
+Per image, neither system was reliably better on character errors (held-out: Squint better on 17, worse on 13, p = 0.58). Apple Vision and Live Text scored 14.6–19.4% on these sets, as before.
+
+**Why the two measures disagree:**
+
+- **The model reads characters better.** Ignoring whitespace, its character error rate was 0.2–0.5% against Squint's 1.5–1.8%. It got every non-space character right on 22 of 32 held-out images; Squint did on 2.
+- **Squint reproduces indentation better.** The model changed JavaScript's indentation width (to tabs or another width) on 46 of 50 JavaScript images, and flattened Python's aligned continuation lines. That accounts for most of its character errors. The code still parses, but it isn't what was on screen.
+- **The model sometimes rewrites code.** Some of its changes still parse but mean something different: a template literal (`` `Missing: ${entry.name}@${entry.version} from lock file` ``) became a plain string, so the values are no longer substituted. `node[_include]` became `node._include`, and `newpassword` became `newPassword`. On the renamed set, the made-up name `spireGrove` became the real word `spineGrove`. Squint adds nothing that isn't on screen, so its errors are visible misreads rather than plausible code. Parse counts therefore overstate how often the model's output is right.
+- **No sign of memorization.** Its error rate on renamed identifiers (4.6%) was about the same as on the original code (4.4%).
+- **Speed:** a median of **9.4–14.4 s** per capture with the model already loaded, and 16–25 s at the 95th percentile. Squint takes 0.14 s. The slowest set was measured while the laptop was hot. Sustained runs heated the fanless Mac enough that the benchmark had to pause 15–45 s between images.
+
+**What it means:** Squint is no longer clearly the most accurate on-device option. A free 4B model that runs on a 16 GB Mac produces code that parses more than three times as often (25 vs 7 of 32 held-out snippets). Squint is 70–100× faster, needs no 3.3 GB download, keeps indentation exactly, and never rewrites code into something that wasn't there. A model used as an opt-in, slower mode is worth considering; see the [roadmap](roadmap.md#open-goals). Not measured: combining the model's characters with Squint's pixel-measured indentation, other models, and real screenshots.
+
 ## How Squint got here
 
 Test-set character error rate after each change. Every change was developed on the development set.
@@ -162,7 +190,7 @@ Not built: a second Vision pass on every capture for at most 2 of 40 snippets. T
 
 ## What the results mean
 
-1. **Among on-device tools, Squint is clearly the most accurate for code**, with 4.6–8× fewer character errors. The code-layout pass is what makes the difference: the same Vision engine without it scores 15.8–17.5%.
+1. **Among instant on-device tools, Squint is clearly the most accurate for code**, with 4.6–8× fewer character errors. A local AI model reads characters better but takes 70–100× longer per capture and changes indentation; see [A local AI model](#a-local-ai-model). The code-layout pass is what makes the difference: the same Vision engine without it scores 15.8–17.5%.
 2. **AI chat is more accurate.** The renamed-identifier set shows it isn't memorization. Squint's case against AI chat is **speed, privacy and cost**, not accuracy. It's one keystroke and about 0.1 s, works offline, sends nothing anywhere, and is free.
 3. **Most captures still need a small fix.** Squint gets 53–71% of lines exactly right, but one wrong character anywhere stops a snippet from parsing. The remaining errors are mostly characters Vision misreads or drops (`=`, `_`, `L` read as `l`), which layout can't recover. That's the next accuracy task in the [roadmap](roadmap.md).
 

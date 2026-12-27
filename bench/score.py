@@ -104,6 +104,9 @@ def main():
             "exact": text == truth,
             "parses": parses(text, item["language"]),
         })
+    # Systems outside the usual five, such as local models run by bench/vlm.py, follow under their file names.
+    ORDER.extend(sorted({row["system"] for row in rows} - set(ORDER)))
+    NAMES.update({system: system for system in ORDER if system not in NAMES})
 
     with (BENCH / f"results-{DATA.name}.csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]))

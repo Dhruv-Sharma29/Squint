@@ -51,6 +51,13 @@ python3 bench/score.py bench/data-novel
 
 `SQUINT_BINARY` measures a specific build instead of `.build/release/Squint`.
 
+**A local vision-language model** served by Ollama, with the AI chat prompt. `VLM_PAUSE` waits after each image so a fanless Mac can cool down:
+
+```sh
+VLM_PAUSE=15 python3 bench/vlm.py bench/data qwen3-vl:4b-instruct qwen3vl-4b
+python3 bench/score.py bench/data
+```
+
 **Vision's alternative readings** (the most choosing among them could gain; development set only, after `run.py`):
 
 ```sh

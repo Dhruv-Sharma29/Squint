@@ -16,6 +16,8 @@ The order is deliberate. **Measure first** (Phase 0), add the small expected fea
 
 **What the benchmark changed:** an AI chat assistant transcribed every test image perfectly, so Squint can't claim to be the most accurate option overall. Its case is the most accurate *on-device* option, 4.6–8× fewer errors than the OCR built into macOS, at 0.14 s per capture, free and private. The plan below reflects that.
 
+**What a local model changed (December 2026):** a 4B vision-language model running on a 16 GB Mac produced code that parses more than three times as often as Squint's on the held-out set, at 70–100× the time per capture, with indentation changed and some code rewritten. So Squint's case is now the most accurate *instant* on-device option; see [Evaluation](evaluation.md#a-local-ai-model).
+
 - [Status](#status-october-2026)
 - [Where Squint stands](#where-squint-stands)
 - [Principles](#principles)
@@ -147,7 +149,7 @@ This is where Squint wins. Work in order of measured impact: re-rank this list u
 |---|---|
 | An on-device recognition model trained on code screenshots | The most direct fix; needs training data and must stay fast (under 1 s) and private |
 | A larger labelled dataset: more languages, themes, fonts and real captures | Makes every measurement trustworthy and is needed to train the model above |
-| Opt-in clean-up by a language model, preferably on-device | See [Not planned](#not-planned); must never change code that was read correctly |
+| Opt-in clean-up by a language model, preferably on-device | See [Not planned](#not-planned); must never change code that was read correctly. **Measured:** Qwen3-VL 4B parsed 25 of 32 held-out snippets against Squint's 7, at 9–14 s per capture on an M4 MacBook Air, but it changed indentation and sometimes rewrote code. One untested option: keep the model's characters and Squint's indentation measured from the pixels. |
 
 **Measured and not built:** choosing among Vision's alternative readings. Its ceiling on the development set is 2 more snippets parsing out of 40, at the cost of a second recognition pass; see [Evaluation](evaluation.md#how-squint-got-here).
 
@@ -157,7 +159,7 @@ Until one of these lands, Squint reports parse rate on every benchmark run but d
 
 | Idea | Why not, for now |
 |---|---|
-| LLM clean-up, on by default | The benchmark shows the gap is real: AI chat was perfect where Squint averaged 4% character errors. But sending screenshots to a cloud model by default breaks the privacy promise. **Under consideration instead:** an opt-in setting, preferably with an on-device model, scored on the benchmark before it ships. |
+| LLM clean-up, on by default | The benchmark shows the gap is real: AI chat was perfect where Squint averaged 4% character errors. But sending screenshots to a cloud model by default breaks the privacy promise. **Under consideration instead:** an opt-in setting, preferably with an on-device model, scored on the benchmark before it ships. A 4B on-device model has now been scored; see [Evaluation](evaluation.md#a-local-ai-model). |
 | General watch mode | Niche. Scroll capture covers the code use case. |
 | Tesseract | Vision already reads Hindi and Marathi on current macOS, and Tesseract is a large dependency. |
 
@@ -180,6 +182,7 @@ Measured on the 40-image test set (rendered screenshots) after Phase 2, October 
 |---|---|
 | Apple improves Live Text for code | Keep the advantage measurable and public through the benchmark; parse-guided repair is hard to copy |
 | AI chat is more accurate | Compete on speed, privacy and cost; consider an opt-in on-device model (see [Not planned](#not-planned)) |
+| A local AI model makes more snippets parse | Compete on speed (70–100× faster), exact indentation and never rewriting code; measure a model's characters combined with Squint's indentation before deciding on an opt-in mode |
 | Reported macOS 27 Vision regression | Move to the Swift `RecognizeTextRequest` API (macOS 15+) if it shows up |
 | Overfitting repair rules to the benchmark | Strict held-out split, grouped by source; add new screenshots every release |
 | ⌘⇧2 clash with TextSniper | **Resolved:** custom shortcut in Settings, and the clash is reported |
