@@ -76,6 +76,19 @@ swift bench/Candidates.swift bench/data-dev/images /tmp/candidates.json
 python3 bench/oracle.py bench/data-dev /tmp/candidates.json
 ```
 
+## Real screenshots
+
+[`capture_real.py`](capture_real.py) opens each snippet of a rendered set in a real editor, VS Code, captures that window alone and crops it to the code. Each set gets its own editor setups (theme, font, size, line numbers). VS Code runs as a separate instance with throwaway settings, so your own setup isn't touched. Capturing needs Screen Recording permission for the terminal running it. Capture the held-out set last:
+
+```sh
+python3 bench/capture_real.py bench/data-dev bench/data-real-dev dark-modern light-modern
+python3 bench/capture_real.py bench/data bench/data-real solarized-dark quiet-light
+python3 bench/capture_real.py bench/data-holdout bench/data-real-holdout monokai light-plus
+python3 bench/run.py bench/data-real && python3 bench/score.py bench/data-real
+```
+
+Results are in [Evaluation](../docs/04-evaluation.md#real-screenshots).
+
 ## More languages
 
 `--langs` builds a set of C, C++, Java and shell functions, 20 per language: C from Homebrew-installed `.c` files, C++ from the headers of Homebrew's C++ libraries, Java from the JDK's `src.zip`, shell from the scripts in macOS and Homebrew. Its development, test and held-out sets take different source files (by a hash of the file name), so build them in that order and keep the held-out set for last:

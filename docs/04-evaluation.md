@@ -6,6 +6,7 @@ To show Squint is better than other tools, you have to measure it. This page cov
 - [Metrics](#metrics)
 - [The benchmark](#the-benchmark)
 - [Current results](#current-results)
+- [Real screenshots](#real-screenshots)
 - [A local AI model](#a-local-ai-model)
 - [How Squint got here](#how-squint-got-here)
 - [What the results mean](#what-the-results-mean)
@@ -97,6 +98,36 @@ Squint beat Apple Vision, Live Text and TRex on all 22 images (p = 4.8 × 10⁻�
 **Speed:** 0.14 s per recognition in a running app, on Apple silicon. A cold one-off `squint` run, including start-up, took 0.43 s at the median and 0.48 s at the 95th percentile.
 
 Per-image scores: [`bench/results-data.csv`](../bench/results-data.csv), [`results-data-novel.csv`](../bench/results-data-novel.csv), [`results-data-holdout.csv`](../bench/results-data-holdout.csv) and [`results-data-dev.csv`](../bench/results-data-dev.csv).
+
+## Real screenshots
+
+*December 2026.* Every result above comes from rendered images. These come from screenshots of a real editor. Each snippet of the regenerated sets (the ones in [A local AI model](#a-local-ai-model)) was opened in VS Code 1.151 on a MacBook Air M4, captured as that window alone, and cropped to the code with a small margin, like a loose drag over it ([`bench/capture_real.py`](../bench/capture_real.py)). Each set has its own editor setups, so no setup appears in two sets, and the held-out set was captured last. Squint was the same build for real and rendered images.
+
+| Set | Editor setups | Squint CER | Lines exact | Snippet exact | Parses | Apple Vision CER | Live Text CER |
+|---|---|---|---|---|---|---|---|
+| Development (40) | Dark Modern, Menlo 12; Light Modern, Monaco 14 | 5.5% | 56% | 2/40 | 5/40 | 17.3% | 22.1% |
+| Test (40) | Solarized Dark, Menlo 15; Quiet Light, Courier New 14, no line numbers | 2.8% | 63% | 1/40 | 11/40 | 15.7% | 20.6% |
+| Held-out (32) | Monokai, Andale Mono 16; Light+, Monaco 13, no line numbers | 2.1% | 74% | 3/32 | 10/32 | 16.9% | 19.8% |
+
+Squint beat Apple Vision and Live Text on 108 of the 112 real screenshots.
+
+**The same snippets, real against rendered** (Squint):
+
+| Set | Character errors | Snippet exact | Parses | Real worse / better per image |
+|---|---|---|---|---|
+| Development | 5.5% vs 2.3% | 2 vs 6 | 5 vs 12 | 25 / 11 (p = 0.03) |
+| Test | 2.8% vs 2.1% | 1 vs 10 | 11 vs 18 | 28 / 11 (p = 0.01) |
+| Held-out | 2.1% vs 2.4% | 3 vs 2 | 10 vs 7 | 10 / 18 (p = 0.18) |
+
+- **On the test set, real screenshots were clearly worse.** Exact snippets fell from 10 to 1. On the held-out set there was no difference beyond chance.
+- **The editor setup mattered more than real against rendered.** Squint's character errors ranged from 1.9% (Quiet Light) to 5.5% (Light Modern) by setup.
+- **What a real editor adds,** found on the development set only, so test and held-out stay untouched:
+  - **The current line.** VS Code highlights line 1. On 5 of the 40 development screenshots, Squint kept its line number "1", which shifted every line's indentation.
+  - **Indent guides.** On 12 of the 20 JavaScript development screenshots, a guide was read as a letter in front of the code, as in `Qif(value == null` for `if (value === null`.
+  - **The editor's own text rendering,** with misreads such as `const` read as `fonst`.
+- **Limits:** one editor, one Mac and display, and windows captured directly. There was no video compression or scaling, and the crops were computed, not dragged by a person.
+
+Per-image scores: [`bench/results-data-real.csv`](../bench/results-data-real.csv), [`results-data-real-holdout.csv`](../bench/results-data-real-holdout.csv) and [`results-data-real-dev.csv`](../bench/results-data-real-dev.csv). The screenshots contain the benchmark's code, so they stay out of the repository, like the rendered ones.
 
 ## Hindi and English
 
@@ -273,7 +304,7 @@ Not built: a second Vision pass on every capture for at most 2 of 40 snippets. T
 
 ## Threats to validity
 
-- **Rendered, not captured.** The screenshots are realistic renders, not captures of real apps or real videos. Real captures add UI clutter, anti-aliasing quirks, scaling and selection mistakes. The next step is scoring real screenshots from users.
+- **Mostly rendered, not captured.** Most screenshots are realistic renders, not captures of real apps or real videos. Real captures add UI clutter, anti-aliasing quirks, scaling and selection mistakes. A first [real-screenshot benchmark](#real-screenshots) covers one editor, VS Code; screenshots from users and videos are still to come.
 - **The held-out set is mostly Python** (20 of 22), because the pool of eligible JavaScript functions had already been used by the other sets.
 - **One AI model, careful instructions.** Claude was given precise transcription rules and time to measure spacing. Quick chat use, other models or free tiers may do worse. That wasn't measured.
 - **Two languages.** Results may differ for C-family code, Rust, SQL or shell output.

@@ -16,7 +16,7 @@
 
 </div>
 
-**Status:** release 0.3.0 · 73 tests in 14 suites · last green CI run, with 71 of them, on commit [`085d4d3`](https://github.com/Dhruv-Sharma29/Squint/commit/085d4d3) (27 December 2026) · benchmark done on rendered screenshots. Not done yet: the [user check](docs/06-roadmap.md#success-metrics) and a benchmark on real screenshots.
+**Status:** release 0.3.0 · 79 tests in 15 suites · last green CI run, with 71 of them, on commit [`085d4d3`](https://github.com/Dhruv-Sharma29/Squint/commit/085d4d3) (27 December 2026) · benchmark done on rendered screenshots. Real screenshots measured in one editor so far. Not done yet: the [user check](docs/06-roadmap.md#success-metrics), and real screenshots from other apps and videos.
 
 - **Code keeps its shape.** Squint keeps the indentation, blank lines and closing brackets that other OCR throws away, and drops the line numbers you never wanted.
 - **Scope:** a menu-bar app for macOS 14 or later. The benchmark covers Python and JavaScript.
@@ -56,13 +56,14 @@ Vision returns boxes of text. Squint removes any line-number column (even when V
 
 ## Results
 
-All numbers come from [Evaluation](docs/04-evaluation.md). The images are rendered screenshots of real Python and JavaScript functions, not captures of real apps.
+All numbers come from [Evaluation](docs/04-evaluation.md). The images are rendered screenshots of real Python and JavaScript functions, except in the real-screenshot row.
 
 | Result | Squint | Compared with | Source |
 |---|---|---|---|
 | Character errors, test set (40 images) | **3.0%** | 16.7% for Apple Vision with default settings | [Test set](docs/04-evaluation.md#test-set-40-images) |
 | Character errors, fresh held-out set (22 images, built after all development) | **2.1%** | 17.5% for Apple Vision with default settings | [Fresh held-out set](docs/04-evaluation.md#fresh-held-out-set-22-images) |
 | Snippets that parse as captured | 11 of 40 test, 10 of 22 held-out | 0 for Apple Vision on both sets | [Current results](docs/04-evaluation.md#current-results) |
+| Real screenshots of VS Code, same functions (test set, 40) | 2.8% character errors, 11 of 40 parse | 15.7% for Apple Vision with default settings; 2.1% and 18 of 40 for Squint on the rendered images | [Real screenshots](docs/04-evaluation.md#real-screenshots) |
 | AI chat assistant (Claude), test set | 3.0% character errors | 0.0%: every image transcribed perfectly | [Test set](docs/04-evaluation.md#test-set-40-images) |
 | Speed, on Apple silicon | 0.14 s per recognition in a running app; a cold one-off `squint` run took 0.43 s at the median and 0.48 s at the 95th percentile | | [Current results](docs/04-evaluation.md#current-results) |
 | Local 4B vision model (Qwen3-VL 4B) on a MacBook Air M4 with 16 GB, held-out set regenerated with Python 3.15 and npm 11 (32 images) | 7 of 32 parse, 0.14 s per capture | 25 of 32 parse, at a median of 9.4–14.4 s per capture | [A local AI model](docs/04-evaluation.md#a-local-ai-model) |
@@ -143,7 +144,7 @@ Released 25 October 2026. The full list is in the [changelog](CHANGELOG.md).
 
 - **Not the most accurate option.** An AI chat assistant transcribed every test image perfectly. A local 4B vision model made 25 of 32 held-out snippets parse against Squint's 7, at 9.4–14.4 s per capture. Squint's case against AI chat is speed, privacy and cost, not accuracy. Squint adds nothing that isn't on screen, so its errors are visible misreads rather than plausible code. See [What the results mean](docs/04-evaluation.md#what-the-results-mean).
 - **Most captures still need a small fix before they run.** 11 of 40 test snippets (28%) and 10 of 22 held-out snippets (45%) parse as captured; the target is nine in ten. Dropped `=` and `_` are the largest error left. See the [open goal](docs/06-roadmap.md#open-goals).
-- **Rendered images only.** Every number so far comes from rendered screenshots, not captures of real apps or real videos. See [Threats to validity](docs/04-evaluation.md#threats-to-validity).
+- **Mostly rendered images.** Real screenshots were measured in one editor, VS Code, captured directly. On the test set they were worse than rendered images of the same code: 1 exact snippet of 40 against 10. Video frames and other apps aren't measured yet. See [Real screenshots](docs/04-evaluation.md#real-screenshots).
 - **Two languages.** Only Python and JavaScript were measured. Results may differ for C-family code, Rust, SQL or shell output.
 - **No user check yet.** The check, in which five target users capture snippets from their own material, hasn't run. See [Success metrics](docs/06-roadmap.md#success-metrics).
 - **Monospaced code.** Indentation and spacing assume monospaced text. The full list is in [Known limitations](docs/03-architecture.md#known-limitations).
