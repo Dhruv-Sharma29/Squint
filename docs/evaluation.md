@@ -141,14 +141,19 @@ These sets were regenerated with Python 3.15 and npm 11, so they aren't the imag
 
 | Set | System | Character error rate | Lines exact | Snippet exact | Parses |
 |---|---|---|---|---|---|
-| Test (40) | **Squint** | **2.1%** | **73%** | 10/40 | 18/40 |
-| | Qwen3-VL 4B | 4.4% | 57% | **13/40** | **38/40** |
-| Held-out (32) | **Squint** | **2.4%** | **71%** | 2/32 | 7/32 |
-| | Qwen3-VL 4B | 4.7% | 57% | **10/32** | **25/32** |
-| Renamed (37) | **Squint** | **2.8%** | **69%** | 6/37 | 13/37 |
-| | Qwen3-VL 4B | 4.6% | 57% | **13/37** | **37/37** |
+| Test (40) | Squint | 2.1% | 73% | 10/40 | 18/40 |
+| | Qwen3-VL 4B | 4.4% | 57% | 13/40 | **38/40** |
+| | Hybrid | **1.3%** | **75%** | **17/40** | 36/40 |
+| Held-out (32) | Squint | 2.4% | 71% | 2/32 | 7/32 |
+| | Qwen3-VL 4B | 4.7% | 57% | 10/32 | **25/32** |
+| | Hybrid | **1.2%** | **74%** | **14/32** | 24/32 |
+| Renamed (37) | Squint | 2.8% | 69% | 6/37 | 13/37 |
+| | Qwen3-VL 4B | 4.6% | 57% | 13/37 | **37/37** |
+| | Hybrid | **1.7%** | **78%** | **18/37** | **37/37** |
 
-Per image, neither system was reliably better on character errors (held-out: Squint better on 17, worse on 13, p = 0.58). Apple Vision and Live Text scored 14.6–19.4% on these sets, as before.
+*Hybrid* is the model's text with each line's indentation taken from Squint's output, which Squint measures from the pixels ([`bench/hybrid.py`](../bench/hybrid.py)); see below.
+
+Per image, neither Squint nor the model was reliably better on character errors (held-out: Squint better on 17, worse on 13, p = 0.58). Apple Vision and Live Text scored 14.6–19.4% on these sets, as before.
 
 **Why the two measures disagree:**
 
@@ -158,7 +163,15 @@ Per image, neither system was reliably better on character errors (held-out: Squ
 - **No sign of memorization.** Its error rate on renamed identifiers (4.6%) was about the same as on the original code (4.4%).
 - **Speed:** a median of **9.4–14.4 s** per capture with the model already loaded, and 16–25 s at the 95th percentile. Squint takes 0.14 s. The slowest set was measured while the laptop was hot. Sustained runs heated the fanless Mac enough that the benchmark had to pause 15–45 s between images.
 
-**What it means:** Squint is no longer clearly the most accurate on-device option. A free 4B model that runs on a 16 GB Mac produces code that parses more than three times as often (25 vs 7 of 32 held-out snippets). Squint is 70–100× faster, needs no 3.3 GB download, keeps indentation exactly, and never rewrites code into something that wasn't there. A model used as an opt-in, slower mode is worth considering; see the [roadmap](roadmap.md#open-goals). Not measured: combining the model's characters with Squint's pixel-measured indentation, other models, and real screenshots.
+**The hybrid: the model's characters, Squint's indentation.** Lines are matched by their text, ignoring whitespace, and each of the model's lines takes the indentation of its match in Squint's output. Text processing only: no extra model run, and no tuned settings.
+
+- It **cut Squint's character errors by 40–50%** on every set (held-out 2.4% → 1.2%, test 2.1% → 1.3%). It beat Squint on 25 held-out images and lost on 3 (sign test, p = 3 × 10⁻⁵).
+- **Exact snippets** rose to 14 of 32 held-out, against Squint's 2 and the model's 10.
+- It parsed 24 of 32 held-out snippets, against the model's 25. The difference is where Squint itself measured one line's indentation wrong, which the hybrid inherits (4 images over all sets).
+- It still takes the model's time, about 10 s, and it keeps the model's rewrites, such as the template literal above.
+- **Caveat:** the idea came from looking at these sets' outputs, so they're no longer untouched for it. It has no parameters that were tuned on them, but it should be confirmed on fresh images before anything ships.
+
+**What it means:** Squint is no longer clearly the most accurate on-device option. A free 4B model that runs on a 16 GB Mac produces code that parses more than three times as often (25 vs 7 of 32 held-out snippets). Squint is 70–100× faster, needs no 3.3 GB download, keeps indentation exactly, and never rewrites code into something that wasn't there. A model used as an opt-in, slower mode is worth considering, and the hybrid is the strongest form measured so far; see the [roadmap](roadmap.md#open-goals). Not measured: other models, fresh images for the hybrid, and real screenshots.
 
 ## How Squint got here
 

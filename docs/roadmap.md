@@ -149,7 +149,7 @@ This is where Squint wins. Work in order of measured impact: re-rank this list u
 |---|---|
 | An on-device recognition model trained on code screenshots | The most direct fix; needs training data and must stay fast (under 1 s) and private |
 | A larger labelled dataset: more languages, themes, fonts and real captures | Makes every measurement trustworthy and is needed to train the model above |
-| Opt-in clean-up by a language model, preferably on-device | See [Not planned](#not-planned); must never change code that was read correctly. **Measured:** Qwen3-VL 4B parsed 25 of 32 held-out snippets against Squint's 7, at 9–14 s per capture on an M4 MacBook Air, but it changed indentation and sometimes rewrote code. One untested option: keep the model's characters and Squint's indentation measured from the pixels. |
+| Opt-in clean-up by a language model, preferably on-device | See [Not planned](#not-planned); must never change code that was read correctly. **Measured:** Qwen3-VL 4B parsed 25 of 32 held-out snippets against Squint's 7, at 9–14 s per capture on an M4 MacBook Air, but it changed indentation and sometimes rewrote code. **The hybrid** (the model's characters with Squint's indentation measured from the pixels) halved Squint's character errors on the held-out set (2.4% → 1.2%) and made 14 of 32 snippets exact, against 2. It still takes about 10 s and keeps the model's rewrites, and it needs confirming on fresh images. |
 
 **Measured and not built:** choosing among Vision's alternative readings. Its ceiling on the development set is 2 more snippets parsing out of 40, at the cost of a second recognition pass; see [Evaluation](evaluation.md#how-squint-got-here).
 
@@ -182,7 +182,7 @@ Measured on the 40-image test set (rendered screenshots) after Phase 2, October 
 |---|---|
 | Apple improves Live Text for code | Keep the advantage measurable and public through the benchmark; parse-guided repair is hard to copy |
 | AI chat is more accurate | Compete on speed, privacy and cost; consider an opt-in on-device model (see [Not planned](#not-planned)) |
-| A local AI model makes more snippets parse | Compete on speed (70–100× faster), exact indentation and never rewriting code; measure a model's characters combined with Squint's indentation before deciding on an opt-in mode |
+| A local AI model makes more snippets parse | Compete on speed (70–100× faster), exact indentation and never rewriting code; the hybrid of a model's characters and Squint's indentation is the strongest opt-in mode measured so far; confirm it on fresh images first |
 | Reported macOS 27 Vision regression | Move to the Swift `RecognizeTextRequest` API (macOS 15+) if it shows up |
 | Overfitting repair rules to the benchmark | Strict held-out split, grouped by source; add new screenshots every release |
 | ⌘⇧2 clash with TextSniper | **Resolved:** custom shortcut in Settings, and the clash is reported |

@@ -55,6 +55,7 @@ python3 bench/score.py bench/data-novel
 
 ```sh
 VLM_PAUSE=15 python3 bench/vlm.py bench/data qwen3-vl:4b-instruct qwen3vl-4b
+python3 bench/hybrid.py bench/data   # the model's text with Squint's indentation: outputs/<id>.hybrid.txt
 python3 bench/score.py bench/data
 ```
 
