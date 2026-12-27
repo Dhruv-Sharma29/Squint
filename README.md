@@ -166,7 +166,7 @@ Homebrew builds Squint on your Mac in about 20 seconds, so there are no Gatekeep
 ## Private by design
 
 - Recognition uses Apple's on-device Vision framework. Squint makes **no network requests**.
-- Each screenshot exists only as a temporary file, and is **deleted as soon as it has been read**.
+- Each screenshot exists only as a temporary file, and is **deleted as soon as it has been read**. The last capture's image is also kept in memory, never on disk, so you can report a bad capture. The next capture replaces it, and it's gone when Squint quits.
 - No account, no analytics, no crash reporting. The only permission it asks for is Screen Recording.
 
 ## Under the hood

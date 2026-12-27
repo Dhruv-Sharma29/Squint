@@ -26,10 +26,12 @@ struct CaptureModelTests {
     private struct OverlayOpened: Error {}
 
     private func makeModel(screenAccess: Bool = true, openLink: @escaping @MainActor (URL) -> Void = { _ in },
+                           chooseReportFolder: @escaping @MainActor (String) -> URL? = { _ in nil },
                            capture: @escaping @MainActor () async throws -> URL?) throws -> CaptureModel {
         let defaults = try #require(UserDefaults(suiteName: suite))
         return CaptureModel(preferences: Preferences(defaults: defaults), pasteboard: pasteboard,
-                            screenAccess: { screenAccess }, captureRegion: capture, openLink: openLink, registersHotKey: false)
+                            screenAccess: { screenAccess }, captureRegion: capture, openLink: openLink,
+                            chooseReportFolder: chooseReportFolder, registersHotKey: false)
     }
 
     private func indents(_ text: String?) -> [Int]? {
@@ -49,6 +51,46 @@ struct CaptureModelTests {
         #expect(model.status == .copied)
         #expect(!model.isBusy)
         #expect(!FileManager.default.fileExists(atPath: screenshot.path(percentEncoded: false))) // private data deleted
+    }
+
+    @Test func reportsTheLastCaptureToAFolderTheUserPicks() async throws {
+        defer { pasteboard.releaseGlobally() }
+        let folder = URL.temporaryDirectory.appending(path: "squint-report-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        var suggested: String?
+        var opened: [URL] = []
+        let model = try makeModel(openLink: { opened.append($0) }, chooseReportFolder: { suggested = $0; return folder }) {
+            try CodeImage.write(Self.code)
+        }
+        #expect(model.lastCapture == nil)
+
+        let text = try #require(await model.capture())
+        model.reportLastCapture()
+
+        #expect(suggested?.hasPrefix("Squint report ") == true)
+        let image = try Data(contentsOf: folder.appending(path: "capture.png"))
+        #expect(image.starts(with: [0x89, 0x50, 0x4E, 0x47])) // the screenshot itself, as PNG
+        #expect(try String(contentsOf: folder.appending(path: "squint.txt"), encoding: .utf8) == text)
+        #expect(try String(contentsOf: folder.appending(path: "correct.txt"), encoding: .utf8) == text)
+        let readme = try String(contentsOf: folder.appending(path: "README.txt"), encoding: .utf8)
+        #expect(readme.contains("Nothing has been sent anywhere"))
+        #expect(readme.contains("Code Mode: on"))
+        #expect(opened == [folder]) // shown in Finder
+    }
+
+    @Test func cancellingTheReportPanelSavesNothing() async throws {
+        defer { pasteboard.releaseGlobally() }
+        var opened: [URL] = []
+        let model = try makeModel(openLink: { opened.append($0) }, chooseReportFolder: { _ in nil }) {
+            try CodeImage.write(Self.code)
+        }
+        await model.capture()
+        #expect(model.lastCapture != nil)
+
+        model.reportLastCapture()
+
+        #expect(opened.isEmpty)
+        #expect(model.status == .copied) // no error either
     }
 
     @Test func opensTheFirstLinkOnlyWhenAsked() async throws {

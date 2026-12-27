@@ -6,6 +6,7 @@
 - [Spotlight, Siri and Shortcuts](#spotlight-siri-and-shortcuts)
 - [QR codes and barcodes](#qr-codes-and-barcodes)
 - [Clipboard images](#clipboard-images)
+- [Reporting a bad capture](#reporting-a-bad-capture)
 - [Links and automation](#links-and-automation)
 - [Command-line tool](#command-line-tool)
 - [Tips for best results](#tips-for-best-results)
@@ -91,6 +92,12 @@ Select a QR code or barcode, and its contents (for example a URL) are copied. If
 ## Clipboard images
 
 Copied a screenshot from a chat or browser, or an image file in Finder? Choose **Read Clipboard Image** from the menu, or open `squint://clipboard`. Squint reads the image and replaces the clipboard with the text it finds. A copied file is read from a temporary copy, so the original is never changed.
+
+## Reporting a bad capture
+
+When a capture comes out wrong, choose **Report Last Capture…** from the menu and pick where to save. Squint saves a folder with the screenshot (`capture.png`), what it read (`squint.txt`), a copy to correct (`correct.txt`), and a README with your Squint and macOS versions. Edit `correct.txt` to match what was on screen, check the screenshot for anything private, then zip the folder and attach it to a [Bad capture issue](https://github.com/Dhruv-Sharma29/Squint/issues/new?template=bad-capture.md). Nothing is sent anywhere unless you share it.
+
+The item appears after a capture or a clipboard image. Squint keeps only the last capture's image, in memory: the next capture replaces it, and quitting Squint discards it. Tables can't be reported this way yet.
 
 ## Links and automation
 

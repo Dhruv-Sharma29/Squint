@@ -44,6 +44,10 @@ struct MenuContent: View {
                 Button("Clear History", action: model.history.clear)
             }
         }
+        if model.lastCapture != nil {
+            Button("Report Last Capture…", systemImage: "exclamationmark.bubble", action: model.reportLastCapture)
+                .disabled(model.isBusy)
+        }
 
         switch model.status {
         case .failed(let message):

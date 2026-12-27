@@ -4,6 +4,10 @@ All notable changes to Squint are recorded here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Added
+
+- **Report Last Capture:** after a capture, the menu can save it to a folder you pick: the screenshot, what Squint read, a copy to correct, and a README with your Squint and macOS versions, ready to attach to a new "Bad capture" issue. Nothing is sent anywhere. To make this possible, the last capture's image stays in memory (never on disk) until the next capture or until Squint quits.
+
 ### Changed
 
 - **Screen Recording after an update:** the menu, Settings and the VoiceOver message now explain what to do when Squint is still switched on in the Screen Recording list but can't capture: remove it with −, then add it again. Ad-hoc signed builds lose the permission on every update. Only signing with a Developer ID fixes this, which needs a paid account.

@@ -9,6 +9,13 @@ final class CaptureModel {
         case failed(String)
     }
 
+    /// The last capture's image and what Squint read from it, for Report Last Capture.
+    struct LastCapture: Sendable {
+        let image: Data
+        var text: String
+        let codeMode: Bool
+    }
+
     /// The longest message the menu shows; longer ones are cut, while VoiceOver still announces them in full.
     static let menuMessageLimit = 48
 
@@ -23,6 +30,10 @@ final class CaptureModel {
     /// True from the moment a capture starts until its text is copied; a second request meanwhile is ignored.
     private(set) var isBusy = false
 
+    /// Kept in memory only, so a bad capture can be reported: never written to disk unless the user saves a report,
+    /// replaced by the next capture, and gone when Squint quits.
+    private(set) var lastCapture: LastCapture?
+
     /// SF Symbol shown briefly in place of the logo after a capture; nil while idle.
     var statusSymbol: String? {
         switch status {
@@ -36,6 +47,7 @@ final class CaptureModel {
     @ObservationIgnored private let screenAccess: @MainActor () -> Bool
     @ObservationIgnored private let captureRegion: @MainActor () async throws -> URL?
     @ObservationIgnored private let openLink: @MainActor (URL) -> Void
+    @ObservationIgnored private let chooseReportFolder: @MainActor (String) -> URL?
 
     /// The defaults are the real system; tests pass a private pasteboard and a stand-in for the selection overlay.
     init(preferences: Preferences = Preferences(),
@@ -44,6 +56,7 @@ final class CaptureModel {
          screenAccess: @escaping @MainActor () -> Bool = CaptureModel.requestScreenAccess,
          captureRegion: @escaping @MainActor () async throws -> URL? = { try await ScreenCapture.region() },
          openLink: @escaping @MainActor (URL) -> Void = { NSWorkspace.shared.open($0) },
+         chooseReportFolder: @escaping @MainActor (String) -> URL? = { CaptureReport.chooseFolder(named: $0) },
          registersHotKey: Bool = true) {
         self.preferences = preferences
         self.history = history
@@ -51,6 +64,7 @@ final class CaptureModel {
         self.screenAccess = screenAccess
         self.captureRegion = captureRegion
         self.openLink = openLink
+        self.chooseReportFolder = chooseReportFolder
         if registersHotKey {
             hotKeyAvailable = registerHotKey(preferences.shortcut)
         }
@@ -193,8 +207,11 @@ final class CaptureModel {
     }
 
     private func recognize(_ image: URL, code: Bool) async -> String? {
+        // Set before reading, so a failed reading can be reported too and an older capture never is.
+        lastCapture = (try? Data(contentsOf: image)).map { LastCapture(image: $0, text: "", codeMode: code) }
         do {
             let read = try await Self.read(image, code: code, language: preferences.language, words: preferences.customWords)
+            lastCapture?.text = read // this capture's own reading: not joined with a scroll capture, not wrapped in Markdown
             guard !read.isEmpty else {
                 fail(String(localized: "No text found. Try a larger area."))
                 return nil
@@ -212,6 +229,18 @@ final class CaptureModel {
         } catch {
             fail(error.localizedDescription)
             return nil
+        }
+    }
+
+    /// Saves the last capture to a folder the user picks, then shows it in Finder. Nothing is sent anywhere.
+    func reportLastCapture() {
+        guard let lastCapture, let folder = chooseReportFolder(CaptureReport.suggestedName()) else { return }
+        do {
+            try CaptureReport.write(lastCapture, language: preferences.language, to: folder)
+            openLink(folder) // opening a folder shows it in Finder
+            announce(String(localized: "Saved the capture report"))
+        } catch {
+            fail(error.localizedDescription)
         }
     }
 
