@@ -8,12 +8,21 @@ how Squint does on them, so results on this set are test results, not tuning res
     python3 bench/make_dataset.py           ->  bench/data/truth/<id>.txt and bench/data/manifest.json
     python3 bench/make_dataset.py --novel   ->  bench/data-novel/: the same snippets with every identifier
                                                 consistently renamed, so no model can recall the code from training
+
+The snippets depend on the installed Python and npm, so a set is pinned: bench/sets/<set>.json records each
+snippet's source file, line range and SHA-256, and the versions it came from (no code: only where to find it).
+
+    python3 bench/make_dataset.py --pin bench/data                ->  bench/sets/data.json
+    python3 bench/make_dataset.py --from bench/sets/data.json     ->  bench/data/ again, or a clear error naming
+                                     [--out <dir>]                    the versions needed if the sources differ
 """
 import ast
 import builtins
+import hashlib
 import io
 import json
 import keyword
+import platform
 import random
 import re
 import subprocess
@@ -30,6 +39,7 @@ MIN_LINES, MAX_LINES, MAX_WIDTH = 6, 22, 84
 MAX_PER_FILE = 2
 
 DATA = Path(__file__).parent / "data"
+PINS = Path(__file__).parent / "sets"
 THEMES = ["dark-plus", "light-plus", "github-light", "monokai", "solarized-dark", "one-dark"]
 FONTS = ["SF Mono", "Menlo", "Monaco", "Courier New", "Andale Mono", "PT Mono"]
 SIZES = [12, 13, 14, 16, 18, 20]
@@ -40,8 +50,17 @@ def usable(lines):
             and all(len(line) <= MAX_WIDTH and line.isascii() and "\t" not in line for line in lines))
 
 
+def stdlib_root():
+    return Path(sysconfig.get_paths()["stdlib"])
+
+
+def npm_root():
+    """npm's own package folder; JavaScript sources are recorded relative to it, such as lib/commands/ls.js."""
+    return Path(subprocess.check_output(["npm", "root", "-g"], text=True).strip()) / "npm"
+
+
 def python_snippets():
-    stdlib = Path(sysconfig.get_paths()["stdlib"])
+    stdlib = stdlib_root()
     for path in sorted(stdlib.glob("*.py")) + sorted(stdlib.glob("*/*.py")):
         if any(part in {"test", "tests", "idlelib", "site-packages", "turtledemo"} for part in path.parts):
             continue
@@ -60,7 +79,7 @@ def python_snippets():
 
 
 def javascript_snippets():
-    root = Path(subprocess.check_output(["npm", "root", "-g"], text=True).strip()) / "npm" / "lib"
+    root = npm_root() / "lib"
     start = re.compile(r"^\s*(async\s+)?function\s*\*?\s*\w+\s*\(|^\s*(const|let)\s+\w+\s*=\s*(async\s*)?\([^)]*\)\s*=>\s*\{\s*$")
     for path in sorted(root.rglob("*.js")):
         lines = path.read_text(encoding="utf-8").splitlines()
@@ -198,15 +217,14 @@ def renamed_javascript(code, rng):
     return code
 
 
-def make_novel():
+def make_novel(base=DATA, novel=DATA.parent / "data-novel"):
     """The same snippets and rendering settings, with every identifier renamed. Snippets whose renamed version
     doesn't parse are kept unchanged and flagged in the manifest."""
     rng = random.Random(SEED + 1)
-    novel = DATA.parent / "data-novel"
     (novel / "truth").mkdir(parents=True, exist_ok=True)
-    manifest = json.loads((DATA / "manifest.json").read_text())
+    manifest = json.loads((base / "manifest.json").read_text())
     for item in manifest:
-        code = (DATA / "truth" / f"{item['id']}.txt").read_text(encoding="utf-8").rstrip("\n")
+        code = (base / "truth" / f"{item['id']}.txt").read_text(encoding="utf-8").rstrip("\n")
         python = item["language"] == "python"
         candidate = renamed_python(code, rng) if python else renamed_javascript(code, rng)
         item["renamed"] = candidate != code and (python_parses(candidate) if python else javascript_parses(candidate))
@@ -215,7 +233,115 @@ def make_novel():
     print(f"{sum(item['renamed'] for item in manifest)} of {len(manifest)} snippets renamed -> {novel}")
 
 
+def extract(lines, first, last):
+    """The snippet at 1-based lines first..last, cut the way the snippet finders above cut it."""
+    return textwrap.dedent("\n".join(lines[first - 1:last])).rstrip()
+
+
+def locate(snippet, lines):
+    """The (first, last) lines of `lines` that `extract` turns into `snippet`, or None."""
+    count, head = snippet.count("\n") + 1, snippet.split("\n")[0].strip()
+    for first in range(1, len(lines) - count + 2):
+        if lines[first - 1].strip() == head and extract(lines, first, first + count - 1) == snippet:
+            return first, first + count - 1
+    return None
+
+
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def versions():
+    tool = lambda *command: subprocess.check_output(command, text=True).strip()
+    return {"python": platform.python_version(), "npm": tool("npm", "--version"), "node": tool("node", "--version")}
+
+
+def read_set(folder):
+    manifest = json.loads((folder / "manifest.json").read_text())
+    return manifest, {item["id"]: (folder / "truth" / f"{item['id']}.txt").read_text(encoding="utf-8").rstrip("\n")
+                      for item in manifest}
+
+
+def write_pin(folder):
+    """bench/sets/<set>.json for a set on disk. A renamed set records only hashes: it's rebuilt from its base set."""
+    manifest, truth = read_set(folder)
+    pin = {"set": folder.name, **versions(), "items": []}
+    renamed = "renamed" in manifest[0]
+    if renamed:
+        pin["base"] = "data"  # make_novel renames bench/data
+    roots = {"python": stdlib_root(), "javascript": npm_root()}
+    for item in manifest:
+        entry = dict(item)
+        if not renamed:
+            span = locate(truth[item["id"]], (roots[item["language"]] / item["source"]).read_text(encoding="utf-8").splitlines())
+            if span is None:
+                sys.exit(f"{folder.name}/{item['id']}: not found in {item['source']}")
+            entry["lines"] = list(span)
+        entry["sha256"] = digest(truth[item["id"]])
+        pin["items"].append(entry)
+    PINS.mkdir(exist_ok=True)
+    (PINS / f"{folder.name}.json").write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(manifest)} snippets pinned -> {PINS / (folder.name + '.json')}")
+
+
+def mismatch_error(pin_file, pin, bad, total):
+    here = versions()
+    same = all(pin[tool] == here[tool] for tool in here)
+    hint = ("The versions match, so the source files or the pin itself have changed." if same
+            else "Install those versions to rebuild this set.")
+    return (f"{pin_file}: {len(bad)} of {total} snippets don't match (first: {bad[0]}). The pin was made with "
+            f"Python {pin['python']}, npm {pin['npm']} and node {pin['node']}; this Mac has Python {here['python']}, "
+            f"npm {here['npm']} and node {here['node']}. {hint}")
+
+
+def from_pin(pin_file, out=None):
+    """Rebuilds a pinned set's truth/*.txt and manifest.json, or exits naming the versions it needs."""
+    pin_file = Path(pin_file)
+    pin = json.loads(pin_file.read_text())
+    out = Path(out) if out else DATA.parent / pin["set"]
+    if "base" in pin:
+        with tempfile.TemporaryDirectory() as base:
+            from_pin(pin_file.parent / f"{pin['base']}.json", base)
+            make_novel(Path(base), out)
+        _, truth = read_set(out)
+        bad = [item["id"] for item in pin["items"] if digest(truth[item["id"]]) != item["sha256"]]
+        if bad:
+            sys.exit(mismatch_error(pin_file, pin, bad, len(pin["items"])))
+        return
+    roots = {"python": stdlib_root(), "javascript": npm_root()}
+    snippets, bad = {}, []
+    for item in pin["items"]:
+        path = roots[item["language"]] / item["source"]
+        lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+        snippets[item["id"]] = extract(lines, *item["lines"])
+        if digest(snippets[item["id"]]) != item["sha256"]:
+            bad.append(f"{item['id']}, {item['source']} lines {item['lines'][0]}-{item['lines'][1]}")
+    if bad:
+        sys.exit(mismatch_error(pin_file, pin, bad, len(pin["items"])))
+    (out / "truth").mkdir(parents=True, exist_ok=True)
+    for item_id, snippet in snippets.items():
+        (out / "truth" / f"{item_id}.txt").write_text(snippet + "\n", encoding="utf-8")
+    manifest = [{key: value for key, value in item.items() if key not in ("lines", "sha256")} for item in pin["items"]]
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(manifest)} snippets -> {out}")
+
+
+def self_check():
+    lines = ["class A:", "    @cache", "    def f(self):", "", "        return 1  ", "x = 2"]
+    snippet = "@cache\ndef f(self):\n\n    return 1"
+    assert extract(lines, 2, 5) == snippet
+    assert locate(snippet, lines) == (2, 5)
+    assert locate("def g():\n    pass", lines) is None
+    assert digest(snippet) != digest(snippet + " ")
+
+
 def main():
+    self_check()
+    if "--pin" in sys.argv:
+        return write_pin(Path(sys.argv[sys.argv.index("--pin") + 1]))
+    if "--from" in sys.argv:
+        out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None
+        return from_pin(sys.argv[sys.argv.index("--from") + 1], out)
     if "--novel" in sys.argv:
         return make_novel()
     # --dev: a development set for tuning, with a different seed and no snippet shared with the test set.

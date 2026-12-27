@@ -1,0 +1,688 @@
+{
+  "set": "data",
+  "python": "3.15.3",
+  "npm": "11.20.0",
+  "node": "v26.12.1",
+  "items": [
+    {
+      "id": "py-01",
+      "language": "python",
+      "source": "collections/__init__.py",
+      "theme": "github-light",
+      "font": "Courier New",
+      "size": 13,
+      "line_numbers": false,
+      "line_height": 1.23,
+      "padding": 21,
+      "condition": "video-1080p",
+      "lines": [
+        1219,
+        1224
+      ],
+      "sha256": "25e5134cc9c29e81720ea15aa7cfa4889f601fe77daa9698c54d1cf992ce4306"
+    },
+    {
+      "id": "py-02",
+      "language": "python",
+      "source": "mailbox.py",
+      "theme": "light-plus",
+      "font": "Menlo",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.55,
+      "padding": 24,
+      "condition": "screenshot",
+      "lines": [
+        1307,
+        1319
+      ],
+      "sha256": "f3f9ef7eb826d8c151ba92eaabc9e419d28637196bf0a67aec3e1f3ba269f3b8"
+    },
+    {
+      "id": "py-03",
+      "language": "python",
+      "source": "urllib/request.py",
+      "theme": "light-plus",
+      "font": "Andale Mono",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.4,
+      "padding": 33,
+      "condition": "screenshot",
+      "lines": [
+        598,
+        607
+      ],
+      "sha256": "7afcc3f76940ae3953a2aa98a27cd076ddafff7512303da715719e3630b3951b"
+    },
+    {
+      "id": "py-04",
+      "language": "python",
+      "source": "mailbox.py",
+      "theme": "dark-plus",
+      "font": "Menlo",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.44,
+      "padding": 39,
+      "condition": "video-720p",
+      "lines": [
+        609,
+        620
+      ],
+      "sha256": "208046f3e9c6416b32fc6ad28ac2f3c7c8582f74d31af119aa4b9b8abb3a25a7"
+    },
+    {
+      "id": "py-05",
+      "language": "python",
+      "source": "shutil.py",
+      "theme": "monokai",
+      "font": "Monaco",
+      "size": 18,
+      "line_numbers": true,
+      "line_height": 1.23,
+      "padding": 32,
+      "condition": "video-720p",
+      "lines": [
+        1052,
+        1059
+      ],
+      "sha256": "62ea980d8417ef54d46e6f711c6fb7e9b368ae42a536c2861d4a2a67e2d109b4"
+    },
+    {
+      "id": "py-06",
+      "language": "python",
+      "source": "xmlrpc/client.py",
+      "theme": "light-plus",
+      "font": "Courier New",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.23,
+      "padding": 12,
+      "condition": "screenshot",
+      "lines": [
+        1118,
+        1124
+      ],
+      "sha256": "e36dc6b020e6c842270ee0af5f9cd488d2c671ff2d6f2957da11e132e7babbe4"
+    },
+    {
+      "id": "py-07",
+      "language": "python",
+      "source": "symtable.py",
+      "theme": "light-plus",
+      "font": "Courier New",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.25,
+      "padding": 24,
+      "condition": "video-1080p",
+      "lines": [
+        143,
+        155
+      ],
+      "sha256": "4f5967cd4c6b8abc966ef15620f6797041132e58ae4fa9bbf7d5e5047f1b87bc"
+    },
+    {
+      "id": "py-08",
+      "language": "python",
+      "source": "tkinter/filedialog.py",
+      "theme": "one-dark",
+      "font": "PT Mono",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.34,
+      "padding": 35,
+      "condition": "screenshot",
+      "lines": [
+        201,
+        206
+      ],
+      "sha256": "30c139a2ce9ac59a138a01cb5f70567d3658e0838c9a013242eecff8dc1018bf"
+    },
+    {
+      "id": "py-09",
+      "language": "python",
+      "source": "wave.py",
+      "theme": "one-dark",
+      "font": "Monaco",
+      "size": 18,
+      "line_numbers": true,
+      "line_height": 1.38,
+      "padding": 37,
+      "condition": "video-1080p",
+      "lines": [
+        107,
+        114
+      ],
+      "sha256": "d9c9a38a789a3ead837340877082c3bb6923ab533a85ff721d45acbe659636fa"
+    },
+    {
+      "id": "py-10",
+      "language": "python",
+      "source": "imaplib.py",
+      "theme": "one-dark",
+      "font": "SF Mono",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.33,
+      "padding": 28,
+      "condition": "screenshot",
+      "lines": [
+        1097,
+        1112
+      ],
+      "sha256": "867611159e0e62b1a519e47c01e8aba581c2eb68dad4ef92d10971e74025010a"
+    },
+    {
+      "id": "py-11",
+      "language": "python",
+      "source": "argparse.py",
+      "theme": "light-plus",
+      "font": "PT Mono",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.32,
+      "padding": 22,
+      "condition": "video-1080p",
+      "lines": [
+        2926,
+        2931
+      ],
+      "sha256": "61534e37c755ee42f737d963f8e245dff408e464e44f05e1eb779857b83fc69f"
+    },
+    {
+      "id": "py-12",
+      "language": "python",
+      "source": "imaplib.py",
+      "theme": "solarized-dark",
+      "font": "Menlo",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.36,
+      "padding": 25,
+      "condition": "screenshot",
+      "lines": [
+        768,
+        778
+      ],
+      "sha256": "3a1802c742e00a0f2d8e3be9c5253ea926104bd1b1c4edba510fa16198c59446"
+    },
+    {
+      "id": "py-13",
+      "language": "python",
+      "source": "hmac.py",
+      "theme": "github-light",
+      "font": "Monaco",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.56,
+      "padding": 33,
+      "condition": "video-1080p",
+      "lines": [
+        276,
+        293
+      ],
+      "sha256": "743a04712b0cc6507399eba280a4a72d756efb4274ff268663c79b9b782d64fc"
+    },
+    {
+      "id": "py-14",
+      "language": "python",
+      "source": "asyncio/base_events.py",
+      "theme": "one-dark",
+      "font": "Menlo",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.4,
+      "padding": 15,
+      "condition": "screenshot",
+      "lines": [
+        161,
+        180
+      ],
+      "sha256": "c1ade0878a8ab87f5a2711cda8ea540b0f754b8366270b0fe00a0d367e8404e2"
+    },
+    {
+      "id": "py-15",
+      "language": "python",
+      "source": "copy.py",
+      "theme": "dark-plus",
+      "font": "Courier New",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.57,
+      "padding": 31,
+      "condition": "video-1080p",
+      "lines": [
+        205,
+        217
+      ],
+      "sha256": "ceb87e5b98a8f5ef1b640584b1f30d0f71c21c120006981cce6fc3b555e2be2e"
+    },
+    {
+      "id": "py-16",
+      "language": "python",
+      "source": "pdb.py",
+      "theme": "github-light",
+      "font": "SF Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.5,
+      "padding": 26,
+      "condition": "screenshot",
+      "lines": [
+        3541,
+        3555
+      ],
+      "sha256": "582fcde2e91626ab05f90f1aa551bfb41fc1b2d3cbede2102f3f751927787fa0"
+    },
+    {
+      "id": "py-17",
+      "language": "python",
+      "source": "tkinter/simpledialog.py",
+      "theme": "github-light",
+      "font": "PT Mono",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.47,
+      "padding": 19,
+      "condition": "screenshot",
+      "lines": [
+        189,
+        201
+      ],
+      "sha256": "b05aee8cb8f1f1f29027457f6cecdcdb8cfd8adad304a94a333d13546221f3da"
+    },
+    {
+      "id": "py-18",
+      "language": "python",
+      "source": "multiprocessing/queues.py",
+      "theme": "light-plus",
+      "font": "Menlo",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.25,
+      "padding": 13,
+      "condition": "video-1080p",
+      "lines": [
+        159,
+        171
+      ],
+      "sha256": "0ab9b10679abf2426418e1d911d2bd73d78e9b0460feb7aa8e3c484ef38c823d"
+    },
+    {
+      "id": "py-19",
+      "language": "python",
+      "source": "gettext.py",
+      "theme": "monokai",
+      "font": "Courier New",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.57,
+      "padding": 15,
+      "condition": "video-1080p",
+      "lines": [
+        328,
+        334
+      ],
+      "sha256": "e8f9aa6b258fb0edb8271a6c3241c75d555f0dbbd12bf1e97ce5eaaec44f7c37"
+    },
+    {
+      "id": "py-20",
+      "language": "python",
+      "source": "string/__init__.py",
+      "theme": "github-light",
+      "font": "Andale Mono",
+      "size": 13,
+      "line_numbers": true,
+      "line_height": 1.35,
+      "padding": 37,
+      "condition": "video-720p",
+      "lines": [
+        183,
+        197
+      ],
+      "sha256": "d8803498751a3aa16aecd066e47b5327d252ca2ded274a21f885e1798e2027aa"
+    },
+    {
+      "id": "js-01",
+      "language": "javascript",
+      "source": "lib/utils/sbom-cyclonedx.js",
+      "theme": "monokai",
+      "font": "Courier New",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.56,
+      "padding": 18,
+      "condition": "video-1080p",
+      "lines": [
+        172,
+        188
+      ],
+      "sha256": "4687a8fd5a98620e08f055cd2977c897c46bd786f8e32d9185f71d603dfe93c3"
+    },
+    {
+      "id": "js-02",
+      "language": "javascript",
+      "source": "lib/commands/query.js",
+      "theme": "dark-plus",
+      "font": "Courier New",
+      "size": 18,
+      "line_numbers": true,
+      "line_height": 1.23,
+      "padding": 27,
+      "condition": "screenshot",
+      "lines": [
+        7,
+        12
+      ],
+      "sha256": "8cca4f581d4a082298466b720e74f1a5855b6021d6655faf2cfd764720340476"
+    },
+    {
+      "id": "js-03",
+      "language": "javascript",
+      "source": "lib/commands/completion.js",
+      "theme": "solarized-dark",
+      "font": "Monaco",
+      "size": 13,
+      "line_numbers": true,
+      "line_height": 1.5,
+      "padding": 30,
+      "condition": "video-1080p",
+      "lines": [
+        314,
+        327
+      ],
+      "sha256": "9fa4eccbe4df73f27abb4db3e41d8907bddc90ce0ab5476bd710ca539feb8ce5"
+    },
+    {
+      "id": "js-04",
+      "language": "javascript",
+      "source": "lib/commands/config.js",
+      "theme": "light-plus",
+      "font": "PT Mono",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.44,
+      "padding": 21,
+      "condition": "video-720p",
+      "lines": [
+        41,
+        62
+      ],
+      "sha256": "558064120702a1bb659866d8ad459cac4fd5fe33837126a7972b81e5aa684918"
+    },
+    {
+      "id": "js-05",
+      "language": "javascript",
+      "source": "lib/utils/read-user-info.js",
+      "theme": "one-dark",
+      "font": "PT Mono",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.51,
+      "padding": 26,
+      "condition": "video-720p",
+      "lines": [
+        18,
+        25
+      ],
+      "sha256": "beb2ff0f08a5bea6ed74564ee55fb661c854435cac275ff065e4a1a6f812eaa1"
+    },
+    {
+      "id": "js-06",
+      "language": "javascript",
+      "source": "lib/commands/completion.js",
+      "theme": "solarized-dark",
+      "font": "Andale Mono",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.29,
+      "padding": 12,
+      "condition": "video-1080p",
+      "lines": [
+        241,
+        250
+      ],
+      "sha256": "faf46f969974ee39c463cc338db7d537bb82ec5bf54a0fc93bf06357dce24ff2"
+    },
+    {
+      "id": "js-07",
+      "language": "javascript",
+      "source": "lib/utils/read-user-info.js",
+      "theme": "solarized-dark",
+      "font": "Menlo",
+      "size": 13,
+      "line_numbers": false,
+      "line_height": 1.22,
+      "padding": 15,
+      "condition": "video-1080p",
+      "lines": [
+        50,
+        62
+      ],
+      "sha256": "7a072ceab5368e15138e0c1bda346747d4cf464def9ce53a7d3a4cdb29092254"
+    },
+    {
+      "id": "js-08",
+      "language": "javascript",
+      "source": "lib/commands/ls.js",
+      "theme": "light-plus",
+      "font": "Menlo",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.2,
+      "padding": 19,
+      "condition": "video-720p",
+      "lines": [
+        556,
+        572
+      ],
+      "sha256": "ec0f9642df83ce21f998193f567adccd9d02f4e7cc12a6c0d2a1beb355e9e52a"
+    },
+    {
+      "id": "js-09",
+      "language": "javascript",
+      "source": "lib/utils/explain-dep.js",
+      "theme": "monokai",
+      "font": "Courier New",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.57,
+      "padding": 34,
+      "condition": "video-1080p",
+      "lines": [
+        37,
+        45
+      ],
+      "sha256": "7fa7cbb67c655cd9889afbde0b0bca0cd2d8e6b2e37e2709fc11b38b2aab6dda"
+    },
+    {
+      "id": "js-10",
+      "language": "javascript",
+      "source": "lib/utils/reify-output.js",
+      "theme": "light-plus",
+      "font": "Menlo",
+      "size": 13,
+      "line_numbers": true,
+      "line_height": 1.26,
+      "padding": 19,
+      "condition": "screenshot",
+      "lines": [
+        224,
+        234
+      ],
+      "sha256": "7cf1f6c4d88eec25f57198f2441a2fd5497b3f470ec7de6c7539bda7aa4d3948"
+    },
+    {
+      "id": "js-11",
+      "language": "javascript",
+      "source": "lib/utils/resolve-allow-scripts.js",
+      "theme": "dark-plus",
+      "font": "PT Mono",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.41,
+      "padding": 16,
+      "condition": "screenshot",
+      "lines": [
+        7,
+        17
+      ],
+      "sha256": "d322d0fe077d899427878eb7be81130ccb5a658bdd94e08fa51f9c543e87bacc"
+    },
+    {
+      "id": "js-12",
+      "language": "javascript",
+      "source": "lib/utils/sbom-cyclonedx.js",
+      "theme": "solarized-dark",
+      "font": "Andale Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.34,
+      "padding": 21,
+      "condition": "video-720p",
+      "lines": [
+        196,
+        208
+      ],
+      "sha256": "1566119084a6eef89d92d651f9b190a14a1f2e47efb3ee450e68eac12bab0945"
+    },
+    {
+      "id": "js-13",
+      "language": "javascript",
+      "source": "lib/utils/npm-usage.js",
+      "theme": "one-dark",
+      "font": "SF Mono",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.28,
+      "padding": 13,
+      "condition": "video-1080p",
+      "lines": [
+        41,
+        58
+      ],
+      "sha256": "cd2f69523464ca57c4eee362d2b8c0c9f42b428fb440ed9bf1454c20535c689f"
+    },
+    {
+      "id": "js-14",
+      "language": "javascript",
+      "source": "lib/commands/profile.js",
+      "theme": "one-dark",
+      "font": "Menlo",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.53,
+      "padding": 36,
+      "condition": "video-720p",
+      "lines": [
+        167,
+        177
+      ],
+      "sha256": "9bf624d25405fa7f2d60a96259a278aff73e0ba8d8ef41a28eb13fd12f2e6a87"
+    },
+    {
+      "id": "js-15",
+      "language": "javascript",
+      "source": "lib/cli/validate-engines.js",
+      "theme": "light-plus",
+      "font": "Andale Mono",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.56,
+      "padding": 12,
+      "condition": "video-1080p",
+      "lines": [
+        17,
+        26
+      ],
+      "sha256": "847763900ec2453e4cf837e8a1b55e4036772b5921329fc36abab543c53560d0"
+    },
+    {
+      "id": "js-16",
+      "language": "javascript",
+      "source": "lib/utils/allow-scripts-writer.js",
+      "theme": "solarized-dark",
+      "font": "Monaco",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.57,
+      "padding": 29,
+      "condition": "video-1080p",
+      "lines": [
+        99,
+        106
+      ],
+      "sha256": "658c3b9aa5c289097992a2d93f5a196c93a748ea81ccf4d1a44bccab1f798f5c"
+    },
+    {
+      "id": "js-17",
+      "language": "javascript",
+      "source": "lib/utils/sbom-spdx.js",
+      "theme": "solarized-dark",
+      "font": "SF Mono",
+      "size": 14,
+      "line_numbers": true,
+      "line_height": 1.29,
+      "padding": 21,
+      "condition": "screenshot",
+      "lines": [
+        162,
+        183
+      ],
+      "sha256": "4c80562538ff8708f865d42963abb19d992ff6eb9f2f14d53509540cef491d70"
+    },
+    {
+      "id": "js-18",
+      "language": "javascript",
+      "source": "lib/utils/sbom-spdx.js",
+      "theme": "one-dark",
+      "font": "Courier New",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.59,
+      "padding": 25,
+      "condition": "screenshot",
+      "lines": [
+        185,
+        195
+      ],
+      "sha256": "8be2c4a824c89de08ad02efc9954ea1630bc4ec471a067cec3e4044309d326a9"
+    },
+    {
+      "id": "js-19",
+      "language": "javascript",
+      "source": "lib/utils/npm-usage.js",
+      "theme": "solarized-dark",
+      "font": "Monaco",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.43,
+      "padding": 31,
+      "condition": "video-720p",
+      "lines": [
+        60,
+        74
+      ],
+      "sha256": "a8c2ca3edd1c9cff9e077a381493c75bc4abf5835b7967a48d98998c481e800f"
+    },
+    {
+      "id": "js-20",
+      "language": "javascript",
+      "source": "lib/utils/reify-output.js",
+      "theme": "dark-plus",
+      "font": "Monaco",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.29,
+      "padding": 16,
+      "condition": "video-720p",
+      "lines": [
+        144,
+        150
+      ],
+      "sha256": "6483e9cb59aaa56ab432255741d5a966e667913db8b2b6f7668274518d632163"
+    }
+  ]
+}

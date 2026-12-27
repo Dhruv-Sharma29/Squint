@@ -43,6 +43,16 @@ python3 bench/score.py bench/data             # tables + results-data.csv
 python3 bench/score.py bench/data-novel
 ```
 
+**Reproducing a set:** the snippets come from the installed Python and npm, so the same seed draws different code on other versions. Each set is pinned in [`sets/`](sets/): every snippet's source file, line range and SHA-256, the render settings, and the Python, npm and node versions. There's no code in the pins, only where to find it. Rebuild a set with `--from`. It stops and names the versions it needs if any snippet doesn't match, and the renamed set is rebuilt from `data`'s pin:
+
+```sh
+python3 bench/make_dataset.py --from bench/sets/data-holdout.json   # bench/data-holdout/truth + manifest.json
+swift bench/Render.swift bench/data-holdout
+python3 bench/make_dataset.py --pin bench/data-holdout               # pin a newly built set
+```
+
+The pinned sets (Python 3.15.3, npm 11.20.0, December 2026) are the ones behind the oracle and the local AI model results in [Evaluation](../docs/evaluation.md). The sets behind the earlier tables weren't pinned.
+
 **TRex (optional):** clone [TRex](https://github.com/amebalabs/TRex) next to this repository, then build `bench/TRexRunner` with `swift build -c release` and run `bench/run.py` with `TREX_RUNNER=bench/TRexRunner/.build/release/TRexRunner`.
 
 **AI chat:** give each image to the assistant with the prompt below and save the reply as `outputs/<id>.claude.txt`. The published run used Claude agents that could open only the images and their own output files; their file access was checked afterwards.
