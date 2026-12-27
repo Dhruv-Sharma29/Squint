@@ -1,0 +1,241 @@
+id,system,language,condition,theme,font,size,line_numbers,cer,lines_exact,exact,parses
+c-01,livetext,c,screenshot,solarized-dark,Courier New,13,with line numbers,0.1806,0.0000,False,False
+c-01,plain,c,screenshot,solarized-dark,Courier New,13,with line numbers,0.1097,0.0000,False,False
+c-01,squint,c,screenshot,solarized-dark,Courier New,13,with line numbers,0.0194,0.6667,False,False
+c-02,livetext,c,screenshot,light-plus,PT Mono,13,with line numbers,0.0973,0.0000,False,False
+c-02,plain,c,screenshot,light-plus,PT Mono,13,with line numbers,0.0865,0.2500,False,False
+c-02,squint,c,screenshot,light-plus,PT Mono,13,with line numbers,0.1676,0.0000,False,False
+c-03,livetext,c,video-1080p,one-dark,Courier New,16,with line numbers,0.2737,0.0000,False,False
+c-03,plain,c,video-1080p,one-dark,Courier New,16,with line numbers,0.1789,0.0000,False,False
+c-03,squint,c,video-1080p,one-dark,Courier New,16,with line numbers,0.0105,0.8571,False,False
+c-04,livetext,c,screenshot,github-light,Monaco,12,no line numbers,0.2218,0.0526,False,False
+c-04,plain,c,screenshot,github-light,Monaco,12,no line numbers,0.2291,0.0526,False,False
+c-04,squint,c,screenshot,github-light,Monaco,12,no line numbers,0.0655,0.0526,False,False
+c-05,livetext,c,video-1080p,solarized-dark,Courier New,20,with line numbers,0.3309,0.0000,False,False
+c-05,plain,c,video-1080p,solarized-dark,Courier New,20,with line numbers,0.2353,0.0000,False,False
+c-05,squint,c,video-1080p,solarized-dark,Courier New,20,with line numbers,0.1765,0.1429,False,False
+c-06,livetext,c,video-720p,one-dark,Monaco,16,with line numbers,0.0899,0.1667,False,False
+c-06,plain,c,video-720p,one-dark,Monaco,16,with line numbers,0.0843,0.1667,False,False
+c-06,squint,c,video-720p,one-dark,Monaco,16,with line numbers,0.1067,0.0000,False,False
+c-07,livetext,c,video-720p,monokai,Andale Mono,14,no line numbers,0.1449,0.0000,False,False
+c-07,plain,c,video-720p,monokai,Andale Mono,14,no line numbers,0.1522,0.0000,False,False
+c-07,squint,c,video-720p,monokai,Andale Mono,14,no line numbers,0.0870,0.1250,False,False
+c-08,livetext,c,video-1080p,dark-plus,Monaco,18,no line numbers,0.1737,0.0000,False,False
+c-08,plain,c,video-1080p,dark-plus,Monaco,18,no line numbers,0.1690,0.0000,False,False
+c-08,squint,c,video-1080p,dark-plus,Monaco,18,no line numbers,0.0986,0.0000,False,False
+c-09,livetext,c,video-1080p,monokai,Monaco,14,no line numbers,0.1695,0.0000,False,False
+c-09,plain,c,video-1080p,monokai,Monaco,14,no line numbers,0.1661,0.0000,False,False
+c-09,squint,c,video-1080p,monokai,Monaco,14,no line numbers,0.0136,0.7778,False,False
+c-10,livetext,c,video-720p,one-dark,PT Mono,12,with line numbers,0.2386,0.0000,False,False
+c-10,plain,c,video-720p,one-dark,PT Mono,12,with line numbers,0.1372,0.0556,False,False
+c-10,squint,c,video-720p,one-dark,PT Mono,12,with line numbers,0.0119,0.7222,False,False
+c-11,livetext,c,video-1080p,solarized-dark,Monaco,12,no line numbers,0.1063,0.0000,False,False
+c-11,plain,c,video-1080p,solarized-dark,Monaco,12,no line numbers,0.1008,0.0909,False,False
+c-11,squint,c,video-1080p,solarized-dark,Monaco,12,no line numbers,0.0082,0.8182,False,False
+c-12,livetext,c,video-720p,dark-plus,Monaco,20,no line numbers,0.3647,0.1000,False,False
+c-12,plain,c,video-720p,dark-plus,Monaco,20,no line numbers,0.2176,0.1000,False,False
+c-12,squint,c,video-720p,dark-plus,Monaco,20,no line numbers,0.1176,0.0000,False,False
+c-13,livetext,c,screenshot,solarized-dark,SF Mono,12,with line numbers,0.2948,0.0000,False,False
+c-13,plain,c,screenshot,solarized-dark,SF Mono,12,with line numbers,0.2310,0.0769,False,False
+c-13,squint,c,screenshot,solarized-dark,SF Mono,12,with line numbers,0.0243,0.5385,False,False
+c-14,livetext,c,video-720p,dark-plus,Andale Mono,18,no line numbers,0.1842,0.0000,False,False
+c-14,plain,c,video-720p,dark-plus,Andale Mono,18,no line numbers,0.1842,0.0588,False,False
+c-14,squint,c,video-720p,dark-plus,Andale Mono,18,no line numbers,0.0448,0.4118,False,False
+c-15,livetext,c,screenshot,github-light,Menlo,16,with line numbers,0.1504,0.0000,False,False
+c-15,plain,c,screenshot,github-light,Menlo,16,with line numbers,0.1541,0.0000,False,False
+c-15,squint,c,screenshot,github-light,Menlo,16,with line numbers,0.0940,0.0000,False,False
+c-16,livetext,c,screenshot,monokai,Menlo,12,with line numbers,0.2065,0.0000,False,False
+c-16,plain,c,screenshot,monokai,Menlo,12,with line numbers,0.1562,0.0000,False,False
+c-16,squint,c,screenshot,monokai,Menlo,12,with line numbers,0.0036,0.8667,False,True
+c-17,livetext,c,video-720p,github-light,Andale Mono,13,no line numbers,0.1047,0.0769,False,False
+c-17,plain,c,video-720p,github-light,Andale Mono,13,no line numbers,0.1047,0.0769,False,False
+c-17,squint,c,video-720p,github-light,Andale Mono,13,no line numbers,0.0405,0.3846,False,False
+c-18,livetext,c,video-720p,light-plus,Andale Mono,12,no line numbers,0.1082,0.0000,False,False
+c-18,plain,c,video-720p,light-plus,Andale Mono,12,no line numbers,0.0928,0.0000,False,False
+c-18,squint,c,video-720p,light-plus,Andale Mono,12,no line numbers,0.0464,0.1250,False,False
+c-19,livetext,c,screenshot,monokai,SF Mono,20,no line numbers,0.1449,0.1667,False,False
+c-19,plain,c,screenshot,monokai,SF Mono,20,no line numbers,0.1449,0.1667,False,False
+c-19,squint,c,screenshot,monokai,SF Mono,20,no line numbers,0.1159,0.0000,False,False
+c-20,livetext,c,screenshot,monokai,SF Mono,12,with line numbers,0.3450,0.0000,False,False
+c-20,plain,c,screenshot,monokai,SF Mono,12,with line numbers,0.2076,0.0000,False,False
+c-20,squint,c,screenshot,monokai,SF Mono,12,with line numbers,0.0789,0.5000,False,False
+cpp-01,livetext,cpp,video-1080p,github-light,Monaco,13,no line numbers,0.0693,0.0000,False,False
+cpp-01,plain,cpp,video-1080p,github-light,Monaco,13,no line numbers,0.0726,0.0000,False,False
+cpp-01,squint,cpp,video-1080p,github-light,Monaco,13,no line numbers,0.0066,0.7500,False,False
+cpp-02,livetext,cpp,video-720p,dark-plus,PT Mono,16,no line numbers,0.2945,0.0000,False,False
+cpp-02,plain,cpp,video-720p,dark-plus,PT Mono,16,no line numbers,0.2877,0.0000,False,False
+cpp-02,squint,cpp,video-720p,dark-plus,PT Mono,16,no line numbers,0.0171,0.6250,False,False
+cpp-03,livetext,cpp,video-1080p,github-light,Andale Mono,16,with line numbers,0.0855,0.0000,False,False
+cpp-03,plain,cpp,video-1080p,github-light,Andale Mono,16,with line numbers,0.0461,0.1667,False,False
+cpp-03,squint,cpp,video-1080p,github-light,Andale Mono,16,with line numbers,0.1447,0.1667,False,False
+cpp-04,livetext,cpp,video-1080p,github-light,Andale Mono,14,no line numbers,0.0905,0.1429,False,False
+cpp-04,plain,cpp,video-1080p,github-light,Andale Mono,14,no line numbers,0.0905,0.1429,False,False
+cpp-04,squint,cpp,video-1080p,github-light,Andale Mono,14,no line numbers,0.0251,0.7143,False,False
+cpp-05,livetext,cpp,screenshot,light-plus,PT Mono,20,no line numbers,0.0784,0.1538,False,False
+cpp-05,plain,cpp,screenshot,light-plus,PT Mono,20,no line numbers,0.0809,0.1538,False,False
+cpp-05,squint,cpp,screenshot,light-plus,PT Mono,20,no line numbers,0.0123,0.6923,False,False
+cpp-06,livetext,cpp,video-1080p,one-dark,Courier New,20,no line numbers,0.0861,0.0000,False,False
+cpp-06,plain,cpp,video-1080p,one-dark,Courier New,20,no line numbers,0.0835,0.0000,False,False
+cpp-06,squint,cpp,video-1080p,one-dark,Courier New,20,no line numbers,0.0228,0.5556,False,False
+cpp-07,livetext,cpp,screenshot,light-plus,Courier New,14,no line numbers,0.1139,0.1667,False,False
+cpp-07,plain,cpp,screenshot,light-plus,Courier New,14,no line numbers,0.1076,0.1667,False,False
+cpp-07,squint,cpp,screenshot,light-plus,Courier New,14,no line numbers,0.0190,0.6667,False,False
+cpp-08,livetext,cpp,screenshot,light-plus,Courier New,14,with line numbers,0.1692,0.0000,False,False
+cpp-08,plain,cpp,screenshot,light-plus,Courier New,14,with line numbers,0.1231,0.0000,False,False
+cpp-08,squint,cpp,screenshot,light-plus,Courier New,14,with line numbers,0.0308,0.6667,False,False
+cpp-09,livetext,cpp,screenshot,dark-plus,Monaco,12,with line numbers,0.0846,0.0000,False,False
+cpp-09,plain,cpp,screenshot,dark-plus,Monaco,12,with line numbers,0.0731,0.0000,False,False
+cpp-09,squint,cpp,screenshot,dark-plus,Monaco,12,with line numbers,0.0000,1.0000,True,True
+cpp-10,livetext,cpp,screenshot,monokai,Menlo,16,with line numbers,0.0515,0.0000,False,False
+cpp-10,plain,cpp,screenshot,monokai,Menlo,16,with line numbers,0.0417,0.1111,False,False
+cpp-10,squint,cpp,screenshot,monokai,Menlo,16,with line numbers,0.0025,0.8889,False,True
+cpp-11,livetext,cpp,video-1080p,solarized-dark,SF Mono,16,with line numbers,0.3289,0.0000,False,False
+cpp-11,plain,cpp,video-1080p,solarized-dark,SF Mono,16,with line numbers,0.1812,0.0909,False,False
+cpp-11,squint,cpp,video-1080p,solarized-dark,SF Mono,16,with line numbers,0.0268,0.7273,False,False
+cpp-12,livetext,cpp,video-1080p,github-light,Menlo,16,no line numbers,0.2091,0.1667,False,True
+cpp-12,plain,cpp,video-1080p,github-light,Menlo,16,no line numbers,0.2129,0.1667,False,True
+cpp-12,squint,cpp,video-1080p,github-light,Menlo,16,no line numbers,0.0152,0.6667,False,True
+cpp-13,livetext,cpp,video-1080p,solarized-dark,SF Mono,12,with line numbers,0.2090,0.0000,False,False
+cpp-13,plain,cpp,video-1080p,solarized-dark,SF Mono,12,with line numbers,0.0896,0.0000,False,False
+cpp-13,squint,cpp,video-1080p,solarized-dark,SF Mono,12,with line numbers,0.0224,0.8333,False,False
+cpp-14,livetext,cpp,video-720p,github-light,SF Mono,18,with line numbers,0.0817,0.0000,False,False
+cpp-14,plain,cpp,video-720p,github-light,SF Mono,18,with line numbers,0.0654,0.3000,False,False
+cpp-14,squint,cpp,video-720p,github-light,SF Mono,18,with line numbers,0.0054,0.9000,False,True
+cpp-15,livetext,cpp,screenshot,github-light,Menlo,18,with line numbers,0.0767,0.0000,False,False
+cpp-15,plain,cpp,screenshot,github-light,Menlo,18,with line numbers,0.0742,0.0000,False,False
+cpp-15,squint,cpp,screenshot,github-light,Menlo,18,with line numbers,0.0013,0.9286,False,True
+cpp-16,livetext,cpp,video-1080p,light-plus,PT Mono,18,with line numbers,0.0717,0.0000,False,False
+cpp-16,plain,cpp,video-1080p,light-plus,PT Mono,18,with line numbers,0.0757,0.0000,False,False
+cpp-16,squint,cpp,video-1080p,light-plus,PT Mono,18,with line numbers,0.0996,0.1429,False,False
+cpp-17,livetext,cpp,screenshot,dark-plus,Courier New,12,no line numbers,0.1783,0.0000,False,False
+cpp-17,plain,cpp,screenshot,dark-plus,Courier New,12,no line numbers,0.1739,0.0000,False,False
+cpp-17,squint,cpp,screenshot,dark-plus,Courier New,12,no line numbers,0.1000,0.4286,False,False
+cpp-18,livetext,cpp,video-1080p,light-plus,PT Mono,13,no line numbers,0.1709,0.1111,False,False
+cpp-18,plain,cpp,video-1080p,light-plus,PT Mono,13,no line numbers,0.1765,0.1111,False,False
+cpp-18,squint,cpp,video-1080p,light-plus,PT Mono,13,no line numbers,0.0056,0.7778,False,False
+cpp-19,livetext,cpp,screenshot,one-dark,Courier New,20,with line numbers,0.1351,0.0000,False,False
+cpp-19,plain,cpp,screenshot,one-dark,Courier New,20,with line numbers,0.1302,0.0000,False,False
+cpp-19,squint,cpp,screenshot,one-dark,Courier New,20,with line numbers,0.0270,0.5556,False,False
+cpp-20,livetext,cpp,video-720p,monokai,PT Mono,20,with line numbers,0.1536,0.0000,False,False
+cpp-20,plain,cpp,video-720p,monokai,PT Mono,20,with line numbers,0.0716,0.0000,False,False
+cpp-20,squint,cpp,video-720p,monokai,PT Mono,20,with line numbers,0.0227,0.5000,False,False
+java-01,livetext,java,screenshot,light-plus,PT Mono,20,no line numbers,0.1823,0.0000,False,False
+java-01,plain,java,screenshot,light-plus,PT Mono,20,no line numbers,0.1795,0.1000,False,False
+java-01,squint,java,screenshot,light-plus,PT Mono,20,no line numbers,0.0028,0.9000,False,True
+java-02,livetext,java,screenshot,solarized-dark,Monaco,20,with line numbers,0.1981,0.0000,False,False
+java-02,plain,java,screenshot,solarized-dark,Monaco,20,with line numbers,0.1314,0.1333,False,False
+java-02,squint,java,screenshot,solarized-dark,Monaco,20,with line numbers,0.0114,0.8000,False,False
+java-03,livetext,java,screenshot,monokai,Menlo,20,with line numbers,0.1892,0.0000,False,False
+java-03,plain,java,screenshot,monokai,Menlo,20,with line numbers,0.1514,0.0000,False,False
+java-03,squint,java,screenshot,monokai,Menlo,20,with line numbers,0.0432,0.6667,False,False
+java-04,livetext,java,screenshot,github-light,Courier New,14,no line numbers,0.1429,0.0000,False,False
+java-04,plain,java,screenshot,github-light,Courier New,14,no line numbers,0.1474,0.0000,False,False
+java-04,squint,java,screenshot,github-light,Courier New,14,no line numbers,0.0023,0.9167,False,True
+java-05,livetext,java,video-1080p,light-plus,Andale Mono,16,no line numbers,0.1412,0.0000,False,False
+java-05,plain,java,video-1080p,light-plus,Andale Mono,16,no line numbers,0.1356,0.0000,False,False
+java-05,squint,java,video-1080p,light-plus,Andale Mono,16,no line numbers,0.0000,1.0000,True,True
+java-06,livetext,java,video-1080p,github-light,Monaco,20,with line numbers,0.1460,0.0625,False,False
+java-06,plain,java,video-1080p,github-light,Monaco,20,with line numbers,0.1372,0.0000,False,False
+java-06,squint,java,video-1080p,github-light,Monaco,20,with line numbers,0.0000,1.0000,True,True
+java-07,livetext,java,video-1080p,one-dark,Menlo,20,with line numbers,0.1512,0.2857,False,True
+java-07,plain,java,video-1080p,one-dark,Menlo,20,with line numbers,0.1512,0.2857,False,True
+java-07,squint,java,video-1080p,one-dark,Menlo,20,with line numbers,0.1628,0.0000,False,False
+java-08,livetext,java,screenshot,solarized-dark,Menlo,12,no line numbers,0.1228,0.1250,False,False
+java-08,plain,java,screenshot,solarized-dark,Menlo,12,no line numbers,0.1228,0.1250,False,False
+java-08,squint,java,screenshot,solarized-dark,Menlo,12,no line numbers,0.0439,0.1250,False,False
+java-09,livetext,java,video-1080p,light-plus,Menlo,14,no line numbers,0.3250,0.0476,False,False
+java-09,plain,java,video-1080p,light-plus,Menlo,14,no line numbers,0.3155,0.0476,False,False
+java-09,squint,java,video-1080p,light-plus,Menlo,14,no line numbers,0.0000,1.0000,True,True
+java-10,livetext,java,video-1080p,github-light,Andale Mono,13,no line numbers,0.0861,0.1429,False,False
+java-10,plain,java,video-1080p,github-light,Andale Mono,13,no line numbers,0.0861,0.1429,False,False
+java-10,squint,java,video-1080p,github-light,Andale Mono,13,no line numbers,0.0048,0.8571,False,False
+java-11,livetext,java,video-1080p,one-dark,Andale Mono,12,with line numbers,0.0798,0.0000,False,False
+java-11,plain,java,video-1080p,one-dark,Andale Mono,12,with line numbers,0.0798,0.0000,False,False
+java-11,squint,java,video-1080p,one-dark,Andale Mono,12,with line numbers,0.0798,0.0000,False,False
+java-12,livetext,java,video-1080p,solarized-dark,Courier New,14,no line numbers,0.2734,0.0000,False,False
+java-12,plain,java,video-1080p,solarized-dark,Courier New,14,no line numbers,0.2590,0.0000,False,False
+java-12,squint,java,video-1080p,solarized-dark,Courier New,14,no line numbers,0.0072,0.9000,False,False
+java-13,livetext,java,video-1080p,solarized-dark,Courier New,20,no line numbers,0.1858,0.1111,False,False
+java-13,plain,java,video-1080p,solarized-dark,Courier New,20,no line numbers,0.1858,0.1111,False,False
+java-13,squint,java,video-1080p,solarized-dark,Courier New,20,no line numbers,0.0000,1.0000,True,True
+java-14,livetext,java,screenshot,monokai,Andale Mono,20,with line numbers,0.4103,0.0000,False,False
+java-14,plain,java,screenshot,monokai,Andale Mono,20,with line numbers,0.2667,0.0000,False,False
+java-14,squint,java,screenshot,monokai,Andale Mono,20,with line numbers,0.0103,0.7778,False,False
+java-15,livetext,java,video-720p,solarized-dark,PT Mono,16,with line numbers,0.2907,0.0000,False,False
+java-15,plain,java,video-720p,solarized-dark,PT Mono,16,with line numbers,0.2073,0.0000,False,False
+java-15,squint,java,video-720p,solarized-dark,PT Mono,16,with line numbers,0.0366,0.5714,False,False
+java-16,livetext,java,video-720p,monokai,Monaco,14,no line numbers,0.2000,0.0000,False,False
+java-16,plain,java,video-720p,monokai,Monaco,14,no line numbers,0.2136,0.0000,False,False
+java-16,squint,java,video-720p,monokai,Monaco,14,no line numbers,0.0455,0.5000,False,False
+java-17,livetext,java,video-720p,dark-plus,Courier New,16,with line numbers,0.2587,0.0000,False,False
+java-17,plain,java,video-720p,dark-plus,Courier New,16,with line numbers,0.1813,0.0000,False,False
+java-17,squint,java,video-720p,dark-plus,Courier New,16,with line numbers,0.0326,0.2778,False,False
+java-18,livetext,java,video-1080p,one-dark,Courier New,14,no line numbers,0.1681,0.0000,False,False
+java-18,plain,java,video-1080p,one-dark,Courier New,14,no line numbers,0.1637,0.0000,False,False
+java-18,squint,java,video-1080p,one-dark,Courier New,14,no line numbers,0.0265,0.5714,False,False
+java-19,livetext,java,video-1080p,light-plus,Menlo,16,with line numbers,0.2520,0.0714,False,False
+java-19,plain,java,video-1080p,light-plus,Menlo,16,with line numbers,0.1936,0.1667,False,False
+java-19,squint,java,video-1080p,light-plus,Menlo,16,with line numbers,0.0000,1.0000,True,True
+java-20,livetext,java,video-1080p,monokai,Andale Mono,12,with line numbers,0.1681,0.0000,False,False
+java-20,plain,java,video-1080p,monokai,Andale Mono,12,with line numbers,0.1422,0.1250,False,False
+java-20,squint,java,video-1080p,monokai,Andale Mono,12,with line numbers,0.0388,0.6250,False,False
+sh-01,livetext,shell,video-1080p,dark-plus,Monaco,18,with line numbers,0.5545,0.0000,False,True
+sh-01,plain,shell,video-1080p,dark-plus,Monaco,18,with line numbers,0.1089,0.0000,False,True
+sh-01,squint,shell,video-1080p,dark-plus,Monaco,18,with line numbers,0.0495,0.5000,False,True
+sh-02,livetext,shell,video-1080p,solarized-dark,Courier New,16,no line numbers,0.3346,0.0000,False,False
+sh-02,plain,shell,video-1080p,solarized-dark,Courier New,16,no line numbers,0.3160,0.0000,False,False
+sh-02,squint,shell,video-1080p,solarized-dark,Courier New,16,no line numbers,0.0260,0.6154,False,False
+sh-03,livetext,shell,screenshot,dark-plus,SF Mono,20,no line numbers,0.1382,0.0526,False,False
+sh-03,plain,shell,screenshot,dark-plus,SF Mono,20,no line numbers,0.1432,0.0526,False,False
+sh-03,squint,shell,screenshot,dark-plus,SF Mono,20,no line numbers,0.0503,0.0000,False,False
+sh-04,livetext,shell,screenshot,github-light,Monaco,14,no line numbers,0.4371,0.0667,False,False
+sh-04,plain,shell,screenshot,github-light,Monaco,14,no line numbers,0.4406,0.0667,False,False
+sh-04,squint,shell,screenshot,github-light,Monaco,14,no line numbers,0.1014,0.0000,False,False
+sh-05,livetext,shell,screenshot,monokai,SF Mono,13,with line numbers,0.2311,0.0000,False,False
+sh-05,plain,shell,screenshot,monokai,SF Mono,13,with line numbers,0.1629,0.0000,False,False
+sh-05,squint,shell,screenshot,monokai,SF Mono,13,with line numbers,0.0038,0.9231,False,False
+sh-06,livetext,shell,video-720p,light-plus,PT Mono,14,no line numbers,0.2278,0.0714,False,False
+sh-06,plain,shell,video-720p,light-plus,PT Mono,14,no line numbers,0.2278,0.0714,False,False
+sh-06,squint,shell,video-720p,light-plus,PT Mono,14,no line numbers,0.0667,0.2857,False,False
+sh-07,livetext,shell,video-720p,github-light,Monaco,16,no line numbers,0.2361,0.0000,False,True
+sh-07,plain,shell,video-720p,github-light,Monaco,16,no line numbers,0.2361,0.0000,False,True
+sh-07,squint,shell,video-720p,github-light,Monaco,16,no line numbers,0.0445,0.5556,False,True
+sh-08,livetext,shell,screenshot,solarized-dark,Andale Mono,18,no line numbers,0.1940,0.0000,False,False
+sh-08,plain,shell,screenshot,solarized-dark,Andale Mono,18,no line numbers,0.1940,0.0000,False,False
+sh-08,squint,shell,screenshot,solarized-dark,Andale Mono,18,no line numbers,0.0259,0.7778,False,True
+sh-09,livetext,shell,screenshot,one-dark,Menlo,18,no line numbers,0.0816,0.0000,False,False
+sh-09,plain,shell,screenshot,one-dark,Menlo,18,no line numbers,0.0797,0.0000,False,False
+sh-09,squint,shell,screenshot,one-dark,Menlo,18,no line numbers,0.0228,0.7059,False,False
+sh-10,livetext,shell,video-720p,solarized-dark,Andale Mono,12,with line numbers,0.4388,0.0000,False,False
+sh-10,plain,shell,video-720p,solarized-dark,Andale Mono,12,with line numbers,0.3299,0.0000,False,False
+sh-10,squint,shell,video-720p,solarized-dark,Andale Mono,12,with line numbers,0.1429,0.1111,False,False
+sh-11,livetext,shell,video-720p,github-light,Andale Mono,18,no line numbers,0.0699,0.0000,False,False
+sh-11,plain,shell,video-720p,github-light,Andale Mono,18,no line numbers,0.0734,0.0000,False,False
+sh-11,squint,shell,video-720p,github-light,Andale Mono,18,no line numbers,0.0140,0.6364,False,False
+sh-12,livetext,shell,screenshot,one-dark,SF Mono,16,no line numbers,0.3193,0.0526,False,False
+sh-12,plain,shell,screenshot,one-dark,SF Mono,16,no line numbers,0.1349,0.0526,False,False
+sh-12,squint,shell,screenshot,one-dark,SF Mono,16,no line numbers,0.0075,0.7895,False,False
+sh-13,livetext,shell,video-1080p,dark-plus,SF Mono,16,no line numbers,0.1769,0.0526,False,False
+sh-13,plain,shell,video-1080p,dark-plus,SF Mono,16,no line numbers,0.0788,0.0526,False,False
+sh-13,squint,shell,video-1080p,dark-plus,SF Mono,16,no line numbers,0.0135,0.7368,False,False
+sh-14,livetext,shell,video-720p,monokai,Courier New,14,with line numbers,0.2339,0.0000,False,False
+sh-14,plain,shell,video-720p,monokai,Courier New,14,with line numbers,0.1579,0.0000,False,False
+sh-14,squint,shell,video-720p,monokai,Courier New,14,with line numbers,0.0731,0.3333,False,False
+sh-15,livetext,shell,screenshot,solarized-dark,Andale Mono,18,no line numbers,0.1453,0.0000,False,False
+sh-15,plain,shell,screenshot,solarized-dark,Andale Mono,18,no line numbers,0.1281,0.0000,False,False
+sh-15,squint,shell,screenshot,solarized-dark,Andale Mono,18,no line numbers,0.0172,0.6667,False,False
+sh-16,livetext,shell,video-1080p,one-dark,Menlo,13,with line numbers,0.4020,0.0000,False,False
+sh-16,plain,shell,video-1080p,one-dark,Menlo,13,with line numbers,0.2549,0.0000,False,False
+sh-16,squint,shell,video-1080p,one-dark,Menlo,13,with line numbers,0.0098,0.8667,False,False
+sh-17,livetext,shell,screenshot,light-plus,Courier New,13,with line numbers,0.3529,0.0000,False,True
+sh-17,plain,shell,screenshot,light-plus,Courier New,13,with line numbers,0.1961,0.0000,False,False
+sh-17,squint,shell,screenshot,light-plus,Courier New,13,with line numbers,0.0784,0.2500,False,True
+sh-18,livetext,shell,video-720p,light-plus,Menlo,16,no line numbers,0.2061,0.0909,False,False
+sh-18,plain,shell,video-720p,light-plus,Menlo,16,no line numbers,0.2061,0.0909,False,False
+sh-18,squint,shell,video-720p,light-plus,Menlo,16,no line numbers,0.0303,0.7273,False,False
+sh-19,livetext,shell,screenshot,one-dark,Monaco,14,with line numbers,0.0991,0.0000,False,False
+sh-19,plain,shell,screenshot,one-dark,Monaco,14,with line numbers,0.0721,0.0714,False,False
+sh-19,squint,shell,screenshot,one-dark,Monaco,14,with line numbers,0.0090,0.8571,False,False
+sh-20,livetext,shell,video-1080p,solarized-dark,PT Mono,20,no line numbers,0.0800,0.1429,False,False
+sh-20,plain,shell,video-1080p,solarized-dark,PT Mono,20,no line numbers,0.0800,0.1429,False,False
+sh-20,squint,shell,video-1080p,solarized-dark,PT Mono,20,no line numbers,0.0229,0.5714,False,False

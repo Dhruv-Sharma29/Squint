@@ -173,6 +173,70 @@ Per image, neither Squint nor the model was reliably better on character errors 
 
 **What it means:** Squint is no longer clearly the most accurate on-device option. A free 4B model that runs on a 16 GB Mac produces code that parses more than three times as often (25 vs 7 of 32 held-out snippets). Squint is 70–100× faster, needs no 3.3 GB download, keeps indentation exactly, and never rewrites code into something that wasn't there. A model used as an opt-in, slower mode is worth considering, and the hybrid is the strongest form measured so far; see the [roadmap](06-roadmap.md#open-goals). Not measured: other models, fresh images for the hybrid, and real screenshots.
 
+## C, C++, Java and shell
+
+*December 2026.* Students copy C, C++, Java and shell from lectures, so the benchmark now covers them too ([`make_dataset.py --langs`](../bench/README.md#more-languages)). Squint's code wasn't changed for these sets.
+
+**Method.**
+
+- **Snippets:** 20 real functions per language in each set, 6–22 lines, picked at random with fixed seeds from sources installed on the Mac. At most 2 come from one file and 5 from one package.
+  - C: Homebrew-installed `.c` files. In the test and held-out sets, 16–17 of the 20 come from the C extensions of Ruby gems that Homebrew bundles (prism, rbs, msgpack and others). The rest come from libusb's and pycparser's examples and a Python test file.
+  - C++: the headers of Homebrew's C++ libraries (Abseil, Highway, simdjson, fmt, Node, GPGME++) and installed `.cpp` files.
+  - Java: the JDK 25.0.1 `src.zip`.
+  - Shell: the sh and bash scripts that come with macOS 27.3, with Homebrew, and with Homebrew's packages (gettext, libtool, GnuPG, net-snmp and others).
+  - Only snippets that parse are kept. Tabs are shown as 4 spaces, VS Code's default.
+- **Three sets from different source files.** Each file goes to the development, test or held-out set by a hash of its name. The development set was used only to check the pipeline and look for failures. The test set came next. The held-out set was built and scored last. Test and held-out outputs were counted, not read.
+- **Rendering and systems:** the same rendering as the Python and JavaScript sets. Squint's Code Mode (release build), Apple Vision with default settings and Apple Live Text, run on a MacBook Air M4 (16 GB, macOS 27.3). TRex and the AI chat baseline weren't run.
+- **Parse checks:**
+  - C and C++: `clang -fsyntax-only` (Apple clang 21) with the standard headers, as C17 and C++20. Only clang's parse and lexical errors count, since the Python and JavaScript checks don't look names up either.
+  - Java: `javac` 25 stopped after parsing, with the method inside a class.
+  - Shell: `bash -n` (macOS's bash 3.2).
+
+**Test set (80 images, 20 per language):**
+
+| Language | Squint CER | Lines exact | Snippet exact | Parses | Apple Vision CER | Live Text CER |
+|---|---|---|---|---|---|---|
+| C | **6.2%** | 51% | 1/20 | 4/20 | 19.4% | 23.2% |
+| C++ | **4.3%** | 55% | 3/20 | 9/20 | 11.3% | 12.6% |
+| Java | **3.0%** | 69% | 3/20 | 5/20 | 19.4% | 20.8% |
+| Shell | **4.8%** | 58% | 0/20 | 3/20 | 22.1% | 25.2% |
+| All | **4.6%** | 58% | 7/80 | 21/80 | 18.1% | 20.4% |
+
+**Held-out set (80 images, 20 per language):**
+
+| Language | Squint CER | Lines exact | Snippet exact | Parses | Apple Vision CER | Live Text CER |
+|---|---|---|---|---|---|---|
+| C | **3.7%** | 57% | 1/20 | 3/20 | 15.0% | 20.7% |
+| C++ | **2.1%** | 65% | 2/20 | 5/20 | 10.1% | 10.7% |
+| Java | **3.7%** | 66% | 5/20 | 11/20 | 18.8% | 19.7% |
+| Shell | **6.9%** | 59% | 0/20 | 3/20 | 21.1% | 25.5% |
+| All | **4.1%** | 62% | 8/80 | 22/80 | 16.3% | 19.2% |
+
+- **Squint against the built-in OCR:** Squint made fewer errors than Apple Vision on 73 of 80 test images (p ≈ 10⁻¹⁵) and 77 of 80 held-out images (p ≈ 10⁻¹⁹). Against Live Text it was 74 of 80 and 78 of 80 (two-sided sign test). Apple Vision and Live Text got no snippet exactly right, and at most 5 of 80 parsed.
+- **Against Python and JavaScript:** Squint makes more character errors here (4.1–4.6%) than on the Python and JavaScript sets rendered the same way in December (2.1–2.8%, [above](#a-local-ai-model)).
+- **Speed:** 0.34 s per image at the median and 0.39 s at the 95th percentile, through the `squint` command including start-up.
+
+**Where Squint fails: a brace alone on its line.** In GNU-style C, a function's `{` sits on the line after its signature, and many shell functions are written the same way. In 24 of 80 test and 25 of 80 held-out snippets, `{` stands alone on a line:
+
+| Snippets | Squint CER | Snippet exact | Parses |
+|---|---|---|---|
+| With a lone `{` (test / held-out) | 6.2% / 6.7% | 0/24 / 0/25 | 2/24 / 2/25 |
+| Without one (test / held-out) | 3.9% / 2.9% | 7/56 / 8/55 | 19/56 / 20/55 |
+
+Vision often skips a line that holds only a brace. Squint fills a skipped line with the closer of the innermost open bracket ([`Recognizer.render`](../Sources/Squint/OCR/Recognizer.swift)). When the skipped line is the opening `{` itself, nothing is open, so Squint leaves that line blank, and the function's last `}` is dropped too. Python has no braces, and the npm JavaScript in the other sets puts `{` at the end of a line, so those sets never showed this. This was found on the development set, and is the first thing to fix for C-family code. A fix should be checked on a fresh set, since the test and held-out counts above are now known.
+
+**Caveats:**
+
+- **Rendered images**, as in the other sets. Real screenshots weren't measured.
+- **Library code, not lecture code.** The C++ is mostly template-heavy header code, the shell scripts are installers and system tools, and the length limits favour short functions. Lecture code is probably simpler.
+- **The parse checks differ in strength.** `bash -n` accepts almost anything with balanced quotes and keywords, so the shell parse rate says little. Code that doesn't parse without its own headers (macro-heavy C, for example) was left out of the sets.
+- **Small samples per language.** One image moves a language's exact or parse count by 5 points, and a language's error rate moved by up to 2.5 points between the two sets (C: 6.2% test, 3.7% held-out). The overall rows are steadier than the per-language ones.
+- **Indentation weighs differently.** The C++ is indented with 2 spaces, so indentation is 6% of its characters, against 12–16% for the other languages. Apple Vision and Live Text drop indentation, which is part of why they do better on C++.
+- **Swift and SQL aren't included.** The Mac has no usable source for them. The SDK's Swift interfaces keep only inlinable function bodies, with comments blanked out, and only 12 modules have usable ones. The 5 SQL files on the Mac are MySQL or PostgreSQL, which `sqlite3` can't check. `score.py` can still parse Swift (`swiftc -parse`).
+- **The sets depend on what's installed.** They're pinned in [`bench/sets/`](../bench/sets/) with the Homebrew, macOS and JDK versions. Homebrew's own scripts change with every `brew update`, so the pins name the Homebrew commit.
+
+Per-image scores: [`bench/results-data-langs.csv`](../bench/results-data-langs.csv), [`results-data-langs-holdout.csv`](../bench/results-data-langs-holdout.csv) and the development set's [`results-data-langs-dev.csv`](../bench/results-data-langs-dev.csv).
+
 ## How Squint got here
 
 Test-set character error rate after each change. Every change was developed on the development set.

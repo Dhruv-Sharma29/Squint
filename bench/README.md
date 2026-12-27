@@ -76,6 +76,19 @@ swift bench/Candidates.swift bench/data-dev/images /tmp/candidates.json
 python3 bench/oracle.py bench/data-dev /tmp/candidates.json
 ```
 
+## More languages
+
+`--langs` builds a set of C, C++, Java and shell functions, 20 per language: C from Homebrew-installed `.c` files, C++ from the headers of Homebrew's C++ libraries, Java from the JDK's `src.zip`, shell from the scripts in macOS and Homebrew. Its development, test and held-out sets take different source files (by a hash of the file name), so build them in that order and keep the held-out set for last:
+
+```sh
+python3 bench/make_dataset.py --langs --dev        # bench/data-langs-dev/
+python3 bench/make_dataset.py --langs              # bench/data-langs/
+python3 bench/make_dataset.py --langs --holdout    # bench/data-langs-holdout/
+swift bench/Render.swift bench/data-langs          # then run.py and score.py as above
+```
+
+`score.py` parses C and C++ with `clang -fsyntax-only`, Java with `javac`, shell with `bash -n` and Swift with `swiftc -parse`. If a checker isn't installed, `make_dataset.py` skips that language and `score.py` leaves its parse column blank, and both say so. The pins in [`sets/`](sets/) record the Homebrew, macOS and JDK versions. Swift and SQL have no set yet: there was no usable source on the Mac. Results are in [Evaluation](../docs/04-evaluation.md#c-c-java-and-shell).
+
 ## Hindi and English
 
 [`hindi/sentences.tsv`](hindi/sentences.tsv) has 18 everyday sentences, six each in Devanagari, Devanagari mixed with English words, and Hinglish (Hindi in Latin letters). [`hindi/Render.swift`](hindi/Render.swift) draws them at 18 pt on a Retina display and at 14 pt:
