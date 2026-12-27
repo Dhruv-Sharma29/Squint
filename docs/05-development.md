@@ -88,6 +88,8 @@ swiftc Sources/Squint/App/MenuBarIcon.swift scripts/ReadmeMedia/main.swift -o .b
 
 The script renders a code frame, runs the release `Squint` binary on it in both modes, scores the results with `squint eval`, and draws the images from those outputs. The demo's windows and selection animation are illustrations of the flow, but the pasted text is exactly what Squint produced.
 
+`docs/images/real-capture.png` is a real screenshot of VS Code, cropped to the code the way a Squint user would select it. The README shows Squint's output for it unedited; after a change to recognition, run `squint docs/images/real-capture.png` and paste the new output.
+
 ## App Intents metadata
 
 Spotlight, Siri and Shortcuts find Squint's actions through `Assets/Metadata.appintents`. Xcode generates this only for app targets, not for Swift-package executables, so `scripts/app-intents-metadata.sh` runs the same two steps directly: the compiler extracts constant values from the sources, then Apple's `appintentsmetadataprocessor` exports the metadata. Run it whenever anything in `Sources/Squint/App/Intents` changes, and commit the result:

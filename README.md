@@ -30,15 +30,27 @@
 
 ## How it works
 
-```mermaid
-flowchart LR
-    input["Screen region<br/>or clipboard image"] --> vision["Apple Vision<br/>reads the text"]
-    vision --> rows["Text grouped<br/>into rows"]
-    rows -->|"Code Mode"| layout["Gutter removed,<br/>indentation and brackets<br/>rebuilt, then repaired"]
-    rows -->|"Plain Mode"| plain["Rows joined<br/>with spaces"]
-    layout --> out["Clipboard"]
-    plain --> out
+A real screenshot of VS Code, selected the way you would with Squint:
+
+<img src="docs/images/real-capture.png" width="100%" alt="A Swift function in VS Code with its line numbers, the editor's indent guides and a highlighted current line">
+
+What Squint pasted, unedited:
+
+```swift
+static func applyingCustomwords(_ text: String, words: [String]) > String {
+    let words = words.filter { $0.count >= 4 }
+    guard !words.isEmpty else { return text }
+    return text.replacing(/[\p{L}\p{N}_]{4,}/) { match in
+        let token = String(match.output)
+        guard !words.contains(where: { $0.caseInsensitiveCompare(token) == .orderedSame }),
+                let word = words.first(where: { Metrics.distance($0.lowercased(), token.lowercased()) = 1 })
+    } else { return token {
+        return word
+    }
+}
 ```
+
+<sub>Captured on a MacBook Air (M4) on 27 December 2026. 8 of 11 lines exact and 1.7% character errors: the line numbers are gone and the indentation is kept on all but one line, but `W` was read as `w`, `->` as `>` and `==` as `=`, and a repair put a brace in the wrong place, so it wouldn't compile as pasted. One example isn't a benchmark; see [Results](#results).</sub>
 
 Vision returns boxes of text. Squint removes any line-number column (even when Vision reads only two of its numbers), places the rest on a line grid, turns left edges into indentation measured in character widths, and checks the pixels wherever Vision saw nothing. Where it finds ink, it restores the closing bracket or docstring quote that belongs there. It also fixes Vision's typical misreads of code, such as `{` read as `1` or `f`, `]` read as `l`, and template-literal backticks read as quotes. Every repair is deterministic, unit-tested, and explained in [How it works](docs/03-architecture.md).
 
