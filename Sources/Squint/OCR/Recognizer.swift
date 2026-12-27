@@ -87,13 +87,16 @@ enum Recognizer {
             let long = boxes.filter { $0.text.count >= 4 }
             let charWidth = median((long.isEmpty ? boxes : long).map { $0.rect.width / Double($0.text.count) })
             boxes = boxes.map { TextBox(text: Spacing.restoringRuns($0.text, rect: $0.rect, ink: ink, charWidth: charWidth), rect: $0.rect) }
+            boxes = boxes.map { droppingLeadingIcon($0, ink: ink, charWidth: charWidth) }
         }
         let rows = group(boxes)
         guard code else { return rows.map { $0.map(\.text).joined(separator: " ") }.joined(separator: "\n") }
         // Line spacing comes from every row, line numbers included: once the gutter is removed, rows that held only a
         // number are gone, and spacing measured from what's left would double and hide the gaps.
         let pitch = linePitch(rows)
-        let (codeRows, gutterEnd) = removingLineNumbers(rows)
+        let (codeRows, gutterEnd) = removingLineNumbers(rows, inkBetween: ink.map { ink in
+            { midY, halfHeight, from, to in (ink.leftEdge(midY: midY, halfHeight: halfHeight, from: from) ?? 1) < to }
+        })
         let rendered = render(slots(codeRows, ink: ink, scanFrom: gutterEnd, pitch: pitch))
         return ParseRepair.repairing(rendered, language: CodeLanguage.detect(rendered.components(separatedBy: "\n")))
     }
@@ -149,12 +152,28 @@ enum Recognizer {
     /// the code starting clearly to their right. Vision often skips lone digits, so most rows may have no readable number;
     /// the empty column is the stronger evidence. Returns the remaining rows and the gutter's right edge (0 without a
     /// gutter), so ink is only searched to its right.
-    static func removingLineNumbers(_ rows: [[TextBox]]) -> (rows: [[TextBox]], gutterEnd: Double) {
+    /// `inkBetween(midY, halfHeight, from, to)` says whether the image has ink in that band between two x positions.
+    static func removingLineNumbers(_ rows: [[TextBox]], inkBetween: ((Double, Double, Double, Double) -> Bool)? = nil)
+        -> (rows: [[TextBox]], gutterEnd: Double) {
         let numbered = rows.compactMap { row in row.first.flatMap { Int($0.text) }.map { (value: $0, box: row[0]) } }
         let increasing = zip(numbered, numbered.dropFirst()).count { $0.value < $1.value }
         let height = median(rows.flatMap { $0 }.map { Double($0.rect.height) })
         let ends = numbered.map { Double($0.box.rect.maxX) }
-        guard numbered.count >= 2, Double(increasing) >= 0.8 * Double(numbered.count - 1),
+        let long = rows.joined().filter { $0.text.count >= 4 }
+        let charWidth = long.isEmpty ? height : median(long.map { Double($0.rect.width) / Double($0.text.count) })
+        // Editors draw every line number but the current line's dimly, and Vision may read only that one. It still
+        // counts when most other rows have ink in its column: the numbers Vision didn't read.
+        let unreadNumbersShow: Bool = {
+            guard numbered.count == 1, let inkBetween, let number = numbered.first?.box else { return false }
+            let others = rows.filter { $0.first?.rect != number.rect }
+            guard others.count >= 2 else { return false }
+            let hits = others.count { row in
+                inkBetween(row.map { Double($0.rect.midY) }.reduce(0, +) / Double(row.count), height / 2,
+                           Double(number.rect.minX) - charWidth / 2, Double(number.rect.maxX) + charWidth / 2)
+            }
+            return Double(hits) >= 0.5 * Double(others.count)
+        }()
+        guard numbered.count >= 2 || unreadNumbersShow, Double(increasing) >= 0.8 * Double(numbered.count - 1),
               let gutterEnd = ends.max(), let first = ends.min(), gutterEnd - first < height // right-aligned column
         else { return (rows, 0) }
 
@@ -168,10 +187,28 @@ enum Recognizer {
             return row
         }
         // The code must start clearly right of the gutter. If more than a few rows start at the number column, the
-        // numbers are part of the code (a few may be misreads Vision merged beyond recognition).
-        let atMargin = code.count { row in row.first.map { Double($0.rect.minX) - gutterEnd <= height / 2 } ?? false }
+        // numbers are part of the code (a few may be misreads Vision merged beyond recognition). "At" means within half
+        // a line height and one and a half characters: editors leave a few characters between numbers and code, and a
+        // short snippet in a tight gutter (VS Code) used to keep its line numbers.
+        let atMargin = code.count { row in row.first.map { Double($0.rect.minX) - gutterEnd <= min(height / 2, charWidth * 1.5) } ?? false }
         guard Double(atMargin) <= 0.2 * Double(code.count) else { return (rows, 0) }
         return (code.filter { !$0.isEmpty }, gutterEnd)
+    }
+
+    /// VS Code's code-action lightbulb, drawn at the start of a line, is read as a letter glued to the code after it
+    /// (`Qif (`, `Otry {`), and the box then starts at the lightbulb, so the line also loses its indentation. When the
+    /// box's text has no space after its first character but the pixels there are a saturated yellow shape wider than a
+    /// character, that character is dropped and the box starts at the code. Found on real VS Code screenshots
+    /// (bench/data-real-dev).
+    static func droppingLeadingIcon(_ box: TextBox, ink: InkMap, charWidth: Double) -> TextBox {
+        let text = box.text
+        guard text.count >= 2, !text.first!.isWhitespace, !text.dropFirst().first!.isWhitespace,
+              let start = ink.afterIcon(midY: box.rect.midY, halfHeight: box.rect.height / 2,
+                                        from: box.rect.minX - charWidth * 0.3, wider: charWidth * 1.2),
+              start < box.rect.maxX
+        else { return box }
+        return TextBox(text: String(text.dropFirst()),
+                       rect: CGRect(x: start, y: box.rect.minY, width: box.rect.maxX - start, height: box.rect.height))
     }
 
     /// The box without a leading line-number-like token ("12", "l7", "1O") and the spaces after it. Its new left edge

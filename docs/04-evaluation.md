@@ -122,10 +122,22 @@ Squint beat Apple Vision and Live Text on 108 of the 112 real screenshots.
 - **On the test set, real screenshots were clearly worse.** Exact snippets fell from 10 to 1. On the held-out set there was no difference beyond chance.
 - **The editor setup mattered more than real against rendered.** Squint's character errors ranged from 1.9% (Quiet Light) to 5.5% (Light Modern) by setup.
 - **What a real editor adds,** found on the development set only, so test and held-out stay untouched:
-  - **The current line.** VS Code highlights line 1. On 5 of the 40 development screenshots, Squint kept its line number "1", which shifted every line's indentation.
-  - **Indent guides.** On 12 of the 20 JavaScript development screenshots, a guide was read as a letter in front of the code, as in `Qif(value == null` for `if (value === null`.
+  - **Line numbers that stayed.** On 5 of the 40 development screenshots, Squint kept the line number "1", which shifted every line's indentation. There were two causes. VS Code draws every number except the current line's dimly, so Vision often read only the "1", and Squint needed two numbers to find a gutter. And in a short snippet, VS Code's narrow gap between numbers and code made the unindented first line look as if it started in the number column.
+  - **The lightbulb.** On 10 of the 20 JavaScript development screenshots, VS Code's yellow code-action lightbulb at the start of a line was read as a letter glued to the code, as in `Qif(value == null` for `if (value === null`. An earlier version of this page blamed indent guides; magnifying the screenshots showed the lightbulb.
   - **The editor's own text rendering,** with misreads such as `const` read as `fonst`.
 - **Limits:** one editor, one Mac and display, and windows captured directly. There was no video compression or scaling, and the crops were computed, not dragged by a person.
+
+**After fixing both** (December 2026): the gutter now counts with one number when the others show as ink in its column, the number column is judged in characters rather than line heights, and a saturated yellow shape wider than a character at the start of a line is dropped. The fixes were developed on the development set, then measured once on test and held-out. Both builds include the fix for lines holding only `{`.
+
+| Real set | Character errors | Snippet exact | Parses |
+|---|---|---|---|
+| Development | 5.5% → 4.0% | 2 → 6 | 5 → 10 |
+| Test | 2.8% → 2.6% | 1 → 1 | 11 → 11 |
+| Held-out | 2.1% → 1.9% | 3 → 5 | 10 → 12 |
+
+- **On test and held-out, few screenshots changed:** 1 and 3 got better, none worse. That's not statistically significant.
+- **No regressions on rendered images:** across all eight rendered sets, no image got worse, and 1–9 per set got better, mostly where a gutter used to be kept. The rendered test set went from 2.1% to 1.7%.
+- **Real is still worse than rendered:** on the test set, with the fixes, 2.6% against 1.7% character errors and 1 against 11 exact snippets.
 
 Per-image scores: [`bench/results-data-real.csv`](../bench/results-data-real.csv), [`results-data-real-holdout.csv`](../bench/results-data-real-holdout.csv) and [`results-data-real-dev.csv`](../bench/results-data-real-dev.csv). The screenshots contain the benchmark's code, so they stay out of the repository, like the rendered ones.
 

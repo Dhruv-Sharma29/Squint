@@ -180,6 +180,55 @@ struct RecognizerTests {
         #expect(code.map { $0.map(\.text) } == (0..<10).map { ["code \($0)"] })
     }
 
+    /// Regression from real VS Code screenshots: in a short snippet with a tight gutter, the unindented first line sat
+    /// within half a line height of the numbers and counted as starting at the number column, so the gutter was kept.
+    @Test func removesATightGutterInAShortSnippet() {
+        let rows: [[TextBox]] = [
+            [box("1", row: 0, x: 0.03, width: 0.02), box("def writable(self):", row: 0, x: 0.07, width: 0.19)],
+            [box("\"\"\"Return a bool.", row: 1, x: 0.11, width: 0.17)],
+            [box("4", row: 2, x: 0.03, width: 0.02), box("If False, write()", row: 2, x: 0.11, width: 0.17)],
+            [box("return False", row: 3, x: 0.11, width: 0.12)],
+        ]
+        let (code, gutterEnd) = Recognizer.removingLineNumbers(rows)
+        #expect(gutterEnd > 0)
+        #expect(code.map { $0.map(\.text) } == [["def writable(self):"], ["\"\"\"Return a bool."], ["If False, write()"], ["return False"]])
+    }
+
+    /// Regression from real VS Code screenshots: editors draw every number but the current line's dimly, so Vision read
+    /// only the "1". The other numbers still show as ink in its column.
+    @Test func removesAGutterWhenOnlyOneNumberIsReadButTheOthersShow() {
+        let rows: [[TextBox]] = [[box("1", row: 0, x: 0.03, width: 0.02), box("def f(x):", row: 0, x: 0.10, width: 0.3)]]
+            + (1..<5).map { [box("code \($0)", row: $0, x: 0.14, width: 0.2)] }
+        let (code, gutterEnd) = Recognizer.removingLineNumbers(rows) { _, _, _, _ in true }
+        #expect(gutterEnd > 0)
+        #expect(code.first?.map(\.text) == ["def f(x):"])
+        #expect(Recognizer.removingLineNumbers(rows) { _, _, _, _ in false }.gutterEnd == 0) // no ink: just a "1"
+        #expect(Recognizer.removingLineNumbers(rows).gutterEnd == 0) // and without an image, one number isn't enough
+    }
+
+    /// VS Code's code-action lightbulb: a saturated yellow shape wider than a character, then the code.
+    @Test func findsTheCodeAfterALightbulbButNotAfterLetters() throws {
+        func image(_ color: (CGFloat, CGFloat, CGFloat), iconWidth: Int) throws -> InkMap {
+            let context = try #require(CGContext(data: nil, width: 120, height: 40, bitsPerComponent: 8, bytesPerRow: 0,
+                                                 space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            context.setFillColor(red: 24 / 255, green: 24 / 255, blue: 24 / 255, alpha: 1)
+            context.fill(CGRect(x: 0, y: 0, width: 120, height: 40))
+            context.setFillColor(red: color.0, green: color.1, blue: color.2, alpha: 1)
+            context.fill(CGRect(x: 10, y: 10, width: iconWidth, height: 20)) // the icon, or a letter
+            context.setFillColor(red: 0.8, green: 0.8, blue: 0.8, alpha: 1)
+            context.fill(CGRect(x: 10 + iconWidth + 6, y: 10, width: 30, height: 20)) // the code after it
+            let drawn = try #require(context.makeImage())
+            return try #require(InkMap(drawn))
+        }
+        let wider = 24.0 / 120 // a character is 20 pixels wide here; the icon must be wider than 1.2 characters
+        let bulb = try image((1, 0.8, 0), iconWidth: 30)
+        #expect(bulb.afterIcon(midY: 0.5, halfHeight: 0.3, from: 0, wider: wider) == 46.0 / 120)
+        let paleYellowWord = try image((220 / 255.0, 220 / 255.0, 170 / 255.0), iconWidth: 30) // a function name's colour
+        #expect(paleYellowWord.afterIcon(midY: 0.5, halfHeight: 0.3, from: 0, wider: wider) == nil)
+        let yellowLetter = try image((1, 0.8, 0), iconWidth: 15)
+        #expect(yellowLetter.afterIcon(midY: 0.5, halfHeight: 0.3, from: 0, wider: wider) == nil)
+    }
+
     @Test func keepsNumbersThatStartAtTheCodeMargin() {
         let rows: [[TextBox]] = [
             [box("1", row: 0, x: 0.10, width: 0.02), box("+ offset", row: 0, x: 0.14, width: 0.2)],

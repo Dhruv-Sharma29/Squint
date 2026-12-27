@@ -41,6 +41,33 @@ struct InkMap {
         return nil
     }
 
+    /// When the first ink from normalized x `from` in a band is a saturated yellow shape wider than `wider` (normalized)
+    /// and then a gap, such as VS Code's code-action lightbulb, the x where the next ink starts; otherwise nil. Vision
+    /// reads the lightbulb as a letter glued to the code (`Qif (`). A monospaced letter is never that wide, and syntax
+    /// colours in yellow are pale, not saturated.
+    func afterIcon(midY: Double, halfHeight: Double, from: Double, wider: Double) -> Double? {
+        let top = max(0, Int((1 - midY - halfHeight) * Double(height)))
+        let bottom = min(height, Int((1 - midY + halfHeight) * Double(height)))
+        guard top < bottom else { return nil }
+        func inkRows(_ x: Int) -> [Int] { (top..<bottom).filter { isInk(x, $0) } }
+        var start = min(width, max(0, Int(from * Double(width))))
+        while start < width, inkRows(start).isEmpty { start += 1 }
+        var end = start, yellow = 0, total = 0
+        while end < width, case let rows = inkRows(end), !rows.isEmpty {
+            for y in rows {
+                let i = (y * width + end) * 4
+                let (r, g, b) = (Int(pixels[i]), Int(pixels[i + 1]), Int(pixels[i + 2]))
+                total += 1
+                if r >= 150, g >= 100, b * 2 <= min(r, g) { yellow += 1 }
+            }
+            end += 1
+        }
+        var next = end
+        while next < width, inkRows(next).isEmpty { next += 1 }
+        guard start < width, next < width, Double(end - start) >= wider * Double(width), yellow * 2 >= total else { return nil }
+        return Double(next) / Double(width)
+    }
+
     /// The most common colour around the image's edge, averaged within its group of near-identical colours.
     var background: (Int, Int, Int) {
         var groups: [Int: (count: Int, sum: (Int, Int, Int))] = [:]

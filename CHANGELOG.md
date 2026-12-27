@@ -13,6 +13,12 @@ All notable changes to Squint are recorded here. The format follows [Keep a Chan
 
 - **Screen Recording after an update:** the menu, Settings and the VoiceOver message now explain what to do when Squint is still switched on in the Screen Recording list but can't capture: remove it with −, then add it again. Ad-hoc signed builds lose the permission on every update. Only signing with a Developer ID fixes this, which needs a paid account.
 
+### Fixed
+
+- **Line numbers kept from VS Code:** when Vision read only the current line's number (the others are drawn dimly), or a short snippet sat close to the numbers, the gutter was kept and every line's indentation shifted. On real VS Code screenshots in the development set, exact snippets went from 2 to 6 of 40.
+- **VS Code's lightbulb read as a letter:** the code-action lightbulb at the start of a line came back glued to the code (`Qif (`) and cost that line its indentation. It's now dropped.
+- **A `{` alone on its line** (GNU-style C, shell functions) was never restored when Vision skipped it.
+
 ## [0.3.0] - 2026-10-25
 
 ### Added
