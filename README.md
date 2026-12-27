@@ -31,21 +31,13 @@
 ## How it works
 
 ```mermaid
-flowchart TD
-    capture["Shortcut, menu, Spotlight,<br/>Shortcuts or squint://capture"] --> picker["screencapture -i<br/>system region picker"]
-    clip["Read Clipboard Image<br/>or squint://clipboard"] --> file["Image file copied in Finder,<br/>else clipboard PNG or TIFF"]
-    picker --> temp["Temporary image file"]
-    file --> temp
-    temp --> vision["Apple Vision:<br/>text and barcode requests"]
-    vision -->|"barcode found"| barcode["Barcode payloads"]
-    vision -->|"no barcode"| emoji["Find emoji, mark them,<br/>read again, restore them"]
-    emoji --> rows["Group text boxes into rows"]
-    rows -->|"Plain Mode"| plain["Join rows with spaces"]
-    rows -->|"Code Mode"| code["Remove line-number gutter,<br/>lay rows on a line grid,<br/>render indentation and brackets"]
-    code --> repair["Parse-guided repair"]
-    plain --> out["Clipboard;<br/>temporary image deleted"]
-    repair --> out
-    barcode --> out
+flowchart LR
+    input["Screen region<br/>or clipboard image"] --> vision["Apple Vision<br/>reads the text"]
+    vision --> rows["Text grouped<br/>into rows"]
+    rows -->|"Code Mode"| layout["Gutter removed,<br/>indentation and brackets<br/>rebuilt, then repaired"]
+    rows -->|"Plain Mode"| plain["Rows joined<br/>with spaces"]
+    layout --> out["Clipboard"]
+    plain --> out
 ```
 
 Vision returns boxes of text. Squint removes any line-number column (even when Vision reads only two of its numbers), places the rest on a line grid, turns left edges into indentation measured in character widths, and checks the pixels wherever Vision saw nothing. Where it finds ink, it restores the closing bracket or docstring quote that belongs there. It also fixes Vision's typical misreads of code, such as `{` read as `1` or `f`, `]` read as `l`, and template-literal backticks read as quotes. Every repair is deterministic, unit-tested, and explained in [How it works](docs/03-architecture.md).
