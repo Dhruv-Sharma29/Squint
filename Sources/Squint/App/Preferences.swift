@@ -22,6 +22,11 @@ final class Preferences {
         didSet { defaults.set(showMenuBarIcon, forKey: "showMenuBarIcon") }
     }
 
+    /// Code Mode also asks a local model through Ollama, and keeps Squint's indentation; see `CarefulReader`. Off by default.
+    var carefulMode: Bool {
+        didSet { defaults.set(carefulMode, forKey: "carefulMode") }
+    }
+
     /// Code Mode copies a fenced Markdown block with a language tag.
     var copyAsMarkdown: Bool {
         didSet { defaults.set(copyAsMarkdown, forKey: "copyAsMarkdown") }
@@ -79,6 +84,7 @@ final class Preferences {
         showMenuBarIcon = defaults.object(forKey: "showMenuBarIcon") as? Bool ?? true
         openFirstLink = defaults.bool(forKey: "openFirstLink")
         copyAsMarkdown = defaults.bool(forKey: "copyAsMarkdown")
+        carefulMode = defaults.bool(forKey: "carefulMode")
         keepHistory = defaults.bool(forKey: "keepHistory")
         tableFormat = defaults.string(forKey: "tableFormat").flatMap(TableReader.Format.init) ?? .markdown
         customWords = defaults.stringArray(forKey: "customWords") ?? []

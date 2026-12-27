@@ -27,11 +27,12 @@ struct CaptureModelTests {
 
     private func makeModel(screenAccess: Bool = true, openLink: @escaping @MainActor (URL) -> Void = { _ in },
                            chooseReportFolder: @escaping @MainActor (String) -> URL? = { _ in nil },
+                           readCarefully: @escaping @MainActor (Data) async throws -> String = { _ in throw CarefulReader.Failure.notRunning },
                            capture: @escaping @MainActor () async throws -> URL?) throws -> CaptureModel {
         let defaults = try #require(UserDefaults(suiteName: suite))
         return CaptureModel(preferences: Preferences(defaults: defaults), pasteboard: pasteboard,
                             screenAccess: { screenAccess }, captureRegion: capture, openLink: openLink,
-                            chooseReportFolder: chooseReportFolder, registersHotKey: false)
+                            chooseReportFolder: chooseReportFolder, readCarefully: readCarefully, registersHotKey: false)
     }
 
     private func indents(_ text: String?) -> [Int]? {
@@ -234,5 +235,42 @@ struct CaptureModelTests {
         }
         #expect(message.count <= CaptureModel.menuMessageLimit)
         #expect(message.hasSuffix("…"))
+    }
+
+    @Test func carefulModeKeepsSquintsIndentation() async throws {
+        defer { pasteboard.releaseGlobally() }
+        var seen: Data?
+        // The model reads every character right but indents with tabs, as models often do.
+        let modelReading = Self.code.replacing("    ", with: "\t\t").replacing("  ", with: "\t")
+        let model = try makeModel(readCarefully: { image in seen = image; return modelReading }) { try CodeImage.write(Self.code) }
+        model.preferences.carefulMode = true
+
+        let text = await model.capture()
+
+        #expect(text == Self.code)
+        #expect(seen?.starts(with: [0x89, 0x50, 0x4E, 0x47]) == true) // the capture's PNG, in memory
+        #expect(model.status == .copied)
+    }
+
+    @Test func carefulModeFallsBackToSquintsReadingWithoutTheModel() async throws {
+        defer { pasteboard.releaseGlobally() }
+        let model = try makeModel { try CodeImage.write(Self.code) } // the stand-in reader: Ollama isn't running
+        model.preferences.carefulMode = true
+
+        let text = await model.capture()
+
+        #expect(indents(text) == Self.indents) // Squint's own reading still reaches the clipboard
+        #expect(pasteboard.string(forType: .string) == text)
+        #expect(model.status == .failed(String(localized: "Careful Mode needs Ollama running")))
+    }
+
+    @Test func carefulModeLeavesPlainModeAlone() async throws {
+        defer { pasteboard.releaseGlobally() }
+        var asked = false
+        let model = try makeModel(readCarefully: { _ in asked = true; return "" }) { try CodeImage.write(Self.code) }
+        model.preferences.carefulMode = true
+
+        #expect(await model.capture(code: false) != nil)
+        #expect(!asked)
     }
 }

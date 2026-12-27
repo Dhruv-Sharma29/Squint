@@ -4,6 +4,7 @@ enum CLI {
     static let usage = """
         usage: squint                       start the menu bar app
                squint [--plain] <image>     print the text in an image
+               squint --careful <image>     Code Mode plus a local model through Ollama (see Careful Mode)
                squint eval <directory>      score each x.png against x.txt (and x.textsniper.txt if present)
         options: --language <code>          Plain Mode's language, such as hi-IN (default: detected)
                  --also <code>              with detection, also read in this language and keep the more confident
@@ -18,7 +19,7 @@ enum CLI {
         let alsoTry = value(of: "--also") ?? Recognizer.preferredAlternative
         let options: Set = ["--language", "--also"]
         let rest = arguments.enumerated().filter { index, argument in
-            argument != "--plain" && !options.contains(argument) && !(index > 0 && options.contains(arguments[index - 1]))
+            !["--plain", "--careful"].contains(argument) && !options.contains(argument) && !(index > 0 && options.contains(arguments[index - 1]))
         }.map(\.element)
         guard let first = rest.first, !["-h", "--help", "help"].contains(first) else {
             print(usage)
@@ -28,7 +29,12 @@ enum CLI {
             if first == "eval" {
                 try await evaluate(URL(filePath: rest.dropFirst().first ?? "."), language: language, alsoTry: alsoTry)
             } else {
-                print(try await Recognizer.text(at: URL(filePath: first), code: !arguments.contains("--plain"), language: language, alsoTry: alsoTry))
+                let image = URL(filePath: first), code = !arguments.contains("--plain")
+                var text = try await Recognizer.text(at: image, code: code, language: language, alsoTry: alsoTry)
+                if code, arguments.contains("--careful") {
+                    text = CarefulReader.merged(model: try await CarefulReader.read(Data(contentsOf: image)), squint: text)
+                }
+                print(text)
             }
             return 0
         } catch {

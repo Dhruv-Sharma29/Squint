@@ -56,6 +56,12 @@ struct SettingsView: View {
                     SettingsLabel(title: "Code Mode", detail: "Keeps indentation, blank lines and brackets",
                                   systemName: "chevron.left.forwardslash.chevron.right", color: .indigo)
                 }
+                Toggle(isOn: $preferences.carefulMode) {
+                    SettingsLabel(title: "Careful Mode",
+                                  detail: "Experimental. A local AI model reads code too, about 10 s per capture; check what it pastes. Needs Ollama with \(CarefulReader.model).",
+                                  systemName: "tortoise", color: .orange)
+                }
+                .disabled(!preferences.codeMode)
                 Toggle(isOn: $preferences.copyAsMarkdown) {
                     SettingsLabel(title: "Copy as Markdown", detail: "Code goes in a fenced block with its language",
                                   systemName: "number", color: .purple)

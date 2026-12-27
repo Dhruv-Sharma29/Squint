@@ -8,6 +8,7 @@ This page covers why Squint exists and what it does, capturing text, Code Mode a
 - [Code Mode and Plain Mode](#code-mode-and-plain-mode)
 - [Settings](#settings)
 - [Spotlight, Siri and Shortcuts](#spotlight-siri-and-shortcuts)
+- [Careful Mode (experimental)](#careful-mode-experimental)
 - [Tables](#tables)
 - [Scroll capture](#scroll-capture)
 - [QR codes and barcodes](#qr-codes-and-barcodes)
@@ -33,7 +34,7 @@ So you reach for an OCR tool, and paste back a flat wall of text. The indentatio
 - **No autocorrect on your code.** Identifiers stay identifiers. `fib(n):` stays `fib(n):`, not `fib (n) :`, and `item[key]` doesn't turn into `item[keyl`.
 - **Your shortcut.** **⌘⇧2** out of the box, or any combination you record in [Settings](#settings).
 - **Spotlight, Siri and Shortcuts.** Type "Squint" in Spotlight to capture. Needs a build signed with your Apple ID; see [Spotlight, Siri and Shortcuts](#spotlight-siri-and-shortcuts).
-- **Private by design.** Runs entirely on your Mac with Apple Vision. No account, no network, no telemetry. Screenshots are deleted as soon as they've been read.
+- **Private by design.** Runs entirely on your Mac with Apple Vision. No account, no network (Careful Mode talks only to a model on this Mac), no telemetry. Screenshots are deleted as soon as they've been read.
 - **Measured, not promised.** A public benchmark of 40 screenshots of real code, re-run before every accuracy change. `squint eval` lets you score your own screenshots.
 - **Free and open source.** MIT-licensed, with no trial and no upsell. Every line is open to read, learn from and improve.
 - **Code that parses.** When a capture doesn't parse, Squint tries fixes for the misreads that break it, and keeps one only if the whole snippet then parses.
@@ -66,6 +67,24 @@ Toggle **Code Mode** in the menu or in Settings. It is on by default, and Squint
 | Best for | Source code, terminal output, config files | Paragraphs, articles, other languages |
 
 To override the setting for one capture, use **Capture Code** or **Capture Plain Text** in Spotlight, or a link such as `squint://capture?mode=plain`.
+
+## Careful Mode (experimental)
+
+Careful Mode has a vision-language model running on your Mac read each Code Mode capture too. Every line of the model's text then takes the indentation Squint measured from the pixels. It is off by default; turn it on in **Settings… › Capture**.
+
+It needs [Ollama](https://ollama.com) running, with the model downloaded:
+
+```sh
+ollama pull qwen3-vl:4b-instruct
+```
+
+- **Slow:** about 10–17 s per capture on a MacBook Air M4, against 0.14 s without it. The menu says **Reading carefully…** meanwhile, and the Mac's GPU is busy for that time.
+- **Private:** Squint sends the capture only to Ollama on this Mac (127.0.0.1). Nothing leaves the computer.
+- **Falls back:** if Ollama isn't running or the model is missing, Squint copies its own reading and the menu says why.
+- **Check what it pastes.** On the rendered benchmark, this combination cut Squint's character errors by 40–50% (see [A local AI model](04-evaluation.md#a-local-ai-model)). On a real screenshot of VS Code it did worse: 2.3% character errors against Squint's 1.7%. The model renamed the function by moving an underscore and joined two lines, which still compiles but isn't what was on screen.
+
+From the command line, `squint --careful screenshot.png` does the same.
+
 
 ## Settings
 

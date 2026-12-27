@@ -6,6 +6,7 @@ All notable changes to Squint are recorded here. The format follows [Keep a Chan
 
 ### Added
 
+- **Careful Mode** (experimental, off by default): a vision-language model running on your Mac through Ollama (`qwen3-vl:4b-instruct`) reads each Code Mode capture too, and its lines take Squint's indentation. About 10–17 s per capture. Squint talks only to 127.0.0.1, and falls back to its own reading when the model isn't available. Also `squint --careful <image>`. On a real VS Code screenshot it did worse than Squint alone, so check what it pastes.
 - **Report Last Capture:** after a capture, the menu can save it to a folder you pick: the screenshot, what Squint read, a copy to correct, and a README with your Squint and macOS versions, ready to attach to a new "Bad capture" issue. Nothing is sent anywhere. To make this possible, the last capture's image stays in memory (never on disk) until the next capture or until Squint quits.
 
 ### Changed

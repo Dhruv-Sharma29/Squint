@@ -153,7 +153,7 @@ The plan, with what's done and what's measured, is in the [roadmap](docs/06-road
 
 ## Private by design
 
-- Recognition uses Apple's on-device Vision framework. Squint makes **no network requests**.
+- Recognition uses Apple's on-device Vision framework. Squint makes **no network requests**, except to a model on this Mac (127.0.0.1) when you turn on the experimental [Careful Mode](docs/02-usage.md#careful-mode-experimental).
 - Each screenshot exists only as a temporary file, and is **deleted as soon as it has been read**. The last capture's image is also kept in memory, never on disk, so you can report a bad capture. The next capture replaces it, and it's gone when Squint quits.
 - No account, no analytics, no crash reporting. The only permission it asks for is Screen Recording.
 

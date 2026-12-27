@@ -5,6 +5,8 @@ import Observation
 final class CaptureModel {
     enum Status: Equatable {
         case idle, copied, needsPermission
+        /// Careful Mode is waiting for the local model.
+        case readingCarefully
         /// A short message for the menu; menus can't wrap, so long text would stretch them across the screen.
         case failed(String)
     }
@@ -39,6 +41,7 @@ final class CaptureModel {
         switch status {
         case .idle: nil
         case .copied: "checkmark.circle"
+        case .readingCarefully: "hourglass"
         case .failed, .needsPermission: "exclamationmark.triangle"
         }
     }
@@ -48,6 +51,7 @@ final class CaptureModel {
     @ObservationIgnored private let captureRegion: @MainActor () async throws -> URL?
     @ObservationIgnored private let openLink: @MainActor (URL) -> Void
     @ObservationIgnored private let chooseReportFolder: @MainActor (String) -> URL?
+    @ObservationIgnored private let readCarefully: @MainActor (Data) async throws -> String
 
     /// The defaults are the real system; tests pass a private pasteboard and a stand-in for the selection overlay.
     init(preferences: Preferences = Preferences(),
@@ -57,6 +61,7 @@ final class CaptureModel {
          captureRegion: @escaping @MainActor () async throws -> URL? = { try await ScreenCapture.region() },
          openLink: @escaping @MainActor (URL) -> Void = { NSWorkspace.shared.open($0) },
          chooseReportFolder: @escaping @MainActor (String) -> URL? = { CaptureReport.chooseFolder(named: $0) },
+         readCarefully: @escaping @MainActor (Data) async throws -> String = { try await CarefulReader.read($0) },
          registersHotKey: Bool = true) {
         self.preferences = preferences
         self.history = history
@@ -65,6 +70,7 @@ final class CaptureModel {
         self.captureRegion = captureRegion
         self.openLink = openLink
         self.chooseReportFolder = chooseReportFolder
+        self.readCarefully = readCarefully
         if registersHotKey {
             hotKeyAvailable = registerHotKey(preferences.shortcut)
         }
@@ -210,7 +216,20 @@ final class CaptureModel {
         // Set before reading, so a failed reading can be reported too and an older capture never is.
         lastCapture = (try? Data(contentsOf: image)).map { LastCapture(image: $0, text: "", codeMode: code) }
         do {
-            let read = try await Self.read(image, code: code, language: preferences.language, words: preferences.customWords)
+            var read = try await Self.read(image, code: code, language: preferences.language, words: preferences.customWords)
+            // Careful Mode: the local model reads it too, and its lines take Squint's indentation. If the model can't
+            // answer, Squint's own reading is copied and the menu says why.
+            var carefulFailure: String?
+            if code, preferences.carefulMode, !read.isEmpty, let image = lastCapture?.image {
+                status = .readingCarefully
+                announce(String(localized: "Reading carefully"))
+                do {
+                    let merged = CarefulReader.merged(model: try await readCarefully(image), squint: read)
+                    read = Recognizer.applyingCustomWords(merged, words: preferences.customWords)
+                } catch {
+                    carefulFailure = error.localizedDescription
+                }
+            }
             lastCapture?.text = read // this capture's own reading: not joined with a scroll capture, not wrapped in Markdown
             guard !read.isEmpty else {
                 fail(String(localized: "No text found. Try a larger area."))
@@ -222,6 +241,7 @@ final class CaptureModel {
             copy(text)
             let lines = text.split(separator: "\n", omittingEmptySubsequences: false).count
             announce(String(localized: "Copied \(lines) lines"))
+            if let carefulFailure { fail(carefulFailure) }
             if preferences.openFirstLink, let link = Self.firstLink(in: text) {
                 openLink(link)
             }

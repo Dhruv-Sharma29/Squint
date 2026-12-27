@@ -41,7 +41,7 @@ This page covers the pipeline, the source layout, the code-layout pass, concurre
        clipboard  ·  temporary image deleted
 ```
 
-Everything runs on device. Squint makes no network requests.
+Everything runs on device. Squint makes no network requests, except that the experimental Careful Mode, off by default, sends the capture to a model server on this Mac (Ollama on 127.0.0.1); see `CarefulReader`.
 
 ## Source layout
 
@@ -143,7 +143,7 @@ Reviewed for 0.2.0. Each row says how it was checked.
 
 | Area | State | How it was checked |
 |---|---|---|
-| Network | **None.** Vision runs on device, and the source contains no networking API. | Source scan; OCR with all network access denied by the OS sandbox (`sandbox-exec … (deny network*)`) gives identical output. |
+| Network | **None by default.** Vision runs on device. The only networking code is `CarefulReader`, used when Careful Mode is turned on: one request per capture to a fixed address on this Mac, `127.0.0.1:11434`. | Source scan; OCR with all network access denied by the OS sandbox (`sandbox-exec … (deny network*)`) gives identical output. |
 | Screenshots | Written to the per-user temporary folder under a random name and **deleted right after recognition**, including on failure. Image files copied in Finder are read from a copy; the original is never touched. The last capture's image is kept in memory only, for Report Last Capture: written to disk only when the user saves a report to a folder they pick, replaced by the next capture, and gone on quit. | `CaptureModelTests`, `ClipboardImageTests` |
 | Permissions | Screen Recording only, requested on first capture. Without it, the selection overlay never opens and the menu explains the fix. | `CaptureModelTests` |
 | `squint://` links | Two commands (capture, read the clipboard image); anything else is rejected and reported. Any app can open a link, but the worst it can do is start a selection or replace the clipboard with the text of the image already on it, and browsers ask before opening custom links. | `LinkCommandTests`, `CaptureModelTests` |

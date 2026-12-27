@@ -60,6 +60,9 @@ struct MenuContent: View {
             Text("Then quit and reopen Squint")
             // Ad-hoc builds lose the grant on update while the switch still shows on.
             Text("Already on? Remove it with −, then add it again")
+        case .readingCarefully:
+            Divider()
+            Text("Reading carefully…")
         case .idle, .copied:
             EmptyView()
         }
