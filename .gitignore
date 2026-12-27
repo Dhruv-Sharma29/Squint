@@ -10,3 +10,4 @@ bench/TRexRunner/.build/
 bench/data-dev/
 bench/data-holdout/
 bench/data-hindi/
+bench/data-langs*/

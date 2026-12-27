@@ -1,0 +1,1368 @@
+{
+  "set": "data-langs-dev",
+  "homebrew": "Homebrew 7.0.22-86-g3879f06",
+  "macos": "27.3 (26C62)",
+  "jdk": "25.0.1",
+  "items": [
+    {
+      "id": "c-01",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/portable-ruby/4.0.10/lib/ruby/gems/4.0.0/gems/msgpack-1.8.7/ext/msgpack/packer_class.c",
+      "theme": "solarized-dark",
+      "font": "Courier New",
+      "size": 13,
+      "line_numbers": true,
+      "line_height": 1.53,
+      "padding": 16,
+      "condition": "screenshot",
+      "lines": [
+        153,
+        158
+      ],
+      "sha256": "66b1286e45392bd7ddbb1329a7a12d78d94d4ad540187b5b8c9997a4071d0939"
+    },
+    {
+      "id": "c-02",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/portable-ruby/4.0.10/lib/ruby/gems/4.0.0/gems/msgpack-1.8.7/ext/msgpack/packer_class.c",
+      "theme": "light-plus",
+      "font": "PT Mono",
+      "size": 13,
+      "line_numbers": true,
+      "line_height": 1.3,
+      "padding": 23,
+      "condition": "screenshot",
+      "lines": [
+        47,
+        53
+      ],
+      "sha256": "26f7e1c673e846ac506b39e16bfa9f118b8e3068068e39d0e4bea4cef9d2c12a"
+    },
+    {
+      "id": "c-03",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/bundle/ruby/4.0.0/gems/rbs-4.2.0/src/util/rbs_unescape.c",
+      "theme": "one-dark",
+      "font": "Courier New",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.49,
+      "padding": 38,
+      "condition": "video-1080p",
+      "lines": [
+        38,
+        44
+      ],
+      "sha256": "a42d71601afe0174b00ae8092ebe1e61623c15fb01bb5f65bd934681d9b241e1"
+    },
+    {
+      "id": "c-04",
+      "language": "c",
+      "source": "Cellar/ffmpeg/9.0.2/share/ffmpeg/examples/avio_list_dir.c",
+      "theme": "github-light",
+      "font": "Monaco",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.37,
+      "padding": 39,
+      "condition": "screenshot",
+      "lines": [
+        119,
+        137
+      ],
+      "sha256": "04df01d6841982cdb04a1fdd5e3400201298be6cc3cafb1ce2275022c4afe2be"
+    },
+    {
+      "id": "c-05",
+      "language": "c",
+      "source": "Cellar/libtool/2.6.2/share/libtool/lt_error.c",
+      "theme": "solarized-dark",
+      "font": "Courier New",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.56,
+      "padding": 25,
+      "condition": "video-1080p",
+      "lines": [
+        90,
+        96
+      ],
+      "sha256": "a5750bdaa705e34bfe26b4acea8d33d0d9e5e9ca5075a13262f742e912faa9f8"
+    },
+    {
+      "id": "c-06",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/bundle/ruby/4.0.0/gems/rubydex-0.4.1-arm64-darwin/ext/rubydex/graph.c",
+      "theme": "one-dark",
+      "font": "Monaco",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.22,
+      "padding": 24,
+      "condition": "video-720p",
+      "lines": [
+        300,
+        305
+      ],
+      "sha256": "bf95605ece3962da005ccb2bfc4639f3b9730b58bc03a844942ed17fcd4e0e32"
+    },
+    {
+      "id": "c-07",
+      "language": "c",
+      "source": "Cellar/readline/8.3.6/share/readline/excallback.c",
+      "theme": "monokai",
+      "font": "Andale Mono",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.23,
+      "padding": 29,
+      "condition": "video-720p",
+      "lines": [
+        175,
+        182
+      ],
+      "sha256": "542c204e00838a6ced88b24e0930cd41523b8d25ba40fb7fb62d287710b3b1c5"
+    },
+    {
+      "id": "c-08",
+      "language": "c",
+      "source": "Cellar/libtool/2.6.2/share/libtool/ltdl.c",
+      "theme": "dark-plus",
+      "font": "Monaco",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.3,
+      "padding": 28,
+      "condition": "video-1080p",
+      "lines": [
+        2189,
+        2200
+      ],
+      "sha256": "c9a9a68ef507b58288b9760afce9084668f8d7d9d69a029b521d9ae316269a75"
+    },
+    {
+      "id": "c-09",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/portable-ruby/4.0.10/lib/ruby/gems/4.0.0/gems/msgpack-1.8.7/ext/msgpack/unpacker.c",
+      "theme": "monokai",
+      "font": "Monaco",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.34,
+      "padding": 16,
+      "condition": "video-1080p",
+      "lines": [
+        100,
+        108
+      ],
+      "sha256": "8e104fcd9313260aca6c1ed6a3231d10516b4ff3f1420b1705bf28ea1abe97f8"
+    },
+    {
+      "id": "c-10",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/bundle/ruby/4.0.0/gems/json-3.1.0/ext/json/ext/parser/parser.c",
+      "theme": "one-dark",
+      "font": "PT Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.37,
+      "padding": 40,
+      "condition": "video-720p",
+      "lines": [
+        1977,
+        1994
+      ],
+      "sha256": "65cfd68bfeebd3616b9aee71cb1b5bc6a48d9a11ba097b847fabcd5834a72835"
+    },
+    {
+      "id": "c-11",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/portable-ruby/4.0.10/lib/ruby/gems/4.0.0/gems/msgpack-1.8.7/ext/msgpack/unpacker.c",
+      "theme": "solarized-dark",
+      "font": "Monaco",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.39,
+      "padding": 20,
+      "condition": "video-1080p",
+      "lines": [
+        158,
+        168
+      ],
+      "sha256": "5295620072ba938e76c850b5c295937213bdbac4bd722af0f6ac2189cf285ecf"
+    },
+    {
+      "id": "c-12",
+      "language": "c",
+      "source": "Cellar/readline/8.3.6/share/readline/fileman.c",
+      "theme": "dark-plus",
+      "font": "Monaco",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.25,
+      "padding": 37,
+      "condition": "video-720p",
+      "lines": [
+        446,
+        455
+      ],
+      "sha256": "2307f58390d3e30ce93f0a0907c6f668e55b81bf499082b201277d23d357f172"
+    },
+    {
+      "id": "c-13",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/bundle/ruby/4.0.0/gems/prism-1.9.0/src/regexp.c",
+      "theme": "solarized-dark",
+      "font": "SF Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.33,
+      "padding": 25,
+      "condition": "screenshot",
+      "lines": [
+        264,
+        276
+      ],
+      "sha256": "823a59338818ab3ef9f853ad216c531c7cbbc5daa3d227a7dadb08463accbda1"
+    },
+    {
+      "id": "c-14",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/bundle/ruby/4.0.0/gems/json-3.1.0/ext/json/ext/parser/parser.c",
+      "theme": "dark-plus",
+      "font": "Andale Mono",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.37,
+      "padding": 22,
+      "condition": "video-720p",
+      "lines": [
+        2283,
+        2299
+      ],
+      "sha256": "1065ae2e56661bff326a464002f9bae42dbc3995d57f839c8b6a855243d06ee3"
+    },
+    {
+      "id": "c-15",
+      "language": "c",
+      "source": "Cellar/gettext/1.0/share/doc/gettext/examples/hello-c-gnome3/hello.c",
+      "theme": "github-light",
+      "font": "Menlo",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.56,
+      "padding": 29,
+      "condition": "screenshot",
+      "lines": [
+        39,
+        45
+      ],
+      "sha256": "583b360da9893516b9dff4a9d4cd7b15805111ab8a7c2648b8dd703c0dbb0056"
+    },
+    {
+      "id": "c-16",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/bundle/ruby/4.0.0/gems/rubydex-0.4.1-arm64-darwin/ext/rubydex/utils.c",
+      "theme": "monokai",
+      "font": "Menlo",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.55,
+      "padding": 36,
+      "condition": "screenshot",
+      "lines": [
+        98,
+        112
+      ],
+      "sha256": "12e9a14d46ceb4c346226db2661ee0d4e00bf889901d5e8ebcebff51a10fdbdd"
+    },
+    {
+      "id": "c-17",
+      "language": "c",
+      "source": "Cellar/readline/8.3.6/share/readline/rl-timeout.c",
+      "theme": "github-light",
+      "font": "Andale Mono",
+      "size": 13,
+      "line_numbers": false,
+      "line_height": 1.28,
+      "padding": 31,
+      "condition": "video-720p",
+      "lines": [
+        88,
+        100
+      ],
+      "sha256": "c63ceda467dcd1c03d0b5154db17d2e0c572d4c45af4f692b42f8f6bc5934c40"
+    },
+    {
+      "id": "c-18",
+      "language": "c",
+      "source": "Library/Homebrew/vendor/portable-ruby/4.0.10/lib/ruby/gems/4.0.0/gems/fiddle-1.1.8/ext/fiddle/handle.c",
+      "theme": "light-plus",
+      "font": "Andale Mono",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.51,
+      "padding": 22,
+      "condition": "video-720p",
+      "lines": [
+        25,
+        32
+      ],
+      "sha256": "79008ebb3500b1b358fe0c3fd6cfa93e0c3e45b6b87c2f283eeb3120fd1f777b"
+    },
+    {
+      "id": "c-19",
+      "language": "c",
+      "source": "Cellar/readline/8.3.6/share/readline/rl-callbacktest3.c",
+      "theme": "monokai",
+      "font": "SF Mono",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.38,
+      "padding": 23,
+      "condition": "screenshot",
+      "lines": [
+        75,
+        80
+      ],
+      "sha256": "b7e3248db24c454ebe8d8c11c794675ace688ca8c86c38f6a68bf4f1b1257c49"
+    },
+    {
+      "id": "c-20",
+      "language": "c",
+      "source": "Cellar/libtool/2.6.2/share/libtool/loaders/dyld.c",
+      "theme": "monokai",
+      "font": "SF Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.45,
+      "padding": 37,
+      "condition": "screenshot",
+      "lines": [
+        444,
+        463
+      ],
+      "sha256": "ea433495b65b728a2e772648248524da5fa2b017c12cc8fe02d03e3752d87b38"
+    },
+    {
+      "id": "cpp-01",
+      "language": "cpp",
+      "source": "Cellar/abseil/20260817.0/include/absl/container/internal/raw_hash_set.h",
+      "theme": "github-light",
+      "font": "Monaco",
+      "size": 13,
+      "line_numbers": false,
+      "line_height": 1.29,
+      "padding": 24,
+      "condition": "video-1080p",
+      "lines": [
+        3336,
+        3343
+      ],
+      "sha256": "15fd2fdfb0fc1cceab3a520cf2c11f4a3019d0e1c5b66fa27460eddf0b38ecc5"
+    },
+    {
+      "id": "cpp-02",
+      "language": "cpp",
+      "source": "Cellar/abseil/20260817.0/include/absl/container/internal/hashtable_control_bytes.h",
+      "theme": "dark-plus",
+      "font": "PT Mono",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.33,
+      "padding": 26,
+      "condition": "video-720p",
+      "lines": [
+        410,
+        417
+      ],
+      "sha256": "5777191b81fe13811d68a0b90cfb53a2515f058e6e94934cbe7c2a753b81b6c5"
+    },
+    {
+      "id": "cpp-03",
+      "language": "cpp",
+      "source": "Cellar/highway/1.4.0/include/hwy/ops/scalar-inl.h",
+      "theme": "github-light",
+      "font": "Andale Mono",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.21,
+      "padding": 16,
+      "condition": "video-1080p",
+      "lines": [
+        289,
+        294
+      ],
+      "sha256": "a77b9fa3bb4f3bfa503747044656ac508b34fb6ec183efe46d2c02b7a49015e2"
+    },
+    {
+      "id": "cpp-04",
+      "language": "cpp",
+      "source": "Cellar/highway/1.4.0/include/hwy/ops/loongarch_lsx-inl.h",
+      "theme": "github-light",
+      "font": "Andale Mono",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.41,
+      "padding": 20,
+      "condition": "video-1080p",
+      "lines": [
+        282,
+        288
+      ],
+      "sha256": "141a71cd716d92ddb5e78a8b1d6f3f517336ab07cd08a9f34dcf7fc98c2bc623"
+    },
+    {
+      "id": "cpp-05",
+      "language": "cpp",
+      "source": "Cellar/abseil/20260817.0/include/absl/container/internal/unordered_map_constructor_test.h",
+      "theme": "light-plus",
+      "font": "PT Mono",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.25,
+      "padding": 23,
+      "condition": "screenshot",
+      "lines": [
+        104,
+        116
+      ],
+      "sha256": "7fd3ad8fbbd2ad964aa58dd625cdc799745b2a611d89e14f24ee40403e631df9"
+    },
+    {
+      "id": "cpp-06",
+      "language": "cpp",
+      "source": "Cellar/highway/1.4.0/include/hwy/ops/scalar-inl.h",
+      "theme": "one-dark",
+      "font": "Courier New",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.43,
+      "padding": 24,
+      "condition": "video-1080p",
+      "lines": [
+        1478,
+        1486
+      ],
+      "sha256": "529d87ef3825c2e9d883eff583618beaf23225e14c81831486f1561caa8c8dbb"
+    },
+    {
+      "id": "cpp-07",
+      "language": "cpp",
+      "source": "Cellar/abseil/20260817.0/include/absl/hash/internal/spy_hash_state.h",
+      "theme": "light-plus",
+      "font": "Courier New",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.42,
+      "padding": 35,
+      "condition": "screenshot",
+      "lines": [
+        204,
+        209
+      ],
+      "sha256": "4fb3f3d8058942b1369ad372ba169e50b5fcee9d1665c3ada7140cce79d94b91"
+    },
+    {
+      "id": "cpp-08",
+      "language": "cpp",
+      "source": "Cellar/fmt/12.2.0/include/fmt/chrono.h",
+      "theme": "light-plus",
+      "font": "Courier New",
+      "size": 14,
+      "line_numbers": true,
+      "line_height": 1.5,
+      "padding": 20,
+      "condition": "screenshot",
+      "lines": [
+        1247,
+        1252
+      ],
+      "sha256": "70457171cbe5021a46bb072d5dcb95efa236849b68a0b2cbbde09aac6e4ee9c6"
+    },
+    {
+      "id": "cpp-09",
+      "language": "cpp",
+      "source": "Cellar/highway/1.4.0/include/hwy/profiler.h",
+      "theme": "dark-plus",
+      "font": "Monaco",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.48,
+      "padding": 39,
+      "condition": "screenshot",
+      "lines": [
+        199,
+        205
+      ],
+      "sha256": "cacbf67ab37e17f97d007138dfb15a4af5f49679916ba558d0817f175be9e363"
+    },
+    {
+      "id": "cpp-10",
+      "language": "cpp",
+      "source": "Cellar/abseil/20260817.0/include/absl/container/internal/raw_hash_set.h",
+      "theme": "monokai",
+      "font": "Menlo",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.33,
+      "padding": 20,
+      "condition": "screenshot",
+      "lines": [
+        557,
+        565
+      ],
+      "sha256": "c7437a9f6c9fe9191c0d1ac47871a5f4ef5d5d5fef7f9b0d7d9e386a41bfcc77"
+    },
+    {
+      "id": "cpp-11",
+      "language": "cpp",
+      "source": "Cellar/gpgmepp/2.2.0/share/gpgmepp/tests/t-utils.cpp",
+      "theme": "solarized-dark",
+      "font": "SF Mono",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.4,
+      "padding": 20,
+      "condition": "video-1080p",
+      "lines": [
+        96,
+        106
+      ],
+      "sha256": "226ea7fca5a69b6046b3010bba8b3c4ca3d95b4adba1040285c9408efcd2a665"
+    },
+    {
+      "id": "cpp-12",
+      "language": "cpp",
+      "source": "Cellar/highway/1.4.0/include/hwy/ops/ppc_vsx-inl.h",
+      "theme": "github-light",
+      "font": "Menlo",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.42,
+      "padding": 27,
+      "condition": "video-1080p",
+      "lines": [
+        945,
+        950
+      ],
+      "sha256": "8e516bb248cec814cb38ce28c7e200dfaeffe114180fd346dafe6c2d9e02e6f8"
+    },
+    {
+      "id": "cpp-13",
+      "language": "cpp",
+      "source": "Cellar/fmt/12.2.0/include/fmt/chrono.h",
+      "theme": "solarized-dark",
+      "font": "SF Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.6,
+      "padding": 32,
+      "condition": "video-1080p",
+      "lines": [
+        1222,
+        1227
+      ],
+      "sha256": "5e18c169f3ba24833cfa76f5f6b08065e231313674b826b79ef35e6c64678753"
+    },
+    {
+      "id": "cpp-14",
+      "language": "cpp",
+      "source": "Cellar/node/26.12.1/include/node/v8-internal.h",
+      "theme": "github-light",
+      "font": "SF Mono",
+      "size": 18,
+      "line_numbers": true,
+      "line_height": 1.49,
+      "padding": 32,
+      "condition": "video-720p",
+      "lines": [
+        477,
+        486
+      ],
+      "sha256": "24ccc7760a1a587ac69f821097bb219cd44b68b22405dd75b202d56deffa395f"
+    },
+    {
+      "id": "cpp-15",
+      "language": "cpp",
+      "source": "Cellar/node/26.12.1/include/node/cppgc/internal/member-storage.h",
+      "theme": "github-light",
+      "font": "Menlo",
+      "size": 18,
+      "line_numbers": true,
+      "line_height": 1.27,
+      "padding": 25,
+      "condition": "screenshot",
+      "lines": [
+        166,
+        179
+      ],
+      "sha256": "a5d7c6b00c0a078d629da36aa4655896739f0a4430e7c3a51921c3067772a14d"
+    },
+    {
+      "id": "cpp-16",
+      "language": "cpp",
+      "source": "Cellar/node/26.12.1/include/node/v8-primitive.h",
+      "theme": "light-plus",
+      "font": "PT Mono",
+      "size": 18,
+      "line_numbers": true,
+      "line_height": 1.36,
+      "padding": 28,
+      "condition": "video-1080p",
+      "lines": [
+        1042,
+        1048
+      ],
+      "sha256": "29eda933a251cd83222ec87995328f3189694edd3a08e33f94498522bdfcb8c2"
+    },
+    {
+      "id": "cpp-17",
+      "language": "cpp",
+      "source": "Cellar/gpgmepp/2.2.0/include/gpgme++/flags.h",
+      "theme": "dark-plus",
+      "font": "Courier New",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.58,
+      "padding": 28,
+      "condition": "screenshot",
+      "lines": [
+        225,
+        231
+      ],
+      "sha256": "29f61c76201edbccd97f9a7c2f43867b412f2979653c29360c340fe07449299a"
+    },
+    {
+      "id": "cpp-18",
+      "language": "cpp",
+      "source": "Cellar/node/26.12.1/include/node/cppgc/cross-thread-persistent.h",
+      "theme": "light-plus",
+      "font": "PT Mono",
+      "size": 13,
+      "line_numbers": false,
+      "line_height": 1.43,
+      "padding": 14,
+      "condition": "video-1080p",
+      "lines": [
+        326,
+        334
+      ],
+      "sha256": "64645e1100fab4fe4269625a91c9b5109ae1cb065c2e4cdb327d95da79f966e5"
+    },
+    {
+      "id": "cpp-19",
+      "language": "cpp",
+      "source": "Cellar/node/26.12.1/include/node/v8-internal.h",
+      "theme": "one-dark",
+      "font": "Courier New",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.32,
+      "padding": 17,
+      "condition": "screenshot",
+      "lines": [
+        100,
+        108
+      ],
+      "sha256": "55f839bc531434e6358bec9603822de6a7b27cceb2878ad80fc25911933956cb"
+    },
+    {
+      "id": "cpp-20",
+      "language": "cpp",
+      "source": "Cellar/gettext/1.0/share/doc/gettext/examples/hello-c++-wxwidgets/hello.cc",
+      "theme": "monokai",
+      "font": "PT Mono",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.57,
+      "padding": 19,
+      "condition": "video-720p",
+      "lines": [
+        48,
+        67
+      ],
+      "sha256": "4b6a0e80601fad47c0f294a39d865d08c940e1e934ee044893cf86403f70bb87"
+    },
+    {
+      "id": "java-01",
+      "language": "java",
+      "source": "java.base/java/util/concurrent/atomic/AtomicIntegerArray.java",
+      "theme": "light-plus",
+      "font": "PT Mono",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.45,
+      "padding": 12,
+      "condition": "screenshot",
+      "lines": [
+        300,
+        309
+      ],
+      "sha256": "8f847a0c9f8eb6bbe039692e21eeb8a407850c3befed8e5519579ae06fb3178f"
+    },
+    {
+      "id": "java-02",
+      "language": "java",
+      "source": "java.base/java/lang/Module.java",
+      "theme": "solarized-dark",
+      "font": "Monaco",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.27,
+      "padding": 39,
+      "condition": "screenshot",
+      "lines": [
+        906,
+        920
+      ],
+      "sha256": "e2c880a472a320702c045ecf1e85a535061fb812ca53ebe67ce57de4d18e88e3"
+    },
+    {
+      "id": "java-03",
+      "language": "java",
+      "source": "java.desktop/com/sun/media/sound/SimpleSoundbank.java",
+      "theme": "monokai",
+      "font": "Menlo",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.48,
+      "padding": 36,
+      "condition": "screenshot",
+      "lines": [
+        122,
+        127
+      ],
+      "sha256": "330375cad7ccf395fd00abd97b151cf8c9b93f7e96fd4378e147200f40beb977"
+    },
+    {
+      "id": "java-04",
+      "language": "java",
+      "source": "jdk.jdi/com/sun/tools/jdi/InvokableTypeImpl.java",
+      "theme": "github-light",
+      "font": "Courier New",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.32,
+      "padding": 20,
+      "condition": "screenshot",
+      "lines": [
+        174,
+        185
+      ],
+      "sha256": "d33eac2230a3c6ea745a35ef572b382ed89646455f93588664735e3dec46f088"
+    },
+    {
+      "id": "java-05",
+      "language": "java",
+      "source": "java.base/sun/invoke/util/BytecodeName.java",
+      "theme": "light-plus",
+      "font": "Andale Mono",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.44,
+      "padding": 26,
+      "condition": "video-1080p",
+      "lines": [
+        594,
+        599
+      ],
+      "sha256": "d0dae238945753d7d4e3e5b2882900066013c14710794232ad96b18b8acbc170"
+    },
+    {
+      "id": "java-06",
+      "language": "java",
+      "source": "jdk.crypto.cryptoki/sun/security/pkcs11/P11KeyStore.java",
+      "theme": "github-light",
+      "font": "Monaco",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.53,
+      "padding": 21,
+      "condition": "video-1080p",
+      "lines": [
+        382,
+        390
+      ],
+      "sha256": "ccff7330053708bf2c7f9ba6416b198eff077d4ddfc89f60027e02e124bd512f"
+    },
+    {
+      "id": "java-07",
+      "language": "java",
+      "source": "java.base/java/lang/module/ModuleDescriptor.java",
+      "theme": "one-dark",
+      "font": "Menlo",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.31,
+      "padding": 19,
+      "condition": "video-1080p",
+      "lines": [
+        2663,
+        2669
+      ],
+      "sha256": "be9a80a412ae4fed5f09680f2830f133f342baab843d56a3ada4c053e81f1606"
+    },
+    {
+      "id": "java-08",
+      "language": "java",
+      "source": "java.xml/com/sun/org/apache/xpath/internal/patterns/FunctionPattern.java",
+      "theme": "solarized-dark",
+      "font": "Menlo",
+      "size": 12,
+      "line_numbers": false,
+      "line_height": 1.25,
+      "padding": 20,
+      "condition": "screenshot",
+      "lines": [
+        60,
+        67
+      ],
+      "sha256": "1cff8193ccb5d99da224add30c494bf006211fd2a09f14a0448b0c5e27da53a8"
+    },
+    {
+      "id": "java-09",
+      "language": "java",
+      "source": "java.desktop/javax/swing/PopupFactory.java",
+      "theme": "light-plus",
+      "font": "Menlo",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.59,
+      "padding": 35,
+      "condition": "video-1080p",
+      "lines": [
+        605,
+        625
+      ],
+      "sha256": "e050558c6cf06bcb44421c267fb93222de6f3a62a4e9528e42867cf981f2e94c"
+    },
+    {
+      "id": "java-10",
+      "language": "java",
+      "source": "jdk.hotspot.agent/sun/jvm/hotspot/runtime/Thread.java",
+      "theme": "github-light",
+      "font": "Andale Mono",
+      "size": 13,
+      "line_numbers": false,
+      "line_height": 1.26,
+      "padding": 21,
+      "condition": "video-1080p",
+      "lines": [
+        99,
+        105
+      ],
+      "sha256": "705cd6783254228761eb22916b7223ef0e6dbbe1dc4d817dcf228bac0f6e23fb"
+    },
+    {
+      "id": "java-11",
+      "language": "java",
+      "source": "jdk.crypto.cryptoki/sun/security/pkcs11/P11KeyStore.java",
+      "theme": "one-dark",
+      "font": "Andale Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.25,
+      "padding": 12,
+      "condition": "video-1080p",
+      "lines": [
+        584,
+        591
+      ],
+      "sha256": "5fc380cd452d30e885786a6d3875f2e9b38ea7f7d46975efc81941dc16c6d468"
+    },
+    {
+      "id": "java-12",
+      "language": "java",
+      "source": "java.xml/com/sun/org/apache/xerces/internal/impl/dv/xs/TypeValidator.java",
+      "theme": "solarized-dark",
+      "font": "Courier New",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.35,
+      "padding": 26,
+      "condition": "video-1080p",
+      "lines": [
+        90,
+        99
+      ],
+      "sha256": "d6091d20ec21d2d05385d3b7e20fc7739ed1b9027867055f92c4f46e368a92df"
+    },
+    {
+      "id": "java-13",
+      "language": "java",
+      "source": "java.base/java/util/GregorianCalendar.java",
+      "theme": "solarized-dark",
+      "font": "Courier New",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.4,
+      "padding": 20,
+      "condition": "video-1080p",
+      "lines": [
+        2010,
+        2018
+      ],
+      "sha256": "a377b65a701e8f3858650f4ea0e0dbee51a4629239bd76ca0cdb4ec854f6dd8e"
+    },
+    {
+      "id": "java-14",
+      "language": "java",
+      "source": "java.security.sasl/com/sun/security/sasl/CramMD5Base.java",
+      "theme": "monokai",
+      "font": "Andale Mono",
+      "size": 20,
+      "line_numbers": true,
+      "line_height": 1.58,
+      "padding": 31,
+      "condition": "screenshot",
+      "lines": [
+        129,
+        137
+      ],
+      "sha256": "445a4d8de149b572e19c25bd1562334502db27706ed37001470d0166fcbf3a73"
+    },
+    {
+      "id": "java-15",
+      "language": "java",
+      "source": "java.desktop/com/sun/media/sound/Toolkit.java",
+      "theme": "solarized-dark",
+      "font": "PT Mono",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.32,
+      "padding": 19,
+      "condition": "video-720p",
+      "lines": [
+        204,
+        217
+      ],
+      "sha256": "6185051445563b9889a9f5fde2b6a4c08ccc1157539776e519bb45334bb83431"
+    },
+    {
+      "id": "java-16",
+      "language": "java",
+      "source": "java.naming/com/sun/jndi/ldap/LdapCtx.java",
+      "theme": "monokai",
+      "font": "Monaco",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.4,
+      "padding": 31,
+      "condition": "video-720p",
+      "lines": [
+        3666,
+        3681
+      ],
+      "sha256": "52c74b7d6d358db341a357205067fc91161bb1661f35d01ce43fb721c7efc4a8"
+    },
+    {
+      "id": "java-17",
+      "language": "java",
+      "source": "java.desktop/javax/swing/SwingUtilities.java",
+      "theme": "dark-plus",
+      "font": "Courier New",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.52,
+      "padding": 28,
+      "condition": "video-720p",
+      "lines": [
+        2123,
+        2140
+      ],
+      "sha256": "ccbee59210b66642c3dacf964da918cd440939d4d7e3bcfcecfa3adbd80665c0"
+    },
+    {
+      "id": "java-18",
+      "language": "java",
+      "source": "java.base/java/util/zip/CRC32.java",
+      "theme": "one-dark",
+      "font": "Courier New",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.29,
+      "padding": 17,
+      "condition": "video-1080p",
+      "lines": [
+        165,
+        171
+      ],
+      "sha256": "6c1e395ef97a2a24554f2309e9876115d0c942e057df5852a615fd82c0ad77d4"
+    },
+    {
+      "id": "java-19",
+      "language": "java",
+      "source": "jdk.internal.vm.ci/jdk/vm/ci/hotspot/HotSpotSignature.java",
+      "theme": "light-plus",
+      "font": "Menlo",
+      "size": 16,
+      "line_numbers": true,
+      "line_height": 1.39,
+      "padding": 34,
+      "condition": "video-1080p",
+      "lines": [
+        213,
+        224
+      ],
+      "sha256": "707607957241699bfb65acbe372308a041d42d847cc09ac961f865b55e8b5992"
+    },
+    {
+      "id": "java-20",
+      "language": "java",
+      "source": "java.base/java/lang/Class.java",
+      "theme": "monokai",
+      "font": "Andale Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.39,
+      "padding": 16,
+      "condition": "video-1080p",
+      "lines": [
+        1477,
+        1484
+      ],
+      "sha256": "ed342c159e9ea52572e8f5ae213125118a72fb85585383a15988a4c5d7a0d71c"
+    },
+    {
+      "id": "sh-01",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/gettext/1.0/bin/gettextize",
+      "theme": "dark-plus",
+      "font": "Monaco",
+      "size": 18,
+      "line_numbers": true,
+      "line_height": 1.45,
+      "padding": 30,
+      "condition": "video-1080p",
+      "lines": [
+        219,
+        224
+      ],
+      "sha256": "0f17332569bb49c165c7d7a2b688a168c74ed0be4134bf6cbcae0e90a7fe9bb1"
+    },
+    {
+      "id": "sh-02",
+      "language": "shell",
+      "source": "usr/bin/apropos",
+      "theme": "solarized-dark",
+      "font": "Courier New",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.31,
+      "padding": 20,
+      "condition": "video-1080p",
+      "lines": [
+        273,
+        285
+      ],
+      "sha256": "3497fb6672215de0395dfdb2a63aaa30900bb1abd316b4a384ea03f35382c656"
+    },
+    {
+      "id": "sh-03",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/libtool/2.6.2/bin/glibtoolize",
+      "theme": "dark-plus",
+      "font": "SF Mono",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.54,
+      "padding": 29,
+      "condition": "screenshot",
+      "lines": [
+        2467,
+        2485
+      ],
+      "sha256": "74e4378e1acdf231218a11a9cfc5bd21e20d139e5fbafa34250f6084ad299375"
+    },
+    {
+      "id": "sh-04",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/libtool/2.6.2/bin/glibtoolize",
+      "theme": "github-light",
+      "font": "Monaco",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.47,
+      "padding": 21,
+      "condition": "screenshot",
+      "lines": [
+        3450,
+        3464
+      ],
+      "sha256": "bfa406a77accc9e8febbd560e18e9f5df8a2fca4d11a78f7543649b8b7cd624a"
+    },
+    {
+      "id": "sh-05",
+      "language": "shell",
+      "source": "usr/bin/apropos",
+      "theme": "monokai",
+      "font": "SF Mono",
+      "size": 13,
+      "line_numbers": true,
+      "line_height": 1.35,
+      "padding": 15,
+      "condition": "screenshot",
+      "lines": [
+        52,
+        64
+      ],
+      "sha256": "3f96e01c2fd823689124c4108d99c53f1263c7398a1d571351cef4ba794b288b"
+    },
+    {
+      "id": "sh-06",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/libassuan/3.0.2/bin/libassuan-config",
+      "theme": "light-plus",
+      "font": "PT Mono",
+      "size": 14,
+      "line_numbers": false,
+      "line_height": 1.55,
+      "padding": 18,
+      "condition": "video-720p",
+      "lines": [
+        34,
+        47
+      ],
+      "sha256": "0c883f3ab08134a9d3aaf7f7cb61fa84401a198034dda2a4d716f9370b438c67"
+    },
+    {
+      "id": "sh-07",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/net-snmp/5.9.5.2/bin/net-snmp-config",
+      "theme": "github-light",
+      "font": "Monaco",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.56,
+      "padding": 24,
+      "condition": "video-720p",
+      "lines": [
+        11,
+        28
+      ],
+      "sha256": "d664668dab249af61d0070ea032c15430afbce7e98a38330dabfc4356af25123"
+    },
+    {
+      "id": "sh-08",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/krb5/1.22.2/bin/k5srvutil",
+      "theme": "solarized-dark",
+      "font": "Andale Mono",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.39,
+      "padding": 33,
+      "condition": "screenshot",
+      "lines": [
+        46,
+        54
+      ],
+      "sha256": "2f6333d9da430b203c35ff27bed08e2793883887ce9447ff32e2b8df0692a9e4"
+    },
+    {
+      "id": "sh-09",
+      "language": "shell",
+      "source": "opt/homebrew/Library/Homebrew/cmd/exec.sh",
+      "theme": "one-dark",
+      "font": "Menlo",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.32,
+      "padding": 18,
+      "condition": "screenshot",
+      "lines": [
+        67,
+        83
+      ],
+      "sha256": "7b5c3bbafe42738849f25d674efd05bc09fed0c1c29eaa3d3536e1ddcc86639a"
+    },
+    {
+      "id": "sh-10",
+      "language": "shell",
+      "source": "usr/bin/vimtutor",
+      "theme": "solarized-dark",
+      "font": "Andale Mono",
+      "size": 12,
+      "line_numbers": true,
+      "line_height": 1.25,
+      "padding": 27,
+      "condition": "video-720p",
+      "lines": [
+        76,
+        93
+      ],
+      "sha256": "2c5fd213706da9879df118174e335eb9ac1af2e28a049069982479ab4439dfd1"
+    },
+    {
+      "id": "sh-11",
+      "language": "shell",
+      "source": "opt/homebrew/Library/Homebrew/tap.sh",
+      "theme": "github-light",
+      "font": "Andale Mono",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.22,
+      "padding": 26,
+      "condition": "video-720p",
+      "lines": [
+        5,
+        15
+      ],
+      "sha256": "b79a9e444435c138fd1a91e385fd456e19248286a13ddce38b7a2f0cad58399d"
+    },
+    {
+      "id": "sh-12",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/gettext/1.0/bin/gettextize",
+      "theme": "one-dark",
+      "font": "SF Mono",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.59,
+      "padding": 18,
+      "condition": "screenshot",
+      "lines": [
+        185,
+        203
+      ],
+      "sha256": "d72a839cfa1c440cb9c88c39f0435f5330802a22e2f57fdca8469f53929584e1"
+    },
+    {
+      "id": "sh-13",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/libtool/2.6.2/bin/glibtool-next-version",
+      "theme": "dark-plus",
+      "font": "SF Mono",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.28,
+      "padding": 29,
+      "condition": "video-1080p",
+      "lines": [
+        47,
+        65
+      ],
+      "sha256": "4684f5a5f8da24bef16a4fdb3ebecd8143d06dbb55223f0c16e09fce44be5b02"
+    },
+    {
+      "id": "sh-14",
+      "language": "shell",
+      "source": "opt/homebrew/Library/Homebrew/cmd/exec.sh",
+      "theme": "monokai",
+      "font": "Courier New",
+      "size": 14,
+      "line_numbers": true,
+      "line_height": 1.26,
+      "padding": 16,
+      "condition": "video-720p",
+      "lines": [
+        51,
+        65
+      ],
+      "sha256": "c3310ea2236b01d1820690f643c46ad280e9897beb051632cdb97fa76d115810"
+    },
+    {
+      "id": "sh-15",
+      "language": "shell",
+      "source": "opt/homebrew/Library/Homebrew/utils/ruby.sh",
+      "theme": "solarized-dark",
+      "font": "Andale Mono",
+      "size": 18,
+      "line_numbers": false,
+      "line_height": 1.29,
+      "padding": 38,
+      "condition": "screenshot",
+      "lines": [
+        202,
+        216
+      ],
+      "sha256": "4143b3828505fd4ca6291340dff78705c93f5e3cce6590468808db2583b2deba"
+    },
+    {
+      "id": "sh-16",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/libksba/1.8.1/bin/ksba-config",
+      "theme": "one-dark",
+      "font": "Menlo",
+      "size": 13,
+      "line_numbers": true,
+      "line_height": 1.36,
+      "padding": 30,
+      "condition": "video-1080p",
+      "lines": [
+        31,
+        45
+      ],
+      "sha256": "bb0d00270d19facb7181ef8677457540fb38ebe061c6159f2be23aab7890d20c"
+    },
+    {
+      "id": "sh-17",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/php/8.5.11/bin/phpize",
+      "theme": "light-plus",
+      "font": "Courier New",
+      "size": 13,
+      "line_numbers": true,
+      "line_height": 1.29,
+      "padding": 31,
+      "condition": "screenshot",
+      "lines": [
+        50,
+        57
+      ],
+      "sha256": "b3e0b763adcfca1ae872a8459853eddf6099976bfdb721382629c39a71c5bab6"
+    },
+    {
+      "id": "sh-18",
+      "language": "shell",
+      "source": "opt/homebrew/Cellar/php/8.5.11/bin/phpize",
+      "theme": "light-plus",
+      "font": "Menlo",
+      "size": 16,
+      "line_numbers": false,
+      "line_height": 1.58,
+      "padding": 20,
+      "condition": "video-720p",
+      "lines": [
+        38,
+        48
+      ],
+      "sha256": "717535f62b3ae8482abdac574ce73f00de28b91fc06fb67385a39b3191e22403"
+    },
+    {
+      "id": "sh-19",
+      "language": "shell",
+      "source": "opt/homebrew/Library/Homebrew/cmd/update.sh",
+      "theme": "one-dark",
+      "font": "Monaco",
+      "size": 14,
+      "line_numbers": true,
+      "line_height": 1.3,
+      "padding": 38,
+      "condition": "screenshot",
+      "lines": [
+        157,
+        170
+      ],
+      "sha256": "bbb1e367ba028be909c7df436c301d50c0496d97b26f347f532e89db5bc15f63"
+    },
+    {
+      "id": "sh-20",
+      "language": "shell",
+      "source": "opt/homebrew/Library/Homebrew/cmd/update.sh",
+      "theme": "solarized-dark",
+      "font": "PT Mono",
+      "size": 20,
+      "line_numbers": false,
+      "line_height": 1.52,
+      "padding": 35,
+      "condition": "video-1080p",
+      "lines": [
+        196,
+        202
+      ],
+      "sha256": "b0d232018f50f4aa180c8d7cfc4e4a69492841b533c4477ef3e190038fa9fc6d"
+    }
+  ]
+}

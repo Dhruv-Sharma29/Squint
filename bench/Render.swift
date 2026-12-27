@@ -29,6 +29,11 @@ let themes: [String: Theme] = [
 let keywords = [
     "python": "def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|try|except|finally|with|as|import|from|raise|yield|lambda|pass|break|continue|global|nonlocal|async|await|assert|del|self",
     "javascript": "function|const|let|var|return|if|else|for|of|in|while|do|switch|case|break|continue|new|this|class|extends|import|export|from|default|try|catch|finally|throw|typeof|instanceof|async|await|yield|null|undefined|true|false",
+    "c": "auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|inline|int|long|register|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while|bool|true|false|NULL",
+    "cpp": "auto|break|case|char|const|constexpr|continue|default|delete|do|double|else|enum|explicit|extern|false|float|for|friend|if|inline|int|long|namespace|new|noexcept|nullptr|operator|private|protected|public|return|short|signed|sizeof|static|struct|switch|template|this|throw|true|try|catch|typedef|typename|union|unsigned|using|virtual|void|volatile|while|bool|class|override|static_cast|const_cast|reinterpret_cast",
+    "java": "abstract|assert|boolean|break|byte|case|catch|char|class|continue|default|do|double|else|enum|extends|final|finally|float|for|if|implements|import|instanceof|int|interface|long|new|null|package|private|protected|public|return|short|static|super|switch|synchronized|this|throw|throws|try|var|void|volatile|while|true|false",
+    "shell": "if|then|else|elif|fi|for|while|until|do|done|case|esac|in|function|return|local|export|readonly|declare|shift|exit|break|continue",
+    "swift": "func|let|var|if|else|guard|return|for|in|while|repeat|switch|case|default|break|continue|struct|class|enum|protocol|extension|init|self|Self|nil|true|false|throws|throw|try|catch|do|import|public|private|internal|fileprivate|open|static|final|inout|where|as|is|some|any|async|await|defer",
 ]
 
 func color(_ hex: UInt32) -> NSColor {
@@ -38,10 +43,11 @@ func color(_ hex: UInt32) -> NSColor {
 func highlight(_ code: String, language: String, font: NSFont, theme: Theme) -> NSAttributedString {
     let text = NSMutableAttributedString(string: code, attributes: [.font: font, .foregroundColor: color(theme.text)])
     let all = NSRange(location: 0, length: (code as NSString).length)
-    let comment = language == "python" ? "#[^\\n]*" : "//[^\\n]*|/\\*[\\s\\S]*?\\*/"
-    let string = language == "python"
-        ? "\"\"\"[\\s\\S]*?\"\"\"|'''[\\s\\S]*?'''|\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*'"
-        : "`(?:\\\\.|[^`\\\\])*`|\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*'"
+    let comment = language == "python" || language == "shell" ? "#[^\\n]*" : "//[^\\n]*|/\\*[\\s\\S]*?\\*/"
+    let quoted = "\"(?:\\\\.|[^\"\\\\\\n])*\"|'(?:\\\\.|[^'\\\\\\n])*'"
+    let string = language == "python" ? "\"\"\"[\\s\\S]*?\"\"\"|'''[\\s\\S]*?'''|" + quoted
+        : language == "javascript" ? "`(?:\\\\.|[^`\\\\])*`|" + quoted
+        : quoted
     // Later rules win, so strings and comments override keywords inside them.
     for (pattern, hex) in [("\\b[A-Za-z_]\\w*(?=\\()", theme.function), ("\\b\\d+(\\.\\d+)?\\b", theme.number),
                            ("\\b(\(keywords[language]!))\\b", theme.keyword), (string, theme.string), (comment, theme.comment)] {
