@@ -210,16 +210,19 @@ enum Recognizer {
         return columns.map { Int((Double($0) / Double(unit)).rounded()) * unit }
     }
 
-    /// An open bracket while rendering: which, the indent of the line it's on, and the closers of brackets opened just
-    /// before it on that line, which close with it (`})` for `forEach((x) => {`).
+    /// An open bracket while rendering: which, the indent of the line it's on, the closers of brackets opened just
+    /// before it on that line, which close with it (`})` for `forEach((x) => {`), and whether it's a `{` on a line of
+    /// its own (Allman style, where no `}` shares a line with the `else` after it).
     private struct Opener {
         let bracket: Character
         let indent: Int
         var then = ""
+        var alone = false
     }
 
     /// Slots -> text. Repairs `{` misread as `1`/`I`/`l`/`|` before an indented block, and fills rows Vision
-    /// skipped: with the closer for the innermost open bracket, or with a Python docstring's lone `"""`.
+    /// skipped: with a lone `{` after a header without one, with the closer for the innermost open bracket, or with a
+    /// Python docstring's lone `"""`.
     /// Brackets inside strings and comments aren't counted.
     static func render(_ slots: [Slot]) -> String {
         let pairs: [Character: Character] = ["{": "}", "(": ")", "[": "]"]
@@ -244,6 +247,10 @@ enum Recognizer {
                     lines.append(padding + "\"\"\"")
                     docstringIndent = indent
                     inDocstring.toggle()
+                } else if let column = braceLineColumn(at: index, slots, previousText: previousText, language: language) {
+                    // A `{` on its own line, Allman or GNU style, which Vision skips more often than not.
+                    lines.append(String(repeating: " ", count: column) + "{")
+                    open.append(Opener(bracket: "{", indent: column, alone: true))
                 } else if let opener = open.popLast(), let closer = pairs[opener.bracket] {
                     // The closer for the innermost open bracket, lined up with the line that opened it. Measured ink
                     // tends to sit too far right, and a misread opener can leave the wrong one open: the smaller wins.
@@ -263,15 +270,24 @@ enum Recognizer {
                 if language == .python, inDocstring || opensDocstring, CodeRepairs.isMisreadDocstringQuote(text) {
                     text = "\"\"\""
                 }
+                // A shell function's `()` read as `O`, `0` or `•`, before a `{` on its own line.
+                if let match = text.wholeMatch(of: /([\w.:@-]+?\s*)[O0•]/), slots.indices.contains(index + 1), mayBeLoneBrace(slots[index + 1]),
+                   braceLineColumn(at: index + 1, slots, previousText: match.1 + "()", language: language) != nil {
+                    text = match.1 + "()"
+                }
                 if opensBlock, let last = text.last, "1Il|fti".contains(last) || (language == .braces && last == "("), text.dropLast().hasSuffix(" ") {
                     text = text.dropLast() + "{"
+                }
+                // A `{` on its own line read as `1`, `I`, `l` or `|`.
+                if text != "{", mayBeLoneBrace(slot), let column = braceLineColumn(at: index, slots, previousText: previousText, language: language) {
+                    (indent, text) = (column, "{")
                 }
                 if language == .braces, !inDocstring {
                     // `=> {` read as `=>` or `>`, with the block on the next line.
                     if opensBlock, let arrow = text.firstMatch(of: /\)\s=?>$/) { text.replaceSubrange(arrow.range, with: ") => {") }
                     // `} catch {` and `} else {` read without their `}`. Whether a block follows is judged from the
                     // `}`'s own indent, the opener's, not Vision's.
-                    if let top = open.last, top.bracket == "{", text.firstMatch(of: /^(catch|else|finally)\b/) != nil {
+                    if let top = open.last, top.bracket == "{", !top.alone, text.firstMatch(of: /^(catch|else|finally)\b/) != nil {
                         text = "} " + text
                         let next = slots[(index + 1)...].lazy.compactMap(\.indent).first
                         if let next, next > top.indent, !text.hasSuffix("{") { text += " {" }
@@ -294,7 +310,7 @@ enum Recognizer {
                 var floor = open.count
                 for character in code {
                     if pairs[character] != nil {
-                        open.append(Opener(bracket: character, indent: indent))
+                        open.append(Opener(bracket: character, indent: indent, alone: text == "{"))
                     } else if let top = open.last, pairs[top.bracket] == character {
                         open.removeLast()
                         floor = min(floor, open.count)
@@ -326,6 +342,36 @@ enum Recognizer {
         }
         while lines.last?.isEmpty == true { lines.removeLast() }
         return lines.joined(separator: "\n")
+    }
+
+    /// Ink Vision skipped, or a lone `{` it read, or misread as `1`, `I`, `l` or `|`.
+    private static func mayBeLoneBrace(_ slot: Slot) -> Bool {
+        switch slot {
+        case .ink: true
+        case .text(_, let text): ["{", "1", "I", "l", "|"].contains(text)
+        case .blank: false
+        }
+    }
+
+    /// The column of the `{` on its own line that the row at `index` is, or nil if it isn't one. It is when it comes right
+    /// after a header without its `{` (in brace code, a signature, control statement or type declaration; in any code, a
+    /// shell function's `name()`) and the next row, preprocessor lines aside, is indented deeper: that rules out a closer
+    /// after a call (`use(x)`, then `})`). Within a column of the header it lines up with it (Allman style; measured ink
+    /// sits a little right); further right it stays where it is (GNU style).
+    private static func braceLineColumn(at index: Int, _ slots: [Slot], previousText: String?, language: CodeLanguage) -> Int? {
+        guard index > 0, case .text(let headerIndent, _) = slots[index - 1], let header = previousText,
+              let indent = slots[index].indent,
+              let next = slots[(index + 1)...].lazy.compactMap({ slot -> Int? in
+                  if case .text(_, let text) = slot, text.hasPrefix("#") { nil } else { slot.indent }
+              }).first, next > indent
+        else { return nil }
+        let line = header.trimmingCharacters(in: .whitespaces)
+        let isHeader = line.wholeMatch(of: /function\s+[\w.:@-]+(\s*\(\s*\))?|[\w.:@-]+\s*\(\s*\)/) != nil
+            || language == .braces && (line.wholeMatch(of: /.*\)(\s*(const|override|final|noexcept))*(\s*throws\s+[\w.]+(\s*,\s*[\w.]+)*)?/) != nil
+                || line.wholeMatch(of: /else|do|try/) != nil
+                || line.wholeMatch(of: /(.*\s)?(class|struct|enum|union|interface|namespace)\s[^;{}]*/) != nil)
+        guard isHeader else { return nil }
+        return abs(indent - headerIndent) <= 1 ? headerIndent : indent
     }
 
     /// Vision often reads `]` as `l`. While a line has more `[` than `]`, `[name` followed by `l` and then
@@ -364,13 +410,19 @@ enum Recognizer {
     /// The distance between consecutive lines: the median gap between rows.
     /// The median gap between rows. With only one or two gaps the median is the larger, which hid a skipped line between
     /// rows one and two lines apart, so small captures take the smallest gap not below 0.8 of a row's height.
+    /// Where lines Vision skipped (lone braces, blank lines) leave most gaps two lines high, the median is two lines too:
+    /// a gap of about half of it between two rows of real text, when half is still no less than 0.8 of a row's height,
+    /// gives the real spacing. A stray glyph read as a row of its own (an underscore as `—`) sits between lines.
     // Measured: the smallest gap for every capture made five development images worse.
-    private static func linePitch(_ rows: [[TextBox]]) -> Double {
+    static func linePitch(_ rows: [[TextBox]]) -> Double {
         let mids = rows.map { Double($0[0].rect.midY) }
         let gaps = zip(mids, mids.dropFirst()).map { $0 - $1 }
-        guard gaps.count <= 2 else { return median(gaps) }
         let height = median(rows.flatMap { $0 }.map { Double($0.rect.height) })
-        return gaps.filter { $0 >= 0.8 * height }.min() ?? median(gaps)
+        let pitch = gaps.count <= 2 ? gaps.filter { $0 >= 0.8 * height }.min() ?? median(gaps) : median(gaps)
+        let real = rows.map { $0.map(\.text).joined().count > 1 }
+        let halved = pitch / 2 >= 0.8 * height
+            && gaps.indices.contains { real[$0] && real[$0 + 1] && abs(gaps[$0] - pitch / 2) < 0.15 * pitch }
+        return halved ? pitch / 2 : pitch
     }
 
     private static func slots(_ rows: [[TextBox]], ink: InkMap?, scanFrom: Double, pitch: Double) -> [Slot] {

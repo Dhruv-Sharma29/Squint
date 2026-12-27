@@ -206,7 +206,7 @@ Per image, neither Squint nor the model was reliably better on character errors 
 
 ## C, C++, Java and shell
 
-*December 2026.* Students copy C, C++, Java and shell from lectures, so the benchmark now covers them too ([`make_dataset.py --langs`](../bench/README.md#more-languages)). Squint's code wasn't changed for these sets.
+*December 2026.* Students copy C, C++, Java and shell from lectures, so the benchmark now covers them too ([`make_dataset.py --langs`](../bench/README.md#more-languages)). Squint's code wasn't changed for the first measurement below. A fix for the failure it found came after, and is measured [further down](#the-fix-for-lone-braces).
 
 **Method.**
 
@@ -223,7 +223,7 @@ Per image, neither Squint nor the model was reliably better on character errors 
   - Java: `javac` 25 stopped after parsing, with the method inside a class.
   - Shell: `bash -n` (macOS's bash 3.2).
 
-**Test set (80 images, 20 per language):**
+**Test set (80 images, 20 per language), before the fix:**
 
 | Language | Squint CER | Lines exact | Snippet exact | Parses | Apple Vision CER | Live Text CER |
 |---|---|---|---|---|---|---|
@@ -233,7 +233,7 @@ Per image, neither Squint nor the model was reliably better on character errors 
 | Shell | **4.8%** | 58% | 0/20 | 3/20 | 22.1% | 25.2% |
 | All | **4.6%** | 58% | 7/80 | 21/80 | 18.1% | 20.4% |
 
-**Held-out set (80 images, 20 per language):**
+**Held-out set (80 images, 20 per language), before the fix:**
 
 | Language | Squint CER | Lines exact | Snippet exact | Parses | Apple Vision CER | Live Text CER |
 |---|---|---|---|---|---|---|
@@ -244,7 +244,7 @@ Per image, neither Squint nor the model was reliably better on character errors 
 | All | **4.1%** | 62% | 8/80 | 22/80 | 16.3% | 19.2% |
 
 - **Squint against the built-in OCR:** Squint made fewer errors than Apple Vision on 73 of 80 test images (p ≈ 10⁻¹⁵) and 77 of 80 held-out images (p ≈ 10⁻¹⁹). Against Live Text it was 74 of 80 and 78 of 80 (two-sided sign test). Apple Vision and Live Text got no snippet exactly right, and at most 5 of 80 parsed.
-- **Against Python and JavaScript:** Squint makes more character errors here (4.1–4.6%) than on the Python and JavaScript sets rendered the same way in December (2.1–2.8%, [above](#a-local-ai-model)).
+- **Against Python and JavaScript:** Squint made more character errors here (4.1–4.6% before the fix, 3.6–4.7% with it) than on the Python and JavaScript sets rendered the same way in December (2.1–2.8%, [above](#a-local-ai-model)).
 - **Speed:** 0.34 s per image at the median and 0.39 s at the 95th percentile, through the `squint` command including start-up.
 
 **Where Squint fails: a brace alone on its line.** In GNU-style C, a function's `{` sits on the line after its signature, and many shell functions are written the same way. In 24 of 80 test and 25 of 80 held-out snippets, `{` stands alone on a line:
@@ -254,7 +254,7 @@ Per image, neither Squint nor the model was reliably better on character errors 
 | With a lone `{` (test / held-out) | 6.2% / 6.7% | 0/24 / 0/25 | 2/24 / 2/25 |
 | Without one (test / held-out) | 3.9% / 2.9% | 7/56 / 8/55 | 19/56 / 20/55 |
 
-Vision often skips a line that holds only a brace. Squint fills a skipped line with the closer of the innermost open bracket ([`Recognizer.render`](../Sources/Squint/OCR/Recognizer.swift)). When the skipped line is the opening `{` itself, nothing is open, so Squint leaves that line blank, and the function's last `}` is dropped too. Python has no braces, and the npm JavaScript in the other sets puts `{` at the end of a line, so those sets never showed this. This was found on the development set, and is the first thing to fix for C-family code. A fix should be checked on a fresh set, since the test and held-out counts above are now known.
+Vision often skips a line that holds only a brace. Squint fills a skipped line with the closer of the innermost open bracket ([`Recognizer.render`](../Sources/Squint/OCR/Recognizer.swift)). When the skipped line is the opening `{` itself, nothing is open, so Squint leaves that line blank, and the function's last `}` is dropped too. Python has no braces, and the npm JavaScript in the other sets puts `{` at the end of a line, so those sets never showed this. This was found on the development set.
 
 **Caveats:**
 
@@ -266,7 +266,37 @@ Vision often skips a line that holds only a brace. Squint fills a skipped line w
 - **Swift and SQL aren't included.** The Mac has no usable source for them. The SDK's Swift interfaces keep only inlinable function bodies, with comments blanked out, and only 12 modules have usable ones. The 5 SQL files on the Mac are MySQL or PostgreSQL, which `sqlite3` can't check. `score.py` can still parse Swift (`swiftc -parse`).
 - **The sets depend on what's installed.** They're pinned in [`bench/sets/`](../bench/sets/) with the Homebrew, macOS and JDK versions. Homebrew's own scripts change with every `brew update`, so the pins name the Homebrew commit.
 
-Per-image scores: [`bench/results-data-langs.csv`](../bench/results-data-langs.csv), [`results-data-langs-holdout.csv`](../bench/results-data-langs-holdout.csv) and the development set's [`results-data-langs-dev.csv`](../bench/results-data-langs-dev.csv).
+### The fix for lone braces
+
+Two changes in [`Recognizer`](../Sources/Squint/OCR/Recognizer.swift), developed on the development set:
+
+- **A skipped line after a header is a `{`.** When Vision skips the line right after a signature, control statement or type declaration that has no `{`, or after a shell function's `name()`, and the next line is indented deeper, Squint writes `{` there. That opens a block, so the function's last `}` comes back too. The indent check keeps a closer after a call (`use(x)`, then `})`) a closer. A lone `{` read as `1`, and a shell function's `()` read as `O` or `•`, are repaired the same way. An `else` after a `{` on a line of its own no longer gets a `}` put in front of it.
+- **Line spacing.** Where skipped braces and blank lines leave most gaps between rows two lines high, Squint took two lines as the spacing and lost every skipped line in between: 7 of 80 development images, and one Python development image. Now a gap of about half that, between two rows of real text, halves it.
+
+**Results** (Squint only, same images before and after):
+
+| Set | Squint CER | Lines exact | Snippet exact | Parses | Lone-`{` snippets: exact, parses |
+|---|---|---|---|---|---|
+| Test (80) | 4.6% → **4.1%** | 58% → 64% | 7 → 9 | 21 → 30 | 0 → 2 and 2 → 11, of 24 |
+| Held-out (80) | 4.1% → **3.6%** | 62% → 68% | 8 → 12 | 22 → 33 | 0 → 4 and 2 → 13, of 25 |
+| Fresh (80) | 5.2% → **4.7%** | 54% → 61% | 7 → 13 | 19 → 34 | 0 → 6 and 2 → 16, of 30 |
+
+- **The test and held-out sets don't confirm the fix.** Their lone-brace counts were known before it was written. On the first run with the fix, one image in each got worse: an underscore read as a `—` on a row of its own, and a line number read as a tall `З`, each faked a half-line gap. The rule now counts only gaps between rows of real text, which changed nothing on the development sets. The table shows the final version: no image in any set made more character errors.
+- **The fresh set confirms it.** It has 80 new snippets, picked with a new seed from the test and held-out shares of the source files, none of them already in a set ([`bench/sets/data-langs-fresh.json`](../bench/sets/data-langs-fresh.json)). It was built after the fix was written, and its outputs were counted, not read. Squint did better on 24 of its images and worse on none (two-sided sign test, p ≈ 10⁻⁷). The real-text rule changed none of its outputs.
+
+**Fresh set by language (80 images):**
+
+| Language | Squint CER | Snippet exact | Parses | Apple Vision CER | Live Text CER |
+|---|---|---|---|---|---|
+| C | 4.1% → **3.0%** | 3 → 5/20 | 4 → 11/20 | 15.5% | 19.6% |
+| C++ | 5.8% → **5.5%** | 1 → 2/20 | 8 → 10/20 | 13.4% | 18.3% |
+| Java | 3.6% → **3.6%** | 3 → 3/20 | 5 → 5/20 | 19.2% | 20.3% |
+| Shell | 7.2% → **6.5%** | 0 → 3/20 | 2 → 8/20 | 22.4% | 26.5% |
+
+- **Python and JavaScript:** on their development, test and held-out sets, rebuilt from the pins, the fix changed 3 of 112 outputs, all for the better. Development 2.3% → 2.0%, test 2.1% → 2.1% (10 → 11 of 40 snippets exact), held-out 2.4% → 2.3% (2 → 3 of 32).
+- **Still wrong:** most remaining errors in lone-brace snippets are misread characters (`;` as `:`, `0` as `O`). The `{` stays lost when only two or three rows were read and every gap is two lines, when the header itself was misread beyond recognition, or when the last `}` follows a blank line (the search for closers below the last row stops at the first empty line).
+
+Per-image scores before the fix: [`bench/results-data-langs.csv`](../bench/results-data-langs.csv), [`results-data-langs-holdout.csv`](../bench/results-data-langs-holdout.csv) and the development set's [`results-data-langs-dev.csv`](../bench/results-data-langs-dev.csv). With the fix: the fresh set's [`results-data-langs-fresh.csv`](../bench/results-data-langs-fresh.csv).
 
 ## How Squint got here
 

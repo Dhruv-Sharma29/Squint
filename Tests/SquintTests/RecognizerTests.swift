@@ -89,6 +89,55 @@ struct RecognizerTests {
         #expect(Recognizer.render(slots) == "if x == 1:\n    y = 1")
     }
 
+    /// Vision skips most lines that hold only `{` (Allman and GNU style C, shell functions). Nothing was open, so the row
+    /// used to come back blank and the function's final `}` was dropped with it.
+    @Test func restoresLoneOpeningBraces() {
+        let c: [Slot] = [
+            .text(indent: 0, "static int f(void)"),
+            .ink(indent: 1), // measured a little right of the signature
+            .text(indent: 2, "while (n > 0)"),
+            .ink(indent: 4), // GNU style: indented past its header
+            .text(indent: 6, "n--;"),
+            .ink(indent: 4),
+            .text(indent: 2, "if (x)"),
+            .text(indent: 4, "a();"),
+            .text(indent: 2, "else"), // no `}` before it: the open `{` is on a line of its own
+            .text(indent: 4, "b();"),
+            .ink(indent: 0),
+        ]
+        #expect(Recognizer.render(c) == """
+            static int f(void)
+            {
+              while (n > 0)
+                {
+                  n--;
+                }
+              if (x)
+                a();
+              else
+                b();
+            }
+            """)
+        // A shell function, with its `()` read as `O` and its `{` as `1`.
+        let shell: [Slot] = [.text(indent: 0, "check_dirO"), .text(indent: 0, "1"), .text(indent: 2, "echo \"$1\""), .ink(indent: 0)]
+        #expect(Recognizer.render(shell) == "check_dir()\n{\n  echo \"$1\"\n}")
+        // A row after a call that the next row isn't indented past is a closer, not a `{`.
+        let callback: [Slot] = [.text(indent: 0, "items.forEach((x) => {"), .text(indent: 2, "use(x)"), .ink(indent: 0), .text(indent: 0, "done()")]
+        #expect(Recognizer.render(callback) == "items.forEach((x) => {\n  use(x)\n})\ndone()")
+    }
+
+    /// Lines Vision skipped left most gaps two lines high, and the median gap hid every skipped line.
+    @Test func linePitchSeesThroughSkippedLines() {
+        let rows = [0, 2, 4, 5, 7].map { [box("x = 1;", row: $0, x: 0.1, width: 0.2)] }
+        #expect(abs(Recognizer.linePitch(rows) - 0.06) < 1e-9)
+        let dense = (0..<4).map { [box("x = 1;", row: $0, x: 0.1, width: 0.2)] }
+        #expect(abs(Recognizer.linePitch(dense) - 0.06) < 1e-9)
+        // An underscore Vision read as a row of its own, half a line below the first.
+        let line = { (text: String, y: Double) in [TextBox(text: text, rect: CGRect(x: 0.1, y: y, width: 0.2, height: 0.04))] }
+        let stray = [line("_name () {", 0.9), line("—", 0.865)] + (1..<6).map { line("x = 1;", 0.9 - Double($0) * 0.07) }
+        #expect(abs(Recognizer.linePitch(stray) - 0.07) < 1e-9)
+    }
+
     /// A box on row `row` (top = 0) from `x` to `x + width`, in Vision's normalized, bottom-left coordinates.
     private func box(_ text: String, row: Int, x: Double, width: Double) -> TextBox {
         TextBox(text: text, rect: CGRect(x: x, y: 0.9 - Double(row) * 0.06, width: width, height: 0.04))
