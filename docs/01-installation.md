@@ -1,5 +1,7 @@
 # Installation
 
+This page covers the requirements, installing with Homebrew, building from source, permissions, updating, uninstalling and troubleshooting.
+
 - [Requirements](#requirements)
 - [Install with Homebrew](#install-with-homebrew-recommended)
 - [Build from source](#build-from-source)

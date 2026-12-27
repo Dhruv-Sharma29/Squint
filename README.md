@@ -4,142 +4,76 @@
 
 # Squint
 
-### Copy code from any screen, with its shape intact.
-
-The on-device screen-OCR app for programmers. Squint keeps the indentation, blank lines and closing brackets that other OCR throws away, and drops the line numbers you never wanted.
-
 [![CI](https://github.com/Dhruv-Sharma29/Squint/actions/workflows/ci.yml/badge.svg)](https://github.com/Dhruv-Sharma29/Squint/actions/workflows/ci.yml)
-[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-0E1326?logo=apple&logoColor=white)](docs/installation.md)
+[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-0E1326?logo=apple&logoColor=white)](docs/01-installation.md)
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](Package.swift)
 [![Install with Homebrew](https://img.shields.io/badge/Homebrew-install-FBB040?logo=homebrew&logoColor=black)](#install)
-[![100% on-device](https://img.shields.io/badge/100%25-on--device-3FB950)](#private-by-design)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5B7CFA)](LICENSE)
 
-[**Website**](https://dhruv-sharma29.github.io/Squint/) · [**Install**](#install) · [**See the difference**](#see-the-difference) · [**Docs**](docs/usage.md) · [**Roadmap**](docs/roadmap.md)
+**Squint is a free, on-device screen-OCR app for programmers on macOS: it copies code from any screen with its shape intact, and a public benchmark measures how well, including the results that aren't flattering.**
 
-<br>
-
-<img src="docs/images/demo.gif" width="100%" alt="Demo: press Command-Shift-2 over a paused coding video, drag over the code, and paste it into an editor with its indentation and closing braces intact">
+[**Website**](https://dhruv-sharma29.github.io/Squint/) · [**Install**](#install) · [**Results**](#results) · [**Docs**](docs/README.md) · [**Roadmap**](docs/06-roadmap.md)
 
 </div>
 
-<br>
+**Status:** release 0.3.0 · 73 tests in 14 suites · last green CI run, with 71 of them, on commit [`085d4d3`](https://github.com/Dhruv-Sharma29/Squint/commit/085d4d3) (27 December 2026) · benchmark done on rendered screenshots. Not done yet: the [user check](docs/06-roadmap.md#success-metrics) and a benchmark on real screenshots.
 
-<table>
-<tr>
-<td align="center" width="25%"><h3>5× fewer</h3>character errors than macOS's built-in text recognition, on benchmarks of real-world code</td>
-<td align="center" width="25%"><h3>0.14 s</h3>from selection to clipboard</td>
-<td align="center" width="25%"><h3>0 bytes</h3>leave your Mac: no account, no upload, no tracking</td>
-<td align="center" width="25%"><h3>$0</h3>free and open source, with no trial and no upsell</td>
-</tr>
-</table>
+- **Code keeps its shape.** Squint keeps the indentation, blank lines and closing brackets that other OCR throws away, and drops the line numbers you never wanted.
+- **Scope:** a menu-bar app for macOS 14 or later. The benchmark covers Python and JavaScript.
+- **Proof:** 5× fewer character errors than macOS's built-in text recognition, on rendered screenshots of real code. See [Results](#results).
 
-<sub>Numbers from Squint's <a href="docs/evaluation.md">published benchmark</a>, including the results that aren't flattering.</sub>
+**Built with** Swift 6, SwiftUI and Apple Vision. No third-party dependencies.
 
-## You've been here before
+<img src="docs/images/demo.gif" width="100%" alt="Demo: press Command-Shift-2 over a paused coding video, drag over the code, and paste it into an editor with its indentation and closing braces intact">
 
-You pause a tutorial at 12:48. The code is right there on screen, and you can't select it.
+<sub>The pasted text is Squint's actual output on the frame shown; see <a href="docs/05-development.md#readme-media">how the README media are made</a>.</sub>
 
-So you reach for an OCR tool, and paste back a flat wall of text. The indentation is gone. Every line holding a lone `}` has vanished. The editor's line numbers are glued to the front of every line. `item[key]` became `item[keyl`, and `groupBy(items)` gained a space. For Python, lost indentation isn't cosmetic: it's a different program.
+## How it works
 
-**Squint is screen OCR built for code.** Press **⌘⇧2**, drag over the code, paste. Indentation, blank lines and brackets come back the way they were on screen. No upload, no prompt, no waiting.
+```mermaid
+flowchart TD
+    capture["Shortcut, menu, Spotlight,<br/>Shortcuts or squint://capture"] --> picker["screencapture -i<br/>system region picker"]
+    clip["Read Clipboard Image<br/>or squint://clipboard"] --> file["Image file copied in Finder,<br/>else clipboard PNG or TIFF"]
+    picker --> temp["Temporary image file"]
+    file --> temp
+    temp --> vision["Apple Vision:<br/>text and barcode requests"]
+    vision -->|"barcode found"| barcode["Barcode payloads"]
+    vision -->|"no barcode"| emoji["Find emoji, mark them,<br/>read again, restore them"]
+    emoji --> rows["Group text boxes into rows"]
+    rows -->|"Plain Mode"| plain["Join rows with spaces"]
+    rows -->|"Code Mode"| code["Remove line-number gutter,<br/>lay rows on a line grid,<br/>render indentation and brackets"]
+    code --> repair["Parse-guided repair"]
+    plain --> out["Clipboard;<br/>temporary image deleted"]
+    repair --> out
+    barcode --> out
+```
 
-## See the difference
+Vision returns boxes of text. Squint removes any line-number column (even when Vision reads only two of its numbers), places the rest on a line grid, turns left edges into indentation measured in character widths, and checks the pixels wherever Vision saw nothing. Where it finds ink, it restores the closing bracket or docstring quote that belongs there. It also fixes Vision's typical misreads of code, such as `{` read as `1` or `f`, `]` read as `l`, and template-literal backticks read as quotes. Every repair is deterministic, unit-tested, and explained in [How it works](docs/03-architecture.md).
+
+## Results
+
+All numbers come from [Evaluation](docs/04-evaluation.md). The images are rendered screenshots of real Python and JavaScript functions, not captures of real apps.
+
+| Result | Squint | Compared with | Source |
+|---|---|---|---|
+| Character errors, test set (40 images) | **3.0%** | 16.7% for Apple Vision with default settings | [Test set](docs/04-evaluation.md#test-set-40-images) |
+| Character errors, fresh held-out set (22 images, built after all development) | **2.1%** | 17.5% for Apple Vision with default settings | [Fresh held-out set](docs/04-evaluation.md#fresh-held-out-set-22-images) |
+| Snippets that parse as captured | 11 of 40 test, 10 of 22 held-out | 0 for Apple Vision on both sets | [Current results](docs/04-evaluation.md#current-results) |
+| AI chat assistant (Claude), test set | 3.0% character errors | 0.0%: every image transcribed perfectly | [Test set](docs/04-evaluation.md#test-set-40-images) |
+| Speed, on Apple silicon | 0.14 s per recognition in a running app; a cold one-off `squint` run took 0.43 s at the median and 0.48 s at the 95th percentile | | [Current results](docs/04-evaluation.md#current-results) |
+| Local 4B vision model (Qwen3-VL 4B) on a MacBook Air M4 with 16 GB, held-out set regenerated with Python 3.15 and npm 11 (32 images) | 7 of 32 parse, 0.14 s per capture | 25 of 32 parse, at a median of 9.4–14.4 s per capture | [A local AI model](docs/04-evaluation.md#a-local-ai-model) |
+
+On accuracy alone, Squint does not beat AI chat. The local-model row uses regenerated images, so it can't be compared with the rows above it.
 
 The same tutorial frame, read by plain OCR and by Squint. Each line is checked against the original source.
 
 <img src="docs/images/comparison.png" width="100%" alt="Side-by-side: the plain OCR result has 0 of 12 lines exact and 19.4% character errors; Squint has 12 of 12 lines exact and 0% character errors">
 
-<sub>Real output, generated by <a href="scripts/ReadmeMedia/main.swift"><code>scripts/ReadmeMedia</code></a> from this exact frame. One example isn't a benchmark: across 102 test images in three benchmark sets, Squint averaged 2.1–3.0% character errors against 15.8–17.5% for macOS's built-in OCR. Most captures still need a small fix before they run. See <a href="docs/evaluation.md">how Squint is measured</a>.</sub>
+<sub>Real output, generated by <a href="scripts/ReadmeMedia/main.swift"><code>scripts/ReadmeMedia</code></a> from this exact frame. One example isn't a benchmark: across 102 test images in three benchmark sets, Squint averaged 2.1–3.0% character errors against 15.8–17.5% for macOS's built-in OCR. Most captures still need a small fix before they run. See <a href="docs/04-evaluation.md">how Squint is measured</a>.</sub>
 
-## Why programmers will love it
+## Quick start
 
-<table>
-<tr>
-<td width="33%" valign="top">
-
-### 📐 Indentation survives
-Indentation, blank lines and column alignment come back the way they were on screen. Python stays Python.
-
-</td>
-<td width="33%" valign="top">
-
-### 🧩 Missing brackets restored
-Apple's OCR skips a line holding a lone `}` or `"""`. Squint sees the ink, works out what's still open, and puts it back.
-
-</td>
-<td width="33%" valign="top">
-
-### 🔢 Line numbers stripped
-Captured an editor with its gutter? Squint spots the column of line numbers and leaves it out.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### ✍️ No autocorrect on your code
-Identifiers stay identifiers. `fib(n):` stays `fib(n):`, not `fib (n) :`, and `item[key]` doesn't turn into `item[keyl`.
-
-</td>
-<td valign="top">
-
-### ⌨️ Your shortcut
-**⌘⇧2** out of the box, or any combination you record in Settings. Squint tells you if another app already owns it.
-
-</td>
-<td valign="top">
-
-### 🔍 Spotlight, Siri and Shortcuts
-Type "Squint" in Spotlight to capture. In Shortcuts, every action hands back the text, ready for your next step. <sub>Needs a build signed with your Apple ID; see [Usage](docs/usage.md#spotlight-siri-and-shortcuts).</sub>
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🔒 Private by design
-Runs entirely on your Mac with Apple Vision. No account, no network, no telemetry. Screenshots are deleted as soon as they've been read.
-
-</td>
-<td valign="top">
-
-### 📊 Measured, not promised
-A public benchmark of 40 screenshots of real code, re-run before every accuracy change. `squint eval` lets you score your own screenshots.
-
-</td>
-<td valign="top">
-
-### 💸 Free and open source
-MIT-licensed, with no trial and no upsell. Every line is open to read, learn from and improve.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### ✅ Code that parses
-When a capture doesn't parse, Squint tries fixes for the misreads that break it, and keeps one only if the whole snippet then parses.
-
-</td>
-<td valign="top">
-
-### 📜 Longer than the screen
-Scroll capture joins several captures by the lines they share, for a whole file from a long tutorial.
-
-</td>
-<td valign="top">
-
-### 📋 Ready to paste anywhere
-Copy as Markdown with the language tagged, tables as Markdown or spreadsheet columns, and an opt-in history of recent captures.
-
-</td>
-</tr>
-</table>
-
-**Also reads** tables (macOS 26 or later), emoji, QR codes and barcodes, screenshots on the clipboard, image files copied in Finder, and prose in up to 33 languages (including Hindi on macOS 27), with automatic language detection.
-
-## Install
+### Install
 
 ```sh
 brew tap dhruv-sharma29/squint https://github.com/Dhruv-Sharma29/Squint
@@ -148,9 +82,37 @@ brew install dhruv-sharma29/squint/squint
 brew services start squint     # start now and at every login
 ```
 
-Homebrew builds Squint on your Mac in about 20 seconds, so there are no Gatekeeper warnings. It needs macOS 14 or later and Xcode or the Command Line Tools with Swift 6.1+. On first use, allow Squint under **System Settings › Privacy & Security › Screen Recording**, then reopen it. More options, including building from source, are in the [installation guide](docs/installation.md).
+Homebrew builds Squint on your Mac in about 20 seconds, so there are no Gatekeeper warnings. It needs macOS 14 or later and Xcode or the Command Line Tools with Swift 6.1+. On first use, allow Squint under **System Settings › Privacy & Security › Screen Recording**, then reopen it. More options are in the [installation guide](docs/01-installation.md).
 
-## Use it
+### Command line
+
+Homebrew also installs the `squint` command:
+
+```sh
+squint Tests/SquintTests/Fixtures/py-16.png   # print the code in an image (Code Mode)
+squint --plain scanned-page.jpg               # Plain Mode
+squint screenshot.png | pbcopy                # straight to the clipboard
+squint eval my-screenshots                    # score each x.png against x.txt in a folder
+```
+
+The folder layout for `squint eval` is in [Scoring your own screenshots](docs/04-evaluation.md#scoring-your-own-screenshots). From a source build, run `build/Squint.app/Contents/MacOS/Squint` instead of `squint`.
+
+### Build from source
+
+```sh
+git clone https://github.com/Dhruv-Sharma29/Squint.git
+cd Squint
+./bundle.sh                 # builds build/Squint.app
+open build/Squint.app
+```
+
+### Run the tests
+
+```sh
+swift test
+```
+
+### Use it
 
 | To | Do this |
 |---|---|
@@ -161,7 +123,29 @@ Homebrew builds Squint on your Mac in about 20 seconds, so there are no Gatekeep
 | Change the shortcut, open at login, pick a language | **Settings…** in the menu (⌘,) |
 | Automate it | Shortcuts actions, `open "squint://capture"`, or `squint screenshot.png \| pbcopy` |
 
-**Tip:** start the selection at the code's left margin, since indentation is measured from the leftmost line. More in the [usage guide](docs/usage.md).
+**Tip:** start the selection at the code's left margin, since indentation is measured from the leftmost line. More in the [usage guide](docs/02-usage.md).
+
+## What changed in 0.3.0
+
+Released 25 October 2026. The full list is in the [changelog](CHANGELOG.md).
+
+- **Custom words**, **Hindi and English** reading, and **emoji**.
+- **Capture Table** (macOS 26 or later) and **scroll capture**, for code longer than the screen.
+- **Capture history** (off by default), **Copy as Markdown**, **open links** and **hide the menu bar icon**.
+- **Command line:** `--language` and `--also` options for Plain Mode.
+- **Unreleased since then:** **Report Last Capture** saves a capture to a folder you pick, to attach to an issue; and the menu, Settings and the VoiceOver message explain what to do when Squint is still switched on in the Screen Recording list but can't capture.
+
+## Limitations
+
+- **Not the most accurate option.** An AI chat assistant transcribed every test image perfectly. A local 4B vision model made 25 of 32 held-out snippets parse against Squint's 7, at 9.4–14.4 s per capture. Squint's case against AI chat is speed, privacy and cost, not accuracy. Squint adds nothing that isn't on screen, so its errors are visible misreads rather than plausible code. See [What the results mean](docs/04-evaluation.md#what-the-results-mean).
+- **Most captures still need a small fix before they run.** 11 of 40 test snippets (28%) and 10 of 22 held-out snippets (45%) parse as captured; the target is nine in ten. Dropped `=` and `_` are the largest error left. See the [open goal](docs/06-roadmap.md#open-goals).
+- **Rendered images only.** Every number so far comes from rendered screenshots, not captures of real apps or real videos. See [Threats to validity](docs/04-evaluation.md#threats-to-validity).
+- **Two languages.** Only Python and JavaScript were measured. Results may differ for C-family code, Rust, SQL or shell output.
+- **No user check yet.** The check, in which five target users capture snippets from their own material, hasn't run. See [Success metrics](docs/06-roadmap.md#success-metrics).
+- **Monospaced code.** Indentation and spacing assume monospaced text. The full list is in [Known limitations](docs/03-architecture.md#known-limitations).
+- **Screen Recording permission can reset after an update.** Each build has a new ad-hoc code signature. Builds aren't notarized: signing with a Developer ID needs a paid Apple account. See [Updating](docs/01-installation.md#updating).
+
+The plan, with what's done and what's measured, is in the [roadmap](docs/06-roadmap.md).
 
 ## Private by design
 
@@ -169,33 +153,19 @@ Homebrew builds Squint on your Mac in about 20 seconds, so there are no Gatekeep
 - Each screenshot exists only as a temporary file, and is **deleted as soon as it has been read**. The last capture's image is also kept in memory, never on disk, so you can report a bad capture. The next capture replaces it, and it's gone when Squint quits.
 - No account, no analytics, no crash reporting. The only permission it asks for is Screen Recording.
 
-## Under the hood
+More detail is in [Security and privacy](docs/03-architecture.md#security-and-privacy).
 
-Vision returns boxes of text. Squint removes any line-number column (even when Vision reads only two of its numbers), places the rest on a line grid, turns left edges into indentation measured in character widths, and checks the pixels wherever Vision saw nothing. Where it finds ink, it restores the closing bracket or docstring quote that belongs there. It also fixes Vision's typical misreads of code, such as `{` read as `1` or `f`, `]` read as `l`, and template-literal backticks read as quotes. Every repair is deterministic, unit-tested, and explained in [How it works](docs/architecture.md).
+## Where to go next
 
-## What's next
+Start with the [usage guide](docs/02-usage.md): modes, Settings, Spotlight and Shortcuts, tables, scroll capture, links and tips. Every other guide is listed in the [documentation index](docs/README.md).
 
-- **More captures that run as pasted:** about one in three test snippets parses as captured today; the target is nine in ten. Dropped `=` and `_` are the largest error left.
-- **Real screenshots in the benchmark:** every number so far comes from rendered images.
-- **One-command install** and signed, notarized builds.
+## Data sources
 
-The plan, with what's done and what's measured, is in the [roadmap](docs/roadmap.md).
-
-## Documentation
-
-| Guide | What's inside |
-|---|---|
-| [Installation](docs/installation.md) | Homebrew, building from source, permissions, updating, uninstalling, troubleshooting |
-| [Usage](docs/usage.md) | Capturing, modes, Settings, Spotlight and Shortcuts, QR codes, clipboard, links, CLI, tips |
-| [How it works](docs/architecture.md) | Pipeline, code-layout algorithm, design decisions, known limitations |
-| [Evaluation](docs/evaluation.md) | Benchmark results, metrics, what the results mean, threats to validity |
-| [Development](docs/development.md) | Building, testing, conventions, App Intents metadata, README media, releasing |
-| [Roadmap](docs/roadmap.md) | Status, phased plan, success metrics |
-| [Changelog](CHANGELOG.md) | Release history |
+The benchmark samples real functions, picked at random with fixed seeds, from Python's standard library and npm's JavaScript source ([`bench/make_dataset.py`](bench/make_dataset.py)). It compares Squint with Apple Vision, Apple Live Text, TRex and an AI chat assistant (Claude); see [The benchmark](docs/04-evaluation.md#the-benchmark). The sets behind the oracle and the local AI model results are pinned in [`bench/sets/`](bench/sets) and can be rebuilt exactly; see [Reproducing a set](bench/README.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `swift test` before you open a pull request; CI runs it too. If a change affects recognition, develop against the benchmark's dev set and include test-set results from before and after; see [Development](docs/development.md).
+Issues and pull requests are welcome. Run `swift test` before you open a pull request; CI runs it too. If a change affects recognition, develop against the benchmark's dev set and include test-set results from before and after; see [Development](docs/05-development.md).
 
 ## Credits
 

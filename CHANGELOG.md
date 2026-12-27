@@ -26,7 +26,7 @@ All notable changes to Squint are recorded here. The format follows [Keep a Chan
 - **Open links:** optionally opens the first web address in the copied text.
 - **Hide the menu bar icon:** opening Squint again shows Settings, to bring it back.
 
-- **Emoji.** Vision can't read emoji, and it could drop the text after one: `console.log("done ✅")` came back as `console.log("done`. Squint now recognizes emoji by comparing them with Apple Color Emoji, and reads the text around them in full. On 300 rendered test lines, 76% of emoji are found and none are wrong or invented; small emoji are found less often. See [Evaluation](docs/evaluation.md#emoji).
+- **Emoji.** Vision can't read emoji, and it could drop the text after one: `console.log("done ✅")` came back as `console.log("done`. Squint now recognizes emoji by comparing them with Apple Color Emoji, and reads the text around them in full. On 300 rendered test lines, 76% of emoji are found and none are wrong or invented; small emoji are found less often. See [Evaluation](docs/04-evaluation.md#emoji).
 
 ## [0.2.0] - 2026-10-24
 
@@ -37,13 +37,13 @@ All notable changes to Squint are recorded here. The format follows [Keep a Chan
 - **Editor line numbers are removed** in Code Mode, even when Vision reads only two of them, and lone docstring `"""` lines Vision skips are restored.
 - More code-only misreads repaired: `{` read as `f` or `t`, a lone `}` read as `8`, `)` or `]`, template-literal backticks read as quotes, and `||` read as `|l`.
 - **VoiceOver announces** when text is copied and when a capture fails.
-- **Benchmark** ([`bench/`](bench/README.md)): development, test, renamed-identifier and fresh held-out sets of real-code screenshots, comparing Squint with Apple Vision, Live Text, TRex and an AI chat assistant. Results in [Evaluation](docs/evaluation.md).
+- **Benchmark** ([`bench/`](bench/README.md)): development, test, renamed-identifier and fresh held-out sets of real-code screenshots, comparing Squint with Apple Vision, Live Text, TRex and an AI chat assistant. Results in [Evaluation](docs/04-evaluation.md).
 - **End-to-end tests** of the capture and clipboard journeys through the real recognition pipeline (37 tests in 7 suites).
 - **Continuous integration:** every push is built, tested and bundled on GitHub Actions.
 - App icon in Apple's layered format, so macOS 26 and later show it in the native shape rather than inside a grey container.
 - Menu bar icon based on the logo, drawn as a template image that follows light and dark menu bars.
 - Product README with a demo and a before/after comparison generated from real output.
-- [Roadmap](docs/roadmap.md) with status, a phased plan and success metrics.
+- [Roadmap](docs/06-roadmap.md) with status, a phased plan and success metrics.
 - [Website](https://dhruv-sharma29.github.io/Squint/), deployed to GitHub Pages.
 
 ### Changed

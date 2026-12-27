@@ -1,8 +1,11 @@
 # Development
 
+This page covers getting started, conventions, testing, README media, App Intents metadata, Screen Recording permission during development, releasing a new version, and testing the formula before a release.
+
 - [Getting started](#getting-started)
 - [Conventions](#conventions)
 - [Testing](#testing)
+- [README media](#readme-media)
 - [App Intents metadata](#app-intents-metadata)
 - [Screen Recording permission during development](#screen-recording-permission-during-development)
 - [Releasing a new version](#releasing-a-new-version)
@@ -71,7 +74,7 @@ The first test that calls Vision in a fresh process can take about 25 seconds wh
 
 Not covered by automated tests: the system's own selection overlay and Screen Recording prompt, App Intents running inside Spotlight (the framework won't resolve their dependencies outside its own perform flow), and clicking through the Settings window. Check those by hand before a release.
 
-For end-to-end accuracy, use `squint eval` on a benchmark folder; see [Evaluation](evaluation.md).
+For end-to-end accuracy, use `squint eval` on a benchmark folder; see [Evaluation](04-evaluation.md).
 
 ## README media
 

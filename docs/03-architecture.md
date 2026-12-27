@@ -1,5 +1,7 @@
 # How it works
 
+This page covers the pipeline, the source layout, the code-layout pass, concurrency, design decisions, security, privacy, performance and accessibility, and known limitations.
+
 - [Pipeline](#pipeline)
 - [Source layout](#source-layout)
 - [The code-layout pass](#the-code-layout-pass)
@@ -74,14 +76,14 @@ Folders are organised by feature, with one type per file.
 | `Eval/CLI.swift` | `squint <image>` and `squint eval` |
 | `Formula/squint.rb` | Homebrew formula |
 | `bundle.sh` | Assembles and ad-hoc signs `Squint.app` |
-| `Assets/` | App icon (the `AppIcon.icon` source plus compiled `Assets.car` and `AppIcon.icns`) and App Intents metadata (`Metadata.appintents`); see [Development](development.md#app-icon) |
+| `Assets/` | App icon (the `AppIcon.icon` source plus compiled `Assets.car` and `AppIcon.icns`) and App Intents metadata (`Metadata.appintents`); see [Development](05-development.md#app-icon) |
 | `scripts/` | Regenerates App Intents metadata and the README media |
-| `bench/` | The accuracy benchmark; see [Evaluation](evaluation.md) |
+| `bench/` | The accuracy benchmark; see [Evaluation](04-evaluation.md) |
 | `.github/workflows/ci.yml` | Builds, tests and bundles on every push |
 
 ## The code-layout pass
 
-Vision returns a list of text boxes. Each box is one recognized string with a bounding box in normalized coordinates, with the origin at the bottom-left. Code Mode turns those boxes back into source code in seven steps.
+Vision returns a list of text boxes. Each box is one recognized string with a bounding box in normalized coordinates, with the origin at the bottom-left. Code Mode turns those boxes back into source code in eight steps.
 
 1. **Group into rows.** Boxes whose vertical centres are within half a box height of each other form one row, ordered left to right. If Vision merged an editor line number with the code after it ("12  return x"), the number is split off using the candidate's own character geometry.
 2. **Remove a line-number gutter.** At least two rows must start with an integer; those integers must mostly increase and end at about the same x (a right-aligned column); and on at least 80% of rows the code must start clearly to the right. Vision often reads only 1–3 of 11 numbers, so the empty column is the stronger evidence. The column is removed, including misread numbers such as `l7` and misread numbers merged with code (`4O  return`). Line spacing is measured *before* removal, because rows that held only a number still mark where a line is.
@@ -129,7 +131,7 @@ The package compiles in Swift 6 language mode with strict concurrency checking.
 | `VNRecognizeTextRequest` | The Swift `RecognizeTextRequest` API (macOS 15+) | Keeps macOS 14 support with a synchronous API usable from the CLI. To revisit if the reported macOS 27 regression shows up. |
 | Repairs based on pixels and bracket balance | An LLM post-processor | Deterministic, offline, explainable and fast. An LLM would need to beat this on a held-out benchmark before being added. |
 | One executable for both app and CLI | Separate targets | One binary to build, sign and install; the CLI is also the evaluation harness. |
-| Homebrew formula built from source | A cask with a prebuilt app | Avoids Gatekeeper quarantine without a paid Developer ID; see [Installation](installation.md#why-build-from-source-instead-of-a-cask). |
+| Homebrew formula built from source | A cask with a prebuilt app | Avoids Gatekeeper quarantine without a paid Developer ID; see [Installation](01-installation.md#why-build-from-source-instead-of-a-cask). |
 
 Deliberate simplifications are marked in the source with `ponytail:` comments. Each comment names the limit of the simplification and how to improve on it.
 
@@ -182,6 +184,6 @@ Measured on Apple silicon, macOS 27.0.1.
 - **Runs of spaces inside one Vision box** collapse to a single space, for example two spaces before an inline comment.
 - **Line numbers** are removed only when they form a right-aligned column of increasing numbers on at least half the rows. Left-aligned or sparse gutters are kept.
 - **Docstrings:** only a lone `"""` right after a `def` or `class` line is restored; other lone quotes come back as blank lines.
-- **Emoji:** about three in four are found (half of those under 20 px), only in Apple's emoji art, without skin-tone or multi-person variants, and grey or black ones (🌑, ⚫) are hard to tell from text. In proportional fonts, Vision may add a space beside an emoji that touches a quote. See [Evaluation](evaluation.md#emoji).
+- **Emoji:** about three in four are found (half of those under 20 px), only in Apple's emoji art, without skin-tone or multi-person variants, and grey or black ones (🌑, ⚫) are hard to tell from text. In proportional fonts, Vision may add a space beside an emoji that touches a quote. See [Evaluation](04-evaluation.md#emoji).
 - **Character misreads** Vision makes (dropped `=` and `_`, `L` read as `l`) are not corrected. They're the largest remaining error source on the benchmark.
-- **Spacing inside a line** comes from Vision's text, which sometimes adds a space before `(` or collapses runs of spaces. Rebuilding it from Vision's word positions was tried and made results worse (see [Evaluation](evaluation.md#how-squint-got-here)).
+- **Spacing inside a line** comes from Vision's text, which sometimes adds a space before `(` or collapses runs of spaces. Rebuilding it from Vision's word positions was tried and made results worse (see [Evaluation](04-evaluation.md#how-squint-got-here)).

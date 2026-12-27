@@ -1,6 +1,6 @@
 # Benchmark
 
-Measures how accurately each tool turns a screenshot of code into code, on screenshots it was never tuned on. Results and their interpretation are in [docs/evaluation.md](../docs/evaluation.md).
+Measures how accurately each tool turns a screenshot of code into code, on screenshots it was never tuned on. Results and their interpretation are in [docs/04-evaluation.md](../docs/04-evaluation.md).
 
 ## What's compared
 
@@ -25,7 +25,7 @@ TextSniper isn't included: it's paid, closed-source and has no command-line inte
 
 `--novel` writes a second set with every identifier consistently renamed (`groupBy` → `amberKiln`), so no model can recall the code from training. `--dev` writes the development set used for tuning, and `--holdout` a fresh test set; neither shares a snippet with the test set.
 
-The images are rendered, not captured from real apps. They're realistic, but not a substitute for real screenshots; see [Threats to validity](../docs/evaluation.md#threats-to-validity).
+The images are rendered, not captured from real apps. They're realistic, but not a substitute for real screenshots; see [Threats to validity](../docs/04-evaluation.md#threats-to-validity).
 
 ## Run it
 
@@ -51,7 +51,7 @@ swift bench/Render.swift bench/data-holdout
 python3 bench/make_dataset.py --pin bench/data-holdout               # pin a newly built set
 ```
 
-The pinned sets (Python 3.15.3, npm 11.20.0, December 2026) are the ones behind the oracle and the local AI model results in [Evaluation](../docs/evaluation.md). The sets behind the earlier tables weren't pinned.
+The pinned sets (Python 3.15.3, npm 11.20.0, December 2026) are the ones behind the oracle and the local AI model results in [Evaluation](../docs/04-evaluation.md). The sets behind the earlier tables weren't pinned.
 
 **TRex (optional):** clone [TRex](https://github.com/amebalabs/TRex) next to this repository, then build `bench/TRexRunner` with `swift build -c release` and run `bench/run.py` with `TREX_RUNNER=bench/TRexRunner/.build/release/TRexRunner`.
 
@@ -87,7 +87,7 @@ squint eval bench/data-hindi --also hi-IN      # detected, plus Hindi when detec
 squint eval bench/data-hindi --language hi-IN  # Hindi only
 ```
 
-Results are in [Evaluation](../docs/evaluation.md#hindi-and-english).
+Results are in [Evaluation](../docs/04-evaluation.md#hindi-and-english).
 
 ## Rules
 

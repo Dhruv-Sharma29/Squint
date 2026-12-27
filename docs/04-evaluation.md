@@ -171,7 +171,7 @@ Per image, neither Squint nor the model was reliably better on character errors 
 - It still takes the model's time, about 10 s, and it keeps the model's rewrites, such as the template literal above.
 - **Caveat:** the idea came from looking at these sets' outputs, so they're no longer untouched for it. It has no parameters that were tuned on them, but it should be confirmed on fresh images before anything ships.
 
-**What it means:** Squint is no longer clearly the most accurate on-device option. A free 4B model that runs on a 16 GB Mac produces code that parses more than three times as often (25 vs 7 of 32 held-out snippets). Squint is 70–100× faster, needs no 3.3 GB download, keeps indentation exactly, and never rewrites code into something that wasn't there. A model used as an opt-in, slower mode is worth considering, and the hybrid is the strongest form measured so far; see the [roadmap](roadmap.md#open-goals). Not measured: other models, fresh images for the hybrid, and real screenshots.
+**What it means:** Squint is no longer clearly the most accurate on-device option. A free 4B model that runs on a 16 GB Mac produces code that parses more than three times as often (25 vs 7 of 32 held-out snippets). Squint is 70–100× faster, needs no 3.3 GB download, keeps indentation exactly, and never rewrites code into something that wasn't there. A model used as an opt-in, slower mode is worth considering, and the hybrid is the strongest form measured so far; see the [roadmap](06-roadmap.md#open-goals). Not measured: other models, fresh images for the hybrid, and real screenshots.
 
 ## How Squint got here
 
@@ -205,7 +205,7 @@ Not built: a second Vision pass on every capture for at most 2 of 40 snippets. T
 
 1. **Among instant on-device tools, Squint is clearly the most accurate for code**, with 4.6–8× fewer character errors. A local AI model reads characters better but takes 70–100× longer per capture and changes indentation; see [A local AI model](#a-local-ai-model). The code-layout pass is what makes the difference: the same Vision engine without it scores 15.8–17.5%.
 2. **AI chat is more accurate.** The renamed-identifier set shows it isn't memorization. Squint's case against AI chat is **speed, privacy and cost**, not accuracy. It's one keystroke and about 0.1 s, works offline, sends nothing anywhere, and is free.
-3. **Most captures still need a small fix.** Squint gets 53–71% of lines exactly right, but one wrong character anywhere stops a snippet from parsing. The remaining errors are mostly characters Vision misreads or drops (`=`, `_`, `L` read as `l`), which layout can't recover. That's the next accuracy task in the [roadmap](roadmap.md).
+3. **Most captures still need a small fix.** Squint gets 53–71% of lines exactly right, but one wrong character anywhere stops a snippet from parsing. The remaining errors are mostly characters Vision misreads or drops (`=`, `_`, `L` read as `l`), which layout can't recover. That's the next accuracy task in the [roadmap](06-roadmap.md).
 
 ## Threats to validity
 

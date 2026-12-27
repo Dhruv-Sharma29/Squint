@@ -1,15 +1,46 @@
 # Usage
 
+This page covers why Squint exists and what it does, capturing text, Code Mode and Plain Mode, Settings, Spotlight, Siri and Shortcuts, tables, scroll capture, QR codes and barcodes, clipboard images, links and automation, the command-line tool, reporting a bad capture, and tips for best results.
+
+- [Why Squint](#why-squint)
+- [Features at a glance](#features-at-a-glance)
 - [Capturing text](#capturing-text)
 - [Code Mode and Plain Mode](#code-mode-and-plain-mode)
 - [Settings](#settings)
 - [Spotlight, Siri and Shortcuts](#spotlight-siri-and-shortcuts)
+- [Tables](#tables)
+- [Scroll capture](#scroll-capture)
 - [QR codes and barcodes](#qr-codes-and-barcodes)
 - [Clipboard images](#clipboard-images)
 - [Reporting a bad capture](#reporting-a-bad-capture)
 - [Links and automation](#links-and-automation)
 - [Command-line tool](#command-line-tool)
 - [Tips for best results](#tips-for-best-results)
+
+## Why Squint
+
+You pause a tutorial at 12:48. The code is right there on screen, and you can't select it.
+
+So you reach for an OCR tool, and paste back a flat wall of text. The indentation is gone. Every line holding a lone `}` has vanished. The editor's line numbers are glued to the front of every line. `item[key]` became `item[keyl`, and `groupBy(items)` gained a space. For Python, lost indentation isn't cosmetic: it's a different program.
+
+**Squint is screen OCR built for code.** Press **⌘⇧2**, drag over the code, paste. Indentation, blank lines and brackets come back the way they were on screen. No upload, no prompt, no waiting.
+
+## Features at a glance
+
+- **Indentation survives.** Indentation, blank lines and column alignment come back the way they were on screen. Python stays Python.
+- **Missing brackets restored.** Apple's OCR skips a line holding a lone `}` or `"""`. Squint sees the ink, works out what's still open, and puts it back.
+- **Line numbers stripped.** Captured an editor with its gutter? Squint spots the column of line numbers and leaves it out.
+- **No autocorrect on your code.** Identifiers stay identifiers. `fib(n):` stays `fib(n):`, not `fib (n) :`, and `item[key]` doesn't turn into `item[keyl`.
+- **Your shortcut.** **⌘⇧2** out of the box, or any combination you record in [Settings](#settings).
+- **Spotlight, Siri and Shortcuts.** Type "Squint" in Spotlight to capture. Needs a build signed with your Apple ID; see [Spotlight, Siri and Shortcuts](#spotlight-siri-and-shortcuts).
+- **Private by design.** Runs entirely on your Mac with Apple Vision. No account, no network, no telemetry. Screenshots are deleted as soon as they've been read.
+- **Measured, not promised.** A public benchmark of 40 screenshots of real code, re-run before every accuracy change. `squint eval` lets you score your own screenshots.
+- **Free and open source.** MIT-licensed, with no trial and no upsell. Every line is open to read, learn from and improve.
+- **Code that parses.** When a capture doesn't parse, Squint tries fixes for the misreads that break it, and keeps one only if the whole snippet then parses.
+- **Longer than the screen.** [Scroll capture](#scroll-capture) joins several captures by the lines they share, for a whole file from a long tutorial.
+- **Ready to paste anywhere.** Copy as Markdown with the language tagged, [tables](#tables) as Markdown or spreadsheet columns, and an opt-in history of recent captures (see [Settings](#settings)).
+
+**Also reads** tables (macOS 26 or later), emoji, QR codes and barcodes, screenshots on the clipboard, image files copied in Finder, and prose in up to 33 languages (including Hindi on macOS 27), with automatic language detection.
 
 ## Capturing text
 
@@ -144,7 +175,7 @@ Examples:
 squint screenshot.png                   # Code Mode
 squint --plain scanned-page.jpg         # Plain Mode
 squint screenshot.png | pbcopy          # straight to the clipboard
-squint eval ~/squint-benchmark          # accuracy report; see evaluation.md
+squint eval ~/squint-benchmark          # accuracy report; see 04-evaluation.md
 ```
 
 The exit status is `0` on success and `1` on error, with the error message on standard error.
@@ -155,4 +186,4 @@ The exit status is `0` on success and `1` on error, with the error message on st
 - **Bigger is better.** Zoom in on small text before capturing. On the benchmark, errors rose from 2.9% on Retina screenshots to 3.6% on paused 720p video, and tiny or heavily blurred text fares worse.
 - **Include whole lines.** A partially selected line at the bottom edge can be mistaken for a missing closing bracket.
 - **Monospaced fonts work best.** Indentation and spacing are reconstructed from character width, which assumes monospaced text.
-- **Check before running.** Squint gets most lines exactly right, but on the benchmark most captures still needed a small fix, usually one misread character. See [Evaluation](evaluation.md).
+- **Check before running.** Squint gets most lines exactly right, but on the benchmark most captures still needed a small fix, usually one misread character. See [Evaluation](04-evaluation.md).
