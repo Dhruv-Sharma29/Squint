@@ -14,7 +14,7 @@ The order is deliberate. **Measure first** (Phase 0), add the small expected fea
 | 3: Structure beyond code | **Done.** Tables (macOS 26 or later), opt-in capture history, and a Hindi–English benchmark that led to reading a second preferred language when detection is unsure. |
 | 4: Distribution and trust | **Partly done.** CI, a release script, the `dhruv-sharma29/tap` tap and release 0.3.0; signing, notarization, an official cask and auto-update need an Apple Developer ID (see below). |
 
-**What the benchmark changed:** an AI chat assistant transcribed every test image perfectly, so Squint can't claim to be the most accurate option overall. Its case is the most accurate *on-device* option, 4.6–8× fewer errors than the OCR built into macOS, at 0.14 s per capture, free and private. The plan below reflects that.
+**What the benchmark changed:** an AI chat assistant transcribed every test image perfectly, so Squint can't claim to be the most accurate option overall. Its case is the most accurate *on-device* option, 5.4–9× fewer errors than the OCR built into macOS, at 0.14 s per capture, free and private. The plan below reflects that.
 
 **What a local model changed (December 2026):** a 4B vision-language model running on a 16 GB Mac produced code that parses more than three times as often as Squint's on the held-out set, at 70–100× the time per capture, with indentation changed and some code rewritten. So Squint's case is now the most accurate *instant* on-device option; see [Evaluation](04-evaluation.md#a-local-ai-model).
 
@@ -175,7 +175,7 @@ Measured on the 40-image test set (rendered screenshots) after Phase 2, October 
 | Parse rate for complete snippets | **90% or higher** | 28% (11 of 40); 45% (10 of 22) on the fresh held-out set | ✗: an [open goal](#open-goals) |
 | Selection-to-clipboard time | **Under 1 s** at the 95th percentile | 0.14 s per recognition; 0.48 s for a cold one-off `squint` run, including start-up | ✓ |
 | User check | **4 of 5** users paste and run a snippet without editing it | Not run yet | — |
-| Regressions | None on existing benchmark images | Phase 2 left 5 of 102 test images slightly worse (Vision missed an opener and a repair followed it); none on the development set | ✗: small, recorded in [Evaluation](04-evaluation.md) |
+| Regressions | None on existing benchmark images | Phase 2 left 5 test images slightly worse (Vision missed an opener and a repair followed it); none on the development set | ✗: small, recorded in [Evaluation](04-evaluation.md) |
 
 ## Risks
 
